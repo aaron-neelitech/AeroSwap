@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 10 - Private Labels &amp; Reliability | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .colleague-hero { text-align: center; padding: 18px 14px; }
+    .colleague-hero .ch-avatar {
+      width: 68px; height: 68px; border-radius: 50%; background: #EEF0FE; color: var(--violet);
+      display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 8px;
+      border: 2px solid #C7CCFB;
+    }
+    .count-grid { display: flex; gap: 8px; margin-top: 12px; }
+    .count-cell { flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
+    .count-cell .cc-num { font-size: 22px; font-weight: 700; color: var(--text); }
+    .count-cell .cc-lbl { font-size: 10px; color: var(--neutral-400); text-transform: uppercase; letter-spacing: 0.4px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Save colleague prompt
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Save Colleague Prompt">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 5 &mdash; &ldquo;Save this colleague?&rdquo;</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The prompt appears once, after a swap with this handle reaches completed. Saving creates a private label so the pair is findable later &mdash; without either side learning the other&rsquo;s real name.
+      <br><span class="story-ref blue">US-SOC-01.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Swap completed</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="border:1.5px solid var(--success);padding:18px 14px;">
+          <div style="font-size:34px;">&#127881;</div>
+          <div class="m-title" style="margin-top:4px;">Exchange completed</div>
+          <div class="m-sub">27 Dec Early &harr; 30 Dec Early &middot; employer approved 20 Dec</div>
+        </div>
+        <div class="bottom-sheet">
+          <div class="sheet-grab"></div>
+          <div class="sheet-title text-center">Save this colleague?</div>
+          <div class="text-center" style="margin-bottom:12px;"><span class="handle-tag">&#129413; SkyHeron-07</span></div>
+          <div class="m-sub text-center" style="max-width:240px;margin:0 auto 14px;">Give them a private label so you can find and request them directly next time.</div>
+          <button class="btn btn-primary btn-block" style="margin-bottom:8px;">Save with a label</button>
+          <button class="btn btn-ghost btn-block">Not now</button>
+          <div class="form-hint text-center" style="margin-top:8px;">Asked once per completed swap</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Declining is permanent for this completion &mdash; no nagging.</li>
+        <li>The sheet also appears when opening the app after completion, if it was missed in-flow.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SOC-01</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Create label
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Create Label">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 5 &mdash; Create a Private Label</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Labels are free text, encrypted at rest, and visible to their owner only. They power board search (&ldquo;pair&rdquo; finds SkyHeron-07) and never appear in any response, document or export reachable by anyone else.
+      <br><span class="story-ref blue">US-SOC-01.01&ndash;.02</span> <span class="story-ref blue">US-SOC-01.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">New label</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="margin-bottom:14px;">
+          <span class="handle-tag">&#129413; SkyHeron-07</span>
+          <div class="m-sub" style="margin-top:5px;">RAMP &middot; G1 &middot; BLR &middot; same matching keys as you</div>
+        </div>
+        <div class="field-label" style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px;">Your private name for them</div>
+        <div class="m-card" style="padding:0;">
+          <div style="padding:11px 14px;font-size:14px;color:var(--text);border-bottom:1px solid #EAECF0;">Ravi pair</div>
+        </div>
+        <div class="chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+          <span class="chip">Ravi pair</span>
+          <span class="chip">Night owl team</span>
+          <span class="chip">Trusted</span>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;margin-top:14px;">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Only you see this.</strong> Not the colleague, not other members, not operators. Label text is encrypted in the database and dies with either account.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:6px;">Save label</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Suggestion chips are local-only conveniences; any text is allowed.</li>
+        <li>Black-box test: another member searching &ldquo;Ravi pair&rdquo; gets zero rows (US-SOC-01.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SOC-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Labels manager
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Labels Manager">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 5 &mdash; Manage Labels</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Labels can be edited or removed at any time. They are deleted automatically when either the labeller&rsquo;s or the labelled member&rsquo;s account is deleted.
+      <br><span class="story-ref blue">US-SOC-01.05</span> <span class="story-ref blue">US-SOC-01.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">My labels</span><span class="appbar-action">&#10010;</span></div>
+      <div class="phone-content">
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">Ravi pair</div>
+              <div class="ml-sub"><span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span> &middot; used in 3 searches</div>
+            </div>
+            <div class="d-flex gap-8"><span class="chip">Edit</span><span class="chip" style="color:var(--danger);border-color:#FBD3D0;">Remove</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">Night owl team</div>
+              <div class="ml-sub"><span class="handle-tag" style="font-size:10.5px;">&#129414; SkyKite-19</span> &middot; created 2 Dec</div>
+            </div>
+            <div class="d-flex gap-8"><span class="chip">Edit</span><span class="chip" style="color:var(--danger);border-color:#FBD3D0;">Remove</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">Weekend regular</div>
+              <div class="ml-sub"><span class="handle-tag" style="font-size:10.5px;">&#129417; SkyOwl-23</span> &middot; created 18 Nov</div>
+            </div>
+            <div class="d-flex gap-8"><span class="chip">Edit</span><span class="chip" style="color:var(--danger);border-color:#FBD3D0;">Remove</span></div>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#128465;&#65039;</span>
+          <div>If a labelled colleague deletes their account, the label disappears silently &mdash; no data about them remains in your list.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Removing is immediate and needs no confirmation beyond one tap + sheet confirm.</li>
+        <li>Labels feed the board &ldquo;my labels&rdquo; filter (Module 3) and history search (Module 11).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SOC-01</span> <span class="story-ref blue">US-IDN-06.04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Colleague handle profile
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Colleague Profile">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 5 &mdash; Handle Profile: Plain Counts Only</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A handle profile shows exactly two numbers &mdash; swaps completed and return shifts honoured. No rating, rank, score or percentage exists anywhere in the product; members judge reliability themselves.
+      <br><span class="story-ref blue">US-SOC-02.01&ndash;.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Colleague</span></div>
+      <div class="phone-content">
+        <div class="m-card colleague-hero">
+          <div class="ch-avatar">&#129413;</div>
+          <span class="handle-tag" style="font-size:14px;">SkyHeron-07</span>
+          <div class="m-sub" style="margin-top:5px;">Eligible for you &middot; RAMP &middot; G1 &middot; BLR</div>
+          <div class="count-grid">
+            <div class="count-cell"><div class="cc-num">7</div><div class="cc-lbl">Swaps completed</div></div>
+            <div class="count-cell"><div class="cc-num">3</div><div class="cc-lbl">Returns honoured</div></div>
+          </div>
+          <div class="m-sub" style="margin-top:8px;font-size:10.5px;">Plain counts &middot; no scores, no ratings &mdash; by design</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#8644;</div>
+            <div class="ml-body">
+              <div class="ml-title">Send direct request</div>
+              <div class="ml-sub">Only this colleague is notified</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">Label: Ravi pair</div>
+              <div class="ml-sub">Edit or remove</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>No name, photo, email or employee ID appears here &mdash; identity exists only inside an approved agreement.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>&ldquo;Eligible for you&rdquo; recomputes the four hard keys live; a G2 or GATES colleague shows no request action.</li>
+        <li>Counts update when a return is honoured with creditor confirmation (Module 9).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SOC-02</span> <span class="story-ref blue">US-XC-05</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Direct request from a label
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Direct Request">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 5 &mdash; Direct Request from a Label</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A direct request notifies exactly one colleague. It behaves as the standard direct-request flow: hard-ineligible targets are rejected with the block code, and a daily limit (default 10) guards against abuse.
+      <br><span class="story-ref blue">US-SOC-01.04</span> <span class="story-ref blue">US-REQ-04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Direct request</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">To: Ravi pair</div>
+              <div class="m-sub"><span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span> &middot; eligible</div>
+            </div>
+            <span class="warn-chip ok">&#10003; same keys</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Your offer</div>
+          <div class="rc-legs">
+            <span class="leg-pill give"><span class="lp-date">Sun 27 Dec</span><span class="lp-type">you give &middot; Early</span></span>
+            <span class="leg-pill take"><span class="lp-date">Wed 30 Dec</span><span class="lp-type">you take &middot; Early</span></span>
+          </div>
+          <div class="m-sub">Only SkyHeron-07 is notified &mdash; nothing is broadcast</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9889;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Direct requests today: 4 of 10</div>
+              <div class="m-sub">Limit resets at midnight in your employer&rsquo;s zone</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:12px;">
+          <span class="alert-icon">&#9940;</span>
+          <div><strong>Guard:</strong> if the colleague changed to G2 since you labelled them, sending returns DEPARTMENT/GRADE mismatch &mdash; the label is not an eligibility bypass.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Send to SkyHeron-07</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Accepting flows into chat + agreement exactly as a board response (Modules 5&ndash;7).</li>
+        <li>Rate limit is per member &mdash; a colleague hitting theirs never blocks yours (US-XC-06.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SOC-01</span> <span class="story-ref blue">US-REQ-04</span> <span class="story-ref blue">US-XC-06</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 10 &mdash; Private Labels &amp; Reliability</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 5</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

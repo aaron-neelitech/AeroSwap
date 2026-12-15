@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 - Respond, Select &amp; Race Safety | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .match-split { display: flex; gap: 10px; margin: 10px 0; }
+    .match-side {
+      flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px 10px; text-align: center;
+    }
+    .match-side .ms-dir { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--neutral-400); margin-bottom: 4px; }
+    .match-side .ms-date { font-size: 15px; font-weight: 700; color: var(--text); }
+    .match-side .ms-who { font-size: 11.5px; color: var(--text-2); margin-top: 3px; }
+    .match-side.give { border-top: 3px solid var(--danger); }
+    .match-side.take { border-top: 3px solid var(--success); }
+    .responder-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: var(--white); }
+    .responder-card.selected { border: 2px solid var(--blue); box-shadow: 0 0 0 3px rgba(0,94,184,0.12); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Incoming request detail
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Request Detail">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 6 &mdash; Incoming Request Detail</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The board shows only rows the viewer can act on (same employer, grade, department, station). The poster appears as a
+      handle &mdash; never a name. Responding opens a chat; responding to your own request is rejected.
+      <br><span class="story-ref blue">US-REQ-08.05</span> <span class="story-ref blue">US-REQ-05.01</span> <span class="story-ref blue">US-REQ-05.05</span> <span class="story-ref blue">US-REQ-05.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Swap request</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="req-card">
+          <div class="rc-head">
+            <div>
+              <span class="handle-tag">&#129413; SkyHeron-07</span>
+              <div class="rc-sub" style="margin-top:4px;">RAMP &middot; G1 &middot; BLR &middot; SkyHandle &middot; posted 14 Dec, 08:12</div>
+            </div>
+            <span class="badge badge-forapproval">&#9203; Open</span>
+          </div>
+          <div class="rc-legs">
+            <span class="leg-pill give"><span class="lp-date">27 Dec</span><span class="lp-type">&#8595; gives Early 04:00&ndash;12:00</span></span>
+            <span class="leg-pill take"><span class="lp-date">30 Dec</span><span class="lp-type">&#8593; offers Early 04:00&ndash;12:00</span></span>
+          </div>
+          <div class="rc-foot">
+            <span class="warn-chip estimated">&#9888;&#65039; 8h rest &middot; estimated</span>
+            <span class="warn-chip ok">&#10003; within caps</span>
+          </div>
+          <div class="rc-foot" style="margin-top:8px;">
+            <span class="text-small text-muted d-flex align-center gap-8">Hard keys matched <span class="info-icon">i</span></span>
+            <span class="badge badge-info">&#128274; eligible</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Identity stays hidden. Real names and employee IDs appear only after both sides approve an agreement.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Respond to this request</button>
+        <div class="text-center" style="margin-top:10px;"><span class="chip">Not now</span></div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab active"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Responding records interest and opens a chat with the requester (US-REQ-05.01).</li>
+        <li>Own request: respond is rejected outright (US-REQ-05.05).</li>
+        <li>A member from another department/grade/station/employer never sees this row; a direct API respond returns the hard-block code (US-REQ-05.06, US-MAT-01.06).</li>
+        <li>Rest warning is advisory &mdash; warned candidates stay visible (US-MAT-02.06).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-05</span> <span class="story-ref blue">US-REQ-08</span> <span class="story-ref">US-MAT-02</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Exact-inverse match
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Exact Inverse Match">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 6 &mdash; Exact-Inverse Match</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      When two members want exactly what the other gives, the app surfaces an exact-inverse match. Completing it leaves
+      <strong>no return shift</strong> for either side. Wildcard offers match on any day the searcher marked available.
+      <br><span class="story-ref blue">US-MAT-04.01</span> <span class="story-ref blue">US-MAT-04.03</span> <span class="story-ref blue">US-MAT-04.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Match found</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="border-left:none;">
+          <span class="inverse-badge">&#8646; Exact inverse match</span>
+          <div class="m-sub" style="margin-top:6px;">SkyHeron-07 wants exactly what you offer &mdash; and offers what you want</div>
+        </div>
+        <div class="match-split">
+          <div class="match-side give">
+            <div class="ms-dir">You give</div>
+            <div class="ms-date">27 Dec</div>
+            <div class="ms-who">Early 04:00&ndash;12:00 &rarr; SkyHeron-07</div>
+          </div>
+          <div class="match-side take">
+            <div class="ms-dir">You receive</div>
+            <div class="ms-date">30 Dec</div>
+            <div class="ms-who">Early 04:00&ndash;12:00 &larr; SkyHeron-07</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#10060;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">No return shift on completion</div>
+              <div class="m-sub">An exact exchange settles itself &mdash; nothing owed either way</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#10067;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Wildcard offers</div>
+              <div class="m-sub">&ldquo;Any available day&rdquo; matches on days you marked available</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:6px;">Respond &amp; open chat</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab active"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Inverse requires both directions to line up; a one-sided overlap is not flagged as inverse (US-MAT-04.02).</li>
+        <li>Offer dates must come from the member&rsquo;s own declared-available days (US-MAT-04.05).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-MAT-04</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Respond → chat opens
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Respond Opens Chat">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 6 &mdash; Respond &rarr; Chat Opens</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Responding records interest and programmatically instantiates the chat room. Before any response exists, no
+      conversation is listed for the request.
+      <br><span class="story-ref blue">US-REQ-05.01</span> <span class="story-ref blue">US-REQ-05.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Chat</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="alert alert-success" style="font-size:12px;">
+          <span class="alert-icon">&#9989;</span>
+          <div><strong>Interest recorded.</strong> SkyHeron-07 was notified and this chat is now open.</div>
+        </div>
+        <div class="chat-scroll">
+          <div class="chat-day-sep">TODAY &middot; 14 DEC</div>
+          <div class="bubble system">&#128274; Chat opened for request REQ-8814 &middot; 27 Dec &harr; 30 Dec</div>
+          <div class="bubble them">Hi! I can take your 27th if you can cover my 30th Early.<span class="b-meta">SkyHeron-07 &middot; 14:02</span></div>
+          <div class="bubble me">The 30th works for me &mdash; want me to draft the agreement card?<span class="b-meta">14:05 &#10003;&#10003;</span></div>
+        </div>
+        <div class="chat-inputbar">
+          <div class="ci-field">Message&hellip;</div>
+          <div class="ci-send">&#10148;</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab active"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">1</span><div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>The requester is notified immediately on response (US-NOT-01.01).</li>
+        <li>No response &rarr; no chat room exists anywhere in the app (US-REQ-05.07).</li>
+        <li>System messages are immutable and styled apart (Module 6).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-05.01</span> <span class="story-ref blue">US-REQ-05.07</span> <span class="story-ref">US-CHT-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Requester selects a responder
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Select Responder">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 6 &mdash; Requester Selects a Responder</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      With several responders, the requester picks one: the chosen responder can proceed to an agreement, the others are
+      declined and notified.
+      <br><span class="story-ref blue">US-REQ-05.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">My request &middot; 2 responders</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">REQ-8814 &middot; Exchange</div>
+              <div class="m-sub">Give 27 Dec Early &middot; offer 30 Dec Early &middot; expires 27 Dec</div>
+            </div>
+            <span class="badge badge-forapproval">&#9203; Open</span>
+          </div>
+          <div class="rc-legs">
+            <span class="leg-pill give"><span class="lp-date">27 Dec</span><span class="lp-type">&#8595; give</span></span>
+            <span class="leg-pill take"><span class="lp-date">30 Dec</span><span class="lp-type">&#8593; offer</span></span>
+          </div>
+        </div>
+        <div class="responder-card selected">
+          <div class="m-row">
+            <span class="handle-tag">&#129413; SkyHeron-07</span>
+            <span class="warn-chip estimated">&#9888;&#65039; 8h rest &middot; estimated</span>
+          </div>
+          <div class="m-sub" style="margin-top:5px;">Responded 14:02 &middot; &ldquo;can take the 27th&rdquo;</div>
+          <div class="d-flex gap-8" style="margin-top:8px;">
+            <button class="btn btn-primary btn-sm">Selected</button>
+            <span class="chip">View chat</span>
+          </div>
+        </div>
+        <div class="responder-card">
+          <div class="m-row">
+            <span class="handle-tag">&#129414; SkyKite-19</span>
+            <span class="warn-chip ok">&#10003; clean</span>
+          </div>
+          <div class="m-sub" style="margin-top:5px;">Responded 15:40 &middot; &ldquo;happy to help&rdquo;</div>
+          <div class="d-flex gap-8" style="margin-top:8px;">
+            <button class="btn btn-outline btn-sm">Select instead</button>
+            <span class="chip">View chat</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#8505;&#65039;</span>
+          <div>Selecting one responder declines the others automatically and notifies them.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Start agreement with SkyHeron-07</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Selection is the requester&rsquo;s call; declined responders get a notification (US-REQ-05.02).</li>
+        <li>Warnings are advisory &mdash; a rest-warned responder may still be selected (US-MAT-02.06).</li>
+        <li>Agreement creation re-checks eligibility at that moment (US-AGR-01.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-05.02</span> <span class="story-ref">US-AGR-01</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Race safety — ALREADY_TAKEN
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="ALREADY_TAKEN">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 6 &mdash; Race Safety (First Valid Accept Wins)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Two members accepting the same open request at the same instant: exactly one call succeeds; the loser receives
+      ALREADY_TAKEN and only one agreement exists. A give-date in two open requests cannot be double-allocated.
+      <br><span class="story-ref blue">US-REQ-05.03</span> <span class="story-ref blue">US-REQ-05.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Request</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="alert alert-error">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>ALREADY_TAKEN</strong> &mdash; SkyKite-19 accepted this shift a moment before you. Only one agreement can exist per opening.</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);">
+          <div class="m-row">
+            <span style="font-size:20px;">&#128274;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">REQ-8814 &middot; 27 Dec Early</div>
+              <div class="m-sub">Accepted by SkyKite-19 &middot; agreement pending approvals</div>
+            </div>
+            <span class="badge badge-info">&#128274; claimed</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9878;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Your duplicate open request</div>
+              <div class="m-sub">The same 27 Dec give-date also sat in REQ-8820 &mdash; that request is now closed and flagged so it cannot be accepted too</div>
+            </div>
+            <span class="badge badge-cancelled">closed</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128161;</span>
+          <div>Similar openings for 27 Dec are still on the board &mdash; try another.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Back to board</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab active"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Atomicity lives in the transaction: one winner, one agreement, a clean 409 for the loser (US-REQ-05.03).</li>
+        <li>Double-allocation of one member&rsquo;s same give-date across requests is blocked at accept time (US-REQ-05.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-05.03</span> <span class="story-ref blue">US-REQ-05.04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Cancelled / expired states
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Cancelled / Expired">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 6 &mdash; Cancelled &amp; Expired States</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Requests close themselves when their date passes or the availability they rely on expires; the requester can cancel
+      an open request (chats close, responders notified). Cancelling a request that already entered an agreement is
+      rejected &mdash; cancel the agreement instead.
+      <br><span class="story-ref blue">US-REQ-07.01</span> <span class="story-ref blue">US-REQ-07.02</span> <span class="story-ref blue">US-REQ-09.01</span> <span class="story-ref blue">US-REQ-09.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">My requests</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--neutral-400);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">REQ-8801 &middot; cancelled by you</div>
+              <div class="m-sub">Give 22 Dec &middot; responders notified &middot; chats closed</div>
+            </div>
+            <span class="badge badge-cancelled">&#10006; Cancelled</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--neutral-400);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">REQ-8790 &middot; date passed</div>
+              <div class="m-sub">Give 12 Dec &middot; expired at 00:00 station time &middot; responders notified</div>
+            </div>
+            <span class="badge badge-expired">&#9203; Expired</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--neutral-400);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">REQ-8771 &middot; availability lapsed</div>
+              <div class="m-sub">Offered days depended on December availability &mdash; declaration expired, request with it</div>
+            </div>
+            <span class="badge badge-expired">&#9203; Expired</span>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>Already in an agreement?</strong> Cancelling the request is rejected &mdash; open the agreement and cancel that instead.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Expiry is a scheduled job &mdash; responders get notified, board stays accurate (US-REQ-07).</li>
+        <li>Cancel of an open request closes its chats and notifies responders (US-REQ-09.01).</li>
+        <li>Agreement-level cancellation reverses counters and availability (Module 7, US-AGR-08).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-07</span> <span class="story-ref blue">US-REQ-09</span> <span class="story-ref">J6</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 5 &mdash; Respond, Select &amp; Race Safety</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 6</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

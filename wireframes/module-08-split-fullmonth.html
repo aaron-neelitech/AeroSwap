@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8 - Split Ranges &amp; Full-Month Swap | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .range-counter { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .policy-card { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+    .policy-card.selected { border-color: var(--blue); background: var(--primary-light); }
+    .policy-card .pc-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .radio-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--neutral-400); flex-shrink: 0; }
+    .policy-card.selected .radio-dot { border-color: var(--blue); background: radial-gradient(circle at center, var(--blue) 0 5px, transparent 5px); }
+    .child-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; background: var(--white); }
+    .child-row .cr-date { width: 52px; text-align: center; border-radius: 10px; padding: 5px 2px; font-size: 11px; font-weight: 700; background: var(--neutral-50); border: 1px solid var(--line); color: var(--text); flex-shrink: 0; }
+    .month-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    .ms-day { width: 34px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; color: var(--text); }
+    .ms-day .ms-bar { width: 18px; height: 4px; border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Split range picker
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Split Range Picker">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 6 &mdash; Split Range Picker</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A range is one parent request decomposed into single-day children. Maximum is 5 consecutive days (employer-configurable &mdash; lower limits reject longer picks). Non-consecutive days are rejected with a pointer to post separate requests.
+      <br><span class="story-ref blue">US-SPL-01.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Post a split range</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="range-counter">
+          <div class="m-title" style="font-size:14px;">Pick consecutive off days</div>
+          <span class="warn-chip ok">5 of 5 days</span>
+        </div>
+        <div class="cal-head"><span class="cal-month">December 2026</span><span class="cal-legend" style="margin:0;"><span class="lg"><span class="lg-sw" style="background:#FEECEB;border-color:#FBD3D0;"></span> selected</span></span></div>
+        <div class="cal-grid">
+          <div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div><div class="cal-dow">S</div>
+          <div class="cal-day dim">30</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div><div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div>
+          <div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div><div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div>
+          <div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div><div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div>
+          <div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day give">26</div><div class="cal-day give">27</div>
+          <div class="cal-day give">28</div><div class="cal-day give">29</div><div class="cal-day give">30</div><div class="cal-day">31</div><div class="cal-day dim">1</div><div class="cal-day dim">2</div>
+        </div>
+        <div class="alert alert-error" style="margin-top:12px;font-size:12px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>Split range can cover at most 5 consecutive days.</strong> A 6-day pick is rejected &mdash; split it into two requests. Non-consecutive picks (e.g. 26 + 28 only) are also rejected.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Range summary</div>
+              <div class="m-sub">Sat 26 &rarr; Wed 30 Dec 2026 &middot; 5 &times; Night duty</div>
+            </div>
+            <span class="shift-chip night">&#127769; Night</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Continue</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Only <strong>off days</strong> are pickable (red = give days); available days trigger DATE_IS_AVAILABLE.</li>
+        <li>Max-5 and consecutive-only enforced client-side and re-validated by the API.</li>
+        <li>Employer may lower the max (e.g. 3) &mdash; four days then reject (US-SPL-01.05).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-01</span> <span class="story-ref">J4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Coverage policy chooser
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Coverage Policy">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 6 &mdash; Partial vs All-or-Nothing</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The poster decides whether a partly covered range is acceptable. Default is <strong>partial</strong>: approved days stand, the rest stay open. <strong>All-or-nothing</strong> holds every child at proposed until all five days are covered. Either way the whole range counts <strong>once</strong> against the monthly cap.
+      <br><span class="story-ref blue">US-SPL-02.01&ndash;.03</span> <span class="story-ref blue">US-SPL-03.01&ndash;.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Coverage policy</span></div>
+      <div class="phone-content">
+        <div class="policy-card selected">
+          <div class="pc-head"><span class="radio-dot"></span> Partial coverage <span class="warn-chip ok" style="margin-left:auto;">Default</span></div>
+          <div class="m-sub" style="margin-top:6px;">Approved days stand on their own; uncovered days remain open on the board.</div>
+        </div>
+        <div class="policy-card">
+          <div class="pc-head"><span class="radio-dot"></span> All-or-nothing</div>
+          <div class="m-sub" style="margin-top:6px;">Nothing is agreed until <strong>every</strong> day in 26&ndash;30 Dec has a coverer &mdash; then the whole range completes together.</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9889;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Cap accounting</div>
+              <div class="m-sub">This 5-day range counts as <strong>1 replacement</strong> this month &mdash; not 5. At the cap you still see CAP_REPLACEMENTS as a warning only.</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span class="m-stat num" style="font-size:16px;">2<span style="color:var(--neutral-400);font-size:12px;">/4</span></span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Replacements used (Dec)</div>
+              <div class="m-sub">This range will make it 3 of 4</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Post range</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Cap warning is <strong>advisory</strong> &mdash; posting is allowed at 4/4 (US-SPL-03.02).</li>
+        <li>Cancelling the range reverses the counter (US-SPL-03.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-02</span> <span class="story-ref blue">US-SPL-03</span> <span class="story-ref blue">US-MAT-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Parent + children view
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Parent + Children">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 6 &mdash; Posted Range: Parent &amp; Children</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      One parent post with five single-day children. Different colleagues can claim different days &mdash; each accepted child becomes its own agreement with its own coverer. 26 &amp; 27 Dec covered by SkyHeron-07, 28 Dec by SkyKite-19; 29&ndash;30 remain open under partial coverage.
+      <br><span class="story-ref blue">US-SPL-01.01</span> <span class="story-ref blue">US-SPL-01.04</span> <span class="story-ref blue">US-SPL-02.01</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">My range</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:14px;">26&ndash;30 Dec &middot; Night &times; 5</div>
+              <div class="m-sub">Partial coverage &middot; counts 1 toward cap</div>
+            </div>
+            <span class="badge badge-pending">&#9203; 3 of 5 covered</span>
+          </div>
+        </div>
+        <div class="child-row">
+          <div class="cr-date">Sat 26</div>
+          <div class="m-row-block" style="flex:1;">
+            <div class="m-title" style="font-size:12.5px;">Night &middot; 20:00&ndash;04:00</div>
+            <div class="m-sub"><span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span></div>
+          </div>
+          <span class="badge badge-approved">&#10003; agreed</span>
+        </div>
+        <div class="child-row">
+          <div class="cr-date">Sun 27</div>
+          <div class="m-row-block" style="flex:1;">
+            <div class="m-title" style="font-size:12.5px;">Night &middot; 20:00&ndash;04:00</div>
+            <div class="m-sub"><span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span></div>
+          </div>
+          <span class="badge badge-approved">&#10003; agreed</span>
+        </div>
+        <div class="child-row">
+          <div class="cr-date">Mon 28</div>
+          <div class="m-row-block" style="flex:1;">
+            <div class="m-title" style="font-size:12.5px;">Night &middot; 20:00&ndash;04:00</div>
+            <div class="m-sub"><span class="handle-tag" style="font-size:10.5px;">&#129414; SkyKite-19</span></div>
+          </div>
+          <span class="badge badge-forapproval">&#9203; proposed</span>
+        </div>
+        <div class="child-row" style="border-style:dashed;">
+          <div class="cr-date">Tue 29</div>
+          <div class="m-row-block" style="flex:1;">
+            <div class="m-title" style="font-size:12.5px;">Night &middot; 20:00&ndash;04:00</div>
+            <div class="m-sub">Open on the board &middot; 2 responders</div>
+          </div>
+          <span class="badge badge-draft">&#9679; open</span>
+        </div>
+        <div class="child-row" style="border-style:dashed;">
+          <div class="cr-date">Wed 30</div>
+          <div class="m-row-block" style="flex:1;">
+            <div class="m-title" style="font-size:12.5px;">Night &middot; 20:00&ndash;04:00</div>
+            <div class="m-sub">Open on the board &middot; no responders yet</div>
+          </div>
+          <span class="badge badge-draft">&#9679; open</span>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128172;</span>
+          <div>Each coverer has a separate chat and agreement &mdash; accepting one day never blocks the others.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Board searchers see each child as a single-day listing (REQ-08 filters apply per day).</li>
+        <li>Two agreements already exist (26, 27) &mdash; cancelling the parent leaves approved children untouched under partial policy.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-01</span> <span class="story-ref blue">US-SPL-02</span> <span class="story-ref">J4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: All-or-nothing waiting state
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="All-or-Nothing Waiting">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 6 &mdash; All-or-Nothing: Holding Pattern</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      With all-or-nothing selected, no child agreement proceeds beyond <strong>proposed</strong> until every day is covered. Approvals are parked, expiry clocks still run, and the range completes together only when the last day finds a coverer.
+      <br><span class="story-ref blue">US-SPL-02.02</span> <span class="story-ref blue">US-SPL-02.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">My range</span></div>
+      <div class="phone-content">
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#9203;</span>
+          <div><strong>All-or-nothing is active.</strong> Agreements stay proposed until 29 and 30 Dec find coverers. Nothing is agreed yet.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:14px;">26&ndash;30 Dec &middot; Night &times; 5</div>
+              <div class="m-sub">All-or-nothing &middot; waiting for full coverage</div>
+            </div>
+            <span class="badge badge-pending">&#8987; 3 of 5</span>
+          </div>
+          <div class="approve-track">
+            <div class="approve-pill waiting">26 &middot; held at proposed</div>
+            <div class="approve-pill waiting">27 &middot; held at proposed</div>
+          </div>
+          <div class="approve-track">
+            <div class="approve-pill waiting">28 &middot; held at proposed</div>
+            <div class="approve-pill">29 &middot; open</div>
+          </div>
+          <div class="approve-track">
+            <div class="approve-pill">30 &middot; open</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128276;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Boost reach</div>
+              <div class="m-sub">Broadcast the two open days to every eligible colleague</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#9200;</span>
+          <div>If the range date arrives uncovered, children expire like any request and responders are notified.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Both-approved lock cannot fire for a single child here &mdash; the policy gates the transition.</li>
+        <li>Once day 5 is covered and all approve, the <strong>entire range completes together</strong> (US-SPL-02.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-02</span> <span class="story-ref blue">US-AGR-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Full-month swap intro
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Full-Month Intro">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 6 &mdash; Full-Month Swap: Eligibility</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A full-month swap inverts two complete December rosters. It is offered only when <strong>both</strong> members have uploaded rosters for the period; it is exempt from the monthly cap; and rest is validated only at the two <strong>boundaries</strong> (first and last day transitions), not day by day.
+      <br><span class="story-ref blue">US-SPL-04.01&ndash;.04</span> <span class="story-ref blue">US-ROS-02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Full-month swap</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="padding:20px 16px;">
+          <div style="font-size:40px;">&#128197;&#8644;&#128197;</div>
+          <div class="m-title" style="margin-top:6px;">Trade entire December rosters</div>
+          <div class="m-sub" style="max-width:260px;margin:6px auto 0;">You and one colleague exchange every shift in the period &mdash; nights for early duties, wholesale.</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#128196;</div>
+            <div class="ml-body">
+              <div class="ml-title">Your roster uploaded</div>
+              <div class="ml-sub">December 2026 &middot; 22 shifts parsed</div>
+            </div>
+            <span class="warn-chip ok">&#10003; ready</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon red">&#9888;&#65039;</div>
+            <div class="ml-body">
+              <div class="ml-title">SkyHeron-07 has not uploaded</div>
+              <div class="ml-sub">The option is not offered until both rosters exist</div>
+            </div>
+            <span class="warn-chip blocked">blocked</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#128171;</div>
+            <div class="ml-body">
+              <div class="ml-title">Cap-exempt</div>
+              <div class="ml-sub">A full-month swap never raises CAP warnings</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon orange">&#128564;</div>
+            <div class="ml-body">
+              <div class="ml-title">Boundary-only rest check</div>
+              <div class="ml-sub">Only the first and last day transitions are validated</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg disabled">Waiting for both rosters</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Direct API attempts without both uploads return a clear reason (US-SPL-04.02)</div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Blocked state shown live; with both uploads the CTA activates (US-SPL-04.01).</li>
+        <li>Rest at boundaries only &mdash; interior days swap wholesale, matching AGR-10.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-04</span> <span class="story-ref blue">US-ROS-06</span> <span class="story-ref">J5</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Full-month confirm (before/after)
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Full-Month Confirm">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 6 &mdash; Full-Month Confirm: Roster Inversion</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Preview before committing: after employer approval, every roster row is reassigned between the two members in <strong>one database transaction</strong> &mdash; a forced failure anywhere rolls back all of them. Identity is revealed and the confirmation PDF is produced as with any agreement.
+      <br><span class="story-ref blue">US-SPL-04.05</span> <span class="story-ref blue">US-AGR-07</span> <span class="story-ref">J5</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Confirm inversion</span></div>
+      <div class="phone-content">
+        <div class="seg">
+          <div class="seg-item active">Before</div>
+          <div class="seg-item">After</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;">Before &mdash; week of 7&ndash;13 Dec</div>
+          <div class="m-sub">You (SkyFalcon-42)</div>
+          <div class="month-strip">
+            <div class="ms-day">7<div class="ms-bar" style="background:var(--shift-night);"></div></div>
+            <div class="ms-day">8<div class="ms-bar" style="background:var(--shift-night);"></div></div>
+            <div class="ms-day">9<div class="ms-bar" style="background:var(--line);"></div></div>
+            <div class="ms-day">10<div class="ms-bar" style="background:var(--shift-night);"></div></div>
+            <div class="ms-day">11<div class="ms-bar" style="background:var(--shift-night);"></div></div>
+            <div class="ms-day">12<div class="ms-bar" style="background:var(--line);"></div></div>
+            <div class="ms-day">13<div class="ms-bar" style="background:var(--line);"></div></div>
+          </div>
+          <div class="m-sub">SkyHeron-07</div>
+          <div class="month-strip">
+            <div class="ms-day">7<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+            <div class="ms-day">8<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+            <div class="ms-day">9<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+            <div class="ms-day">10<div class="ms-bar" style="background:var(--line);"></div></div>
+            <div class="ms-day">11<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+            <div class="ms-day">12<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+            <div class="ms-day">13<div class="ms-bar" style="background:var(--shift-early);"></div></div>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--success);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#8644;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">After approval</div>
+              <div class="m-sub">Patterns fully inverted &mdash; you fly Early, SkyHeron-07 takes Night, for the whole period</div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Single transaction.</strong> All December rows reassign together or not at all &mdash; no half-swapped rosters can exist.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Create full-month agreement</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Amber = Early 04:00&ndash;12:00, indigo = Night 20:00&ndash;04:00, grey = off.</li>
+        <li>Rollback guarantee is the acceptance test: force a failure mid-transition and verify zero rows moved (US-SPL-04.05).</li>
+        <li>Employer outcome recording follows the standard Module 7 flow.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-SPL-04</span> <span class="story-ref blue">US-AGR-07</span> <span class="story-ref">J5</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 8 &mdash; Split Ranges &amp; Full-Month Swap</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 6</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

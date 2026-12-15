@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 - Post a Request | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    .type-card {
+      background: var(--white); border: 1.5px solid var(--line); border-radius: 18px;
+      padding: 18px 16px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow-sm);
+    }
+    .type-card.selected { border-color: var(--blue); background: #F0F6FC; }
+    .type-ic {
+      width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 21px; margin-bottom: 10px;
+    }
+    .wildcard-card {
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 14px;
+      border: 1.5px dashed var(--line); background: var(--white); margin-top: 10px;
+    }
+    .wildcard-card.on { border-color: var(--blue); border-style: solid; background: #F0F6FC; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Post type chooser
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Post Type">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 7 &mdash; Post Type Chooser</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Two request types: an <strong>Exchange</strong> (give a day, offer day(s) back) and a <strong>Cover</strong> (ask someone to cover with no day offered &mdash; creates a return shift on acceptance). A member restricted for overdue returns may still post exchanges, but not cover requests.
+      <br><span class="story-ref blue">US-REQ-01</span> <span class="story-ref blue">US-REQ-02.03/.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">New request</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div style="font-size:12px;color:var(--text-2);margin:4px 2px 12px;">What do you need, SkyFalcon-42?</div>
+        <div class="type-card selected">
+          <div class="type-ic" style="background:var(--primary-light);color:var(--navy);">&#8644;</div>
+          <div class="m-title">Exchange</div>
+          <div class="m-sub" style="margin-top:2px;">Give one of your off days and offer day(s) you could work instead &mdash; or any available day.</div>
+        </div>
+        <div class="type-card">
+          <div class="type-ic" style="background:#FEF0C7;color:#B54708;">&#128233;</div>
+          <div class="m-title">Cover</div>
+          <div class="m-sub" style="margin-top:2px;">Ask a colleague to cover your shift. You&rsquo;ll owe them one return shift, due by end of next month.</div>
+        </div>
+        <div class="alert alert-warning" style="font-size:11.5px;margin-top:8px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Restricted members (overdue return shifts) get <strong>RETURN_RESTRICTED</strong> on cover requests &mdash; exchanges stay open.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Continue</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Undeclared members are blocked at posting with NOT_DECLARED (US-REQ-01.05).</li>
+        <li>Posting is idempotent per client retry (US-REQ-01.06).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-01</span> <span class="story-ref blue">US-REQ-02</span> <span class="story-ref blue">US-RET-03.05</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Give-day picker
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Give Day">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 7 &mdash; Give-Day Picker (Off Days Only)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Only days marked <strong>Off</strong> can be given. Tapping a day marked <strong>Available</strong> returns <code>DATE_IS_AVAILABLE</code>; a past date is rejected outright.
+      <br><span class="story-ref blue">US-REQ-01.02&ndash;.04</span> <span class="story-ref blue">US-AVL-01.02/.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Which day do you give?</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="cal-head">
+            <span style="cursor:pointer;">&#9664;</span>
+            <span class="cal-month">December 2026</span>
+            <span style="color:var(--neutral-400);">2 off days</span>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
+            <div class="cal-day dim"></div><div class="cal-day dim"></div>
+            <div class="cal-day"><span>1</span></div><div class="cal-day"><span>2</span></div><div class="cal-day"><span>3</span></div><div class="cal-day"><span>4</span></div><div class="cal-day"><span>5</span></div>
+            <div class="cal-day"><span>6</span></div><div class="cal-day"><span>7</span></div><div class="cal-day"><span>8</span></div><div class="cal-day"><span>9</span></div><div class="cal-day"><span>10</span></div><div class="cal-day"><span>11</span></div><div class="cal-day"><span>12</span></div>
+            <div class="cal-day"><span>13</span></div><div class="cal-day today"><span>14</span></div><div class="cal-day"><span>15</span></div><div class="cal-day"><span>16</span></div><div class="cal-day"><span>17</span></div><div class="cal-day"><span>18</span></div><div class="cal-day"><span>19</span></div>
+            <div class="cal-day"><span>20</span></div><div class="cal-day"><span>21</span></div><div class="cal-day"><span>22</span></div><div class="cal-day"><span>23</span></div><div class="cal-day"><span>24</span></div><div class="cal-day"><span>25</span></div><div class="cal-day off selected"><span>26</span></div>
+            <div class="cal-day off"><span>27</span></div><div class="cal-day avail"><span>28</span><span class="cd-dots"><span class="cd-dot m"></span><span class="cd-dot a"></span></span></div><div class="cal-day"><span>29</span></div><div class="cal-day"><span>30</span></div><div class="cal-day"><span>31</span></div><div class="cal-day dim"></div><div class="cal-day dim"></div>
+          </div>
+          <div class="cal-legend">
+            <span class="lg"><span class="lg-sw" style="background:#EFEEF0;"></span> Off &middot; giveable</span>
+            <span class="lg"><span class="lg-sw" style="background:#E2F7EC;border-color:#B8E8D0;"></span> Available &middot; not giveable</span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:12px;">
+          <span class="alert-icon">&#10060;</span>
+          <div><strong>DATE_IS_AVAILABLE</strong> &mdash; Mon 28 Dec is marked Available, not Off. Only off days can be given; switch it to Off first if you meant it.</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Selected: Sat 26 Dec</div>
+              <div class="m-sub">&#127749; Early duty &middot; 04:00&ndash;12:00 &middot; BLR</div>
+            </div>
+            <span class="shift-chip early">&#127749; Early</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Continue</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Past dates are rejected before the request is created (US-REQ-01.04).</li>
+        <li>Multi-day ranges (up to 5) are posted from the split-range flow in Module 8.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-01</span> <span class="story-ref blue">US-AVL-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Offer-days picker
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Offer Days">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 7 &mdash; Offer-Days Picker + Wildcard</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Offers must come from your declared available days &mdash; offering a day you never marked is rejected. The wildcard offers &ldquo;any available day&rdquo;, so a colleague giving a day you marked available matches on it automatically.
+      <br><span class="story-ref blue">US-REQ-01.01/.02</span> <span class="story-ref blue">US-MAT-04.04/.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Which days could you take?</span></div>
+      <div class="phone-content">
+        <div style="font-size:12px;color:var(--text-2);margin:2px 2px 8px;">Your available days</div>
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Mon 28 Dec</div>
+              <div class="m-sub">Early + Mid marked</div>
+            </div>
+            <span class="checkbox-box checked">&#10003;</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Tue 29 Dec</div>
+              <div class="m-sub">Early marked</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:11.5px;">
+          <span class="alert-icon">&#10060;</span>
+          <div>Wed 30 Dec can&rsquo;t be offered &mdash; you declared only 28 and 29 Dec available. Mark 30 Dec available first.</div>
+        </div>
+        <div class="wildcard-card on">
+          <div class="toggle on"></div>
+          <div class="m-row-block">
+            <div class="m-title" style="font-size:13.5px;">Any available day</div>
+            <div class="m-sub">Wildcard &mdash; match colleagues on any day you marked available</div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:11.5px;">
+          <span class="alert-icon">&#9889;</span>
+          <div>Exact inverse found automatically: someone who gives a day you want and wants the day you give (US-MAT-04.01).</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Continue</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Wildcard requests are flagged as such on the board (US-REQ-01.02).</li>
+        <li>A completed exact exchange creates <strong>no</strong> return shift for either member (US-MAT-04.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-01</span> <span class="story-ref blue">US-MAT-04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Review & post
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Review & Post">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 7 &mdash; Review &amp; Post</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Final review with the full leg summary and a preview of the warnings matching will attach for respondents. Posting is idempotent &mdash; a retried request with the same key creates exactly one record.
+      <br><span class="story-ref blue">US-REQ-01.01/.06</span> <span class="story-ref blue">US-MAT-02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Review request</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Summary &middot; Exchange</div>
+          <div class="agr-leg-row">
+            <div class="al-dir give">&#8593;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Sat 26 Dec &middot; Early</div>
+              <div class="m-sub">04:00 &ndash; 12:00 &middot; you give</div>
+            </div>
+            <span class="shift-chip early">&#127749; Early</span>
+          </div>
+          <div class="agr-leg-row">
+            <div class="al-dir take">&#8595;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Mon 28 Dec &middot; Early / Mid</div>
+              <div class="m-sub">you offered &middot; wildcard ON for other available days</div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">What respondents will see</div>
+          <div class="d-flex gap-8" style="flex-wrap:wrap;">
+            <span class="warn-chip ok">&#10003; rest check runs per candidate</span>
+            <span class="warn-chip estimated">estimated until rosters uploaded</span>
+            <span class="warn-chip info">your count: 3 of 4</span>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:11.5px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>NOT_DECLARED</strong> &mdash; if you had no declaration for this period, posting would be blocked here. You&rsquo;re declared for December &check;.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Post to board</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Idempotency-Key guards the client retry &mdash; one request, one response (US-REQ-01.06)</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Requests auto-expire when their give-date passes or the underlying availability expires (US-REQ-07).</li>
+        <li>The poster cancels from the request itself until an agreement forms (US-REQ-09).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-01</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Cover request + return explainer
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Cover & Return">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 7 &mdash; Cover Request &amp; Return-Shift Terms</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A cover request has one leg and no offered day. When both parties approve the agreement, exactly one return shift is created &mdash; owed by the requester to the coverer, due by the end of the following month.
+      <br><span class="story-ref blue">US-REQ-02.01/.02</span> <span class="story-ref blue">US-AGR-03.06</span> <span class="story-ref blue">US-RET-01.01/.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Cover request</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:4px solid var(--shift-early);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Sun 27 Dec &middot; Early</div>
+              <div class="m-sub">04:00 &ndash; 12:00 &middot; you need cover &middot; no day offered back</div>
+            </div>
+            <span class="shift-chip early">&#127749; Early</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-title" style="font-size:13px;margin-bottom:6px;">&#128260; What you&rsquo;ll owe</div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.55;">
+            On acceptance, <strong>1 return shift</strong> is created &mdash; you owe it to your coverer, due <strong>31 Jan 2027</strong>. Schedule it through a new agreement when you&rsquo;re ready; honour it and they confirm to clear it.
+          </div>
+          <div class="d-flex gap-8" style="margin-top:8px;flex-wrap:wrap;">
+            <span class="warn-chip estimated">bilateral only</span>
+            <span class="warn-chip estimated">whole units</span>
+            <span class="warn-chip info">reminders if overdue</span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:11.5px;">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>RETURN_RESTRICTED</strong> &mdash; restricted members cannot post cover requests. Exchanges remain available; the restriction lifts when the last overdue return is honoured.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Post cover request</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Return shifts can&rsquo;t be transferred to a third member or split (US-RET-01.05/.06) &mdash; tracked in Module 9.</li>
+        <li>Due date = end of month following the lock month (US-RET-01.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-02</span> <span class="story-ref blue">US-RET-01</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Broadcast confirm
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Broadcast">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 7 &mdash; Broadcast Confirmation</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Broadcasting notifies every eligible, declared colleague at once &mdash; exactly once per request, rate-limited to 3 broadcasts a day by default. Ineligible or not-swapping colleagues are never notified, and no chat is opened by a broadcast.
+      <br><span class="story-ref blue">US-REQ-03.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Broadcast</span></div>
+      <div class="phone-content">
+        <div class="bottom-sheet">
+          <div class="sheet-grab"></div>
+          <div class="sheet-title">Broadcast this request?</div>
+          <div class="m-card" style="margin:0 0 12px;">
+            <div class="m-row">
+              <span style="font-size:22px;">&#128228;</span>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:14px;">14 colleagues will be notified</div>
+                <div class="m-sub">RAMP &middot; G1 &middot; BLR &middot; declared for December</div>
+              </div>
+            </div>
+          </div>
+          <div class="m-list" style="margin-bottom:12px;">
+            <div class="m-list-row" style="padding:9px 12px;">
+              <span style="font-size:14px;">&#128101;</span>
+              <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">Not notified: SkyGull-31</div><div class="ml-sub">declared &ldquo;Not swapping this month&rdquo;</div></div>
+              <span class="warn-chip blocked">excluded</span>
+            </div>
+            <div class="m-list-row" style="padding:9px 12px;">
+              <span style="font-size:14px;">&#9888;&#65039;</span>
+              <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">Not notified: GATES &amp; G2 colleagues</div><div class="ml-sub">hard-key mismatch &mdash; never eligible</div></div>
+              <span class="warn-chip blocked">excluded</span>
+            </div>
+          </div>
+          <div class="alert alert-warning" style="font-size:11.5px;margin:0 0 12px;">
+            <span class="alert-icon">&#9888;&#65039;</span>
+            <div>One broadcast per request &middot; 3 broadcasts per day (default) &middot; limit resets at midnight in the employer&rsquo;s zone.</div>
+          </div>
+          <div class="d-flex gap-8">
+            <button class="btn btn-outline" style="flex:1;">Cancel</button>
+            <button class="btn btn-primary" style="flex:2;">Broadcast to 14</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Fourth broadcast of the day &rarr; RATE_LIMITED (US-REQ-03.03).</li>
+        <li>Responders appear in the request&rsquo;s responder list &mdash; selection flow in Module 5.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-03</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: Direct request
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="Direct Request">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 7 &mdash; Direct Request to a Saved Colleague</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A direct request notifies one named colleague &mdash; typically launched from a private label. Eligibility is enforced: a hard-key mismatch is refused with the block code, and the daily direct-request limit (10 by default) applies.
+      <br><span class="story-ref blue">US-REQ-04.01&ndash;.03</span> <span class="story-ref blue">US-SOC-01.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Direct request</span></div>
+      <div class="phone-content">
+        <div style="font-size:12px;color:var(--text-2);margin:2px 2px 8px;">Send to a saved colleague</div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">SkyHeron-07</div>
+              <div class="ml-sub">Ravi pair &middot; 7 swaps &middot; 3 returns honoured</div>
+            </div>
+            <span class="btn btn-blue btn-sm">Select</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">SkyKite-19</div>
+              <div class="ml-sub">Trusts nights &middot; 4 swaps &middot; 1 return honoured</div>
+            </div>
+            <span class="btn btn-outline btn-sm">Select</span>
+          </div>
+        </div>
+        <div class="bottom-sheet" style="margin-top:12px;">
+          <div class="sheet-grab"></div>
+          <div class="sheet-title">Send to SkyHeron-07?</div>
+          <div class="m-card" style="margin:0 0 10px;">
+            <div class="m-row">
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">Give 27 Dec &middot; offer 30 Dec</div>
+                <div class="m-sub">Only SkyHeron-07 is notified &mdash; no board posting</div>
+              </div>
+              <span class="shift-chip early">&#127749; Early</span>
+            </div>
+          </div>
+          <div class="alert alert-error" style="font-size:11.5px;margin:0 0 10px;">
+            <span class="alert-icon">&#10060;</span>
+            <div>Sending to SkyLark-55 was refused &mdash; <strong>GRADE_MISMATCH</strong> (G2). Hard blocks carry EMPLOYER_ / GRADE_ / DEPARTMENT_ / STATION_MISMATCH codes.</div>
+          </div>
+          <div class="d-flex gap-8">
+            <button class="btn btn-outline" style="flex:1;">Cancel</button>
+            <button class="btn btn-primary" style="flex:2;">Send direct request</button>
+          </div>
+          <div class="form-hint text-center" style="margin-top:8px;">10 direct requests per day &mdash; then RATE_LIMITED (US-REQ-04.03)</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Saved-colleague rows show plain reliability counts, never scores (US-SOC-02).</li>
+        <li>Direct requests to ineligible members are rejected with the hard-block code before any notification is sent (US-REQ-04.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-REQ-04</span> <span class="story-ref blue">US-SOC-01.04</span> <span class="story-ref">US-MAT-01.08</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 4 &mdash; Post a Request</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 7</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 12 - Notifications &amp; Roster Upload | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .notif-row { display: flex; gap: 10px; padding: 11px 12px; border-bottom: 1px solid #EAECF0; align-items: flex-start; }
+    .notif-row:last-child { border-bottom: none; }
+    .notif-row.unread { background: #F0F6FC; }
+    .notif-row .n-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    .pref-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-bottom: 1px solid #EAECF0; }
+    .pref-row:last-child { border-bottom: none; }
+    .parse-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .parse-table th { background: var(--navy); color: var(--white); padding: 5px 7px; text-align: left; }
+    .parse-table td { border: 1px solid var(--line); padding: 4px 7px; background: var(--white); color: var(--text); }
+    .parse-table tr.err td { background: #FEECEB; color: #B42318; }
+    .upload-zone {
+      border: 2px dashed var(--line); border-radius: 16px; padding: 22px 14px; text-align: center;
+      color: var(--neutral-400); background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Notification inbox
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Notification Inbox">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 7 &mdash; Notification Inbox</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Personal events notify immediately; opportunities arrive as a de-duplicated digest. The inbox records every event even when push is off, and all of a member&rsquo;s devices receive each notification. Invalid FCM tokens are pruned automatically.
+      <br><span class="story-ref blue">US-NOT-01.01</span> <span class="story-ref blue">US-NOT-01.05&ndash;.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Notifications</span><span class="appbar-action">&#9881;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-list" style="border:none;">
+          <div class="notif-row unread">
+            <div class="n-icon" style="background:#E2F7EC;color:var(--success);">&#10003;</div>
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Agreement locked</div>
+              <div class="ml-sub">A-1051 both approved &middot; identity revealed</div>
+            </div>
+            <span class="m-sub" style="font-size:10px;">now</span>
+          </div>
+          <div class="notif-row unread">
+            <div class="n-icon" style="background:#FEF0C7;color:#B54708;">&#128260;</div>
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Return reminder</div>
+              <div class="ml-sub">Schedule with SkyHeron-07 &middot; due 31 Jan</div>
+            </div>
+            <span class="m-sub" style="font-size:10px;">2h</span>
+          </div>
+          <div class="notif-row">
+            <div class="n-icon" style="background:var(--primary-light);color:var(--navy);">&#128204;</div>
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Match digest</div>
+              <div class="ml-sub">3 new opportunities for your available days</div>
+            </div>
+            <span class="m-sub" style="font-size:10px;">9h</span>
+          </div>
+          <div class="notif-row">
+            <div class="n-icon" style="background:#FEECEB;color:var(--danger);">&#9888;&#65039;</div>
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Restriction notice</div>
+              <div class="ml-sub">Cover requests blocked &middot; overdue return</div>
+            </div>
+            <span class="m-sub" style="font-size:10px;">1d</span>
+          </div>
+          <div class="notif-row">
+            <div class="n-icon" style="background:#EEF0FE;color:var(--violet);">&#9878;&#65039;</div>
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Report outcome</div>
+              <div class="ml-sub">Your report was reviewed &middot; action taken</div>
+            </div>
+            <span class="m-sub" style="font-size:10px;">3d</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128241;</span>
+          <div>Delivered to both your devices; works with push switched off &mdash; the inbox is the source of truth.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Types come from the Appendix C catalogue &mdash; each must fire with the right recipient (US-NOT-01.08).</li>
+        <li>Unread rows tinted #F0F6FC; tapping navigates to the target screen.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-NOT-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Notification preferences
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Preferences">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 7 &mdash; Preferences: Safety Notices Locked</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Members switch notification types on/off. Turning a type off stops the push but the inbox still records it. Restriction and suspension notices are safety-critical: they cannot be disabled and the toggle renders locked.
+      <br><span class="story-ref blue">US-NOT-02.01&ndash;.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Notifications</span></div>
+      <div class="phone-content">
+        <div class="m-list" style="border:none;">
+          <div class="pref-row">
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Match opportunities</div>
+              <div class="ml-sub">Digest of clean matches for your days</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="pref-row">
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Agreement events</div>
+              <div class="ml-sub">Approvals, locks, outcomes</div>
+            </div>
+            <div class="toggle on"></div>
+          </div>
+          <div class="pref-row">
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Return reminders</div>
+              <div class="ml-sub">Due-soon and daily overdue</div>
+            </div>
+            <div class="toggle"></div>
+          </div>
+          <div class="pref-row" style="background:#FEF6E7;">
+            <div class="m-row-block" style="flex:1;">
+              <div class="ml-title" style="font-size:13px;">Restriction &amp; suspension notices &#128274;</div>
+              <div class="ml-sub">Safety notices &mdash; always on</div>
+            </div>
+            <div class="toggle locked on"></div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#127764;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Quiet hours</div>
+              <div class="m-sub">20:00 &ndash; 04:00 BLR &middot; digests held until morning</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128233;</span>
+          <div>Push off &ne; gone: an inbox entry is written for every event regardless of these switches.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Locked toggle: saving an off-value for safety types is refused server-side too (US-NOT-02.02).</li>
+        <li>Return reminders off still records daily overdue entries to the inbox.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-NOT-02</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Roster upload intro
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Upload Intro">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 7 &mdash; Roster Upload: Template Only</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Uploads accept the CSV or Excel template only &mdash; PDFs and images are rejected as &ldquo;not the template&rdquo;. Oversized files are refused before parsing. Upgrading rest warnings from estimated to calculated is the payoff.
+      <br><span class="story-ref blue">US-ROS-01.01&ndash;.03</span> <span class="story-ref blue">US-ROS-01.05</span> <span class="story-ref blue">US-ROS-01.08</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Upload roster</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="border-left:3px solid var(--blue);">
+          <div style="font-size:30px;">&#128202;</div>
+          <div class="m-title" style="font-size:14px;margin-top:4px;">Why upload?</div>
+          <div class="m-sub" style="max-width:250px;margin:4px auto 0;">Rest warnings on your matches become <span class="warn-chip calc">calculated</span> instead of <span class="warn-chip estimated">estimated</span> when both sides upload.</div>
+        </div>
+        <div class="upload-zone" style="margin-top:12px;">
+          <div style="font-size:28px;">&#128228;</div>
+          <div style="font-size:13px;font-weight:600;color:var(--text);margin-top:4px;">Drop CSV or Excel template</div>
+          <div class="m-sub">December 2026 period &middot; max 2 MB</div>
+          <span class="btn btn-sm btn-blue" style="margin-top:10px;">Browse files</span>
+        </div>
+        <div class="m-list" style="margin-top:12px;">
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#128196;</div>
+            <div class="ml-body">
+              <div class="ml-title">Get the template</div>
+              <div class="ml-sub">roster-template-2026-12.csv / .xlsx</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:12px;">
+          <span class="alert-icon">&#9940;</span>
+          <div><strong>Rejected formats:</strong> PDF and image uploads never parse &mdash; convert to the template first. Oversized files are refused without reading them.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Same flow for CSV and Excel &mdash; identical review-and-confirm path (US-ROS-01.01/.02).</li>
+        <li>Upload is optional; availability declarations work without it (US-ROS-02.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-ROS-01</span> <span class="story-ref">J3</span> <span class="story-ref">J5</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Validation errors
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Validation Errors">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 7 &mdash; Row-Level Validation Errors</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Errors are plain-language and row-addressed (&ldquo;Row 7: invalid date&rdquo;) and nothing is imported until a clean file passes. A file covering the wrong period is rejected outright.
+      <br><span class="story-ref blue">US-ROS-01.06&ndash;.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Check your file</span></div>
+      <div class="phone-content">
+        <div class="alert alert-error" style="font-size:12.5px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>2 rows failed &mdash; nothing was imported.</strong> Fix the rows and re-upload the whole file.</div>
+        </div>
+        <div class="m-card" style="padding:10px 10px;">
+          <div style="overflow-x:auto;">
+            <table class="parse-table">
+              <tr><th>row</th><th>date</th><th>start</th><th>end</th><th>type</th></tr>
+              <tr><td>5</td><td>2026-12-05</td><td>20:00</td><td>04:00</td><td>Night</td></tr>
+              <tr><td>6</td><td>2026-12-06</td><td>20:00</td><td>04:00</td><td>Night</td></tr>
+              <tr class="err"><td>7</td><td>32/13/26</td><td>&mdash;</td><td>&mdash;</td><td>&#10005; invalid date</td></tr>
+              <tr><td>8</td><td>2026-12-08</td><td>04:00</td><td>12:00</td><td>Early</td></tr>
+              <tr class="err"><td>9</td><td>2026-12-09</td><td>22:00</td><td>&mdash;</td><td>&#10005; missing end time</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128197;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Wrong period</div>
+              <div class="m-sub">A November file for the December period is rejected with the same row-level detail</div>
+            </div>
+            <span class="warn-chip blocked">rejected</span>
+          </div>
+        </div>
+        <div class="d-flex gap-8">
+          <button class="btn btn-outline" style="flex:1;">Edit file</button>
+          <button class="btn btn-primary" style="flex:1;">Re-upload</button>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>All-or-nothing import: a single bad row means zero rows saved (US-ROS-01.06).</li>
+        <li>Copy avoids jargon &mdash; engineers get row numbers, members get plain words.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-ROS-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Review parsed rows
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Review Parsed Rows">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 7 &mdash; Review Before Confirm</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The review screen shows every parsed shift for the period; nothing is saved until the member confirms. Critically, a confirmed roster never touches availability &mdash; off/available declarations stay exactly as the member set them.
+      <br><span class="story-ref blue">US-ROS-01.01</span> <span class="story-ref blue">US-ROS-01.03&ndash;.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Review 22 shifts</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="padding:10px 10px;">
+          <div style="overflow-x:auto;">
+            <table class="parse-table">
+              <tr><th>date</th><th>start</th><th>end</th><th>type</th><th>status</th></tr>
+              <tr><td>2026-12-01</td><td>20:00</td><td>04:00</td><td>Night</td><td>new</td></tr>
+              <tr><td>2026-12-02</td><td>20:00</td><td>04:00</td><td>Night</td><td>new</td></tr>
+              <tr><td>2026-12-03</td><td>&mdash;</td><td>&mdash;</td><td>Off</td><td>new</td></tr>
+              <tr><td>2026-12-04</td><td>04:00</td><td>12:00</td><td>Early</td><td>new</td></tr>
+              <tr><td colspan="5" style="text-align:center;color:var(--neutral-400);">&hellip; 18 more rows &hellip;</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="m-stat-row">
+          <div class="m-stat"><div class="num">22</div><div class="lbl">shifts</div></div>
+          <div class="m-stat"><div class="num">9</div><div class="lbl">Early</div></div>
+          <div class="m-stat"><div class="num">13</div><div class="lbl">Night</div></div>
+          <div class="m-stat"><div class="num">9</div><div class="lbl">Off days</div></div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#9973;</span>
+          <div><strong>Your availability is untouched.</strong> Confirming this roster does not mark any day off or available &mdash; declarations remain yours alone.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Confirm roster</button>
+        <button class="btn btn-ghost btn-block">Discard</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>&ldquo;Availability unchanged&rdquo; is asserted by test US-ROS-01.04 &mdash; keep the banner.</li>
+        <li>Confirming activates rows for the period only; expiry deletes them at period end (US-ROS-03.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-ROS-01</span> <span class="story-ref blue">US-ROS-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Confirmed + calculated
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Confirmed">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 7 &mdash; Confirmed: Calculated Rest, Delete Path</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      With your roster active, rest warnings on your matches flip from estimated to calculated. You can delete the roster any time &mdash; dependent unapproved matches lapse (with a system message); approved agreements stand. Rows expire at period end regardless.
+      <br><span class="story-ref blue">US-ROS-02.01&ndash;.02</span> <span class="story-ref blue">US-ROS-03.01&ndash;.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Roster active</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="border:1.5px solid var(--success);padding:18px 14px;">
+          <div style="font-size:32px;">&#9989;</div>
+          <div class="m-title" style="margin-top:4px;">December roster active</div>
+          <div class="m-sub">22 shifts &middot; expires automatically at period end</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Effect on your matches</div>
+          <div class="req-card" style="margin-bottom:8px;">
+            <div class="rc-head">
+              <div class="m-row-block">
+                <div class="rc-title">27 Dec Early &middot; SkyKite-19&rsquo;s request</div>
+                <div class="rc-sub">Rest around the gained shift</div>
+              </div>
+            </div>
+            <div class="rc-foot">
+              <span class="warn-chip calc">&#128202; calculated &middot; 13.5h rest</span>
+              <span class="warn-chip ok">no warning</span>
+            </div>
+          </div>
+          <div class="m-sub">Previously shown as <span class="warn-chip estimated">&#128172; estimated</span> before both sides uploaded</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128465;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;color:var(--danger);">Delete roster</div>
+              <div class="m-sub">Unapproved matches depending on it lapse; approved agreements stand</div>
+            </div>
+            <span class="chip" style="color:var(--danger);border-color:#FBD3D0;">Delete</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Label flips estimated &rarr; calculated only when <strong>both</strong> parties uploaded (US-ROS-02.01/.02, J3).</li>
+        <li>Deletion writes a system message into affected chats &mdash; silent lapsing is not allowed.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-ROS-02</span> <span class="story-ref blue">US-ROS-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: Digest & quiet hours
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="Digest & Quiet Hours">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 7 &mdash; Opportunity Digest &amp; Quiet Hours</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Opportunities batch into one de-duplicated digest instead of individual pushes. During quiet hours the digest is held until the window ends. Push payloads contain a type and identifiers only &mdash; never message text, names or handles&rsquo; personal data.
+      <br><span class="story-ref blue">US-NOT-01.02&ndash;.04</span> <span class="story-ref blue">US-MAT-05.02&ndash;.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Digest preview</span></div>
+      <div class="phone-content">
+        <div class="push-toast" style="margin:0 auto 12px;">
+          <div class="pt-head">&#128204; AeroSwap<span class="pt-time">06:00</span></div>
+          <div>3 new shift matches for your available days &mdash; held overnight per your quiet hours</div>
+          <div class="pt-actions">
+            <button class="pt-btn">View board</button>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Inside the digest</div>
+          <div class="m-list-row" style="padding:8px 4px;">
+            <span class="shift-chip early">&#9728;&#65039; Early</span>
+            <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">27 Dec &middot; give 27 / offer 30</div></div>
+            <span class="warn-chip ok">clean</span>
+          </div>
+          <div class="m-list-row" style="padding:8px 4px;">
+            <span class="shift-chip night">&#127769; Night</span>
+            <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">29 Dec &middot; split child day</div></div>
+            <span class="warn-chip ok">clean</span>
+          </div>
+          <div class="m-list-row" style="padding:8px 4px;border-bottom:none;">
+            <span class="shift-chip mid">&#9728;&#65039; Mid</span>
+            <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">2 Jan &middot; give 2 / offer 6</div></div>
+            <span class="warn-chip ok">clean</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9888;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Excluded: warned candidates</div>
+              <div class="m-sub">A rest-warned request stays visible on the board but never enters the digest</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128273;</span>
+          <div><strong>Payload privacy:</strong> pushes carry a type + identifiers only &mdash; no text, no names; lock screens reveal nothing.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Digest runs as an idempotent job &mdash; duplicates collapse to one notification (US-XC-03.01).</li>
+        <li>Quiet hours respect the member&rsquo;s station timezone, not UTC.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-NOT-01</span> <span class="story-ref blue">US-MAT-05</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 12 &mdash; Notifications &amp; Roster Upload</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 7</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

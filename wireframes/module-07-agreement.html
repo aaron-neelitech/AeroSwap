@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7 - Agreement Card &amp; Employer Hand-off | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .option-card {
+      border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      background: var(--white); cursor: pointer;
+    }
+    .option-card.selected { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,94,184,0.12); }
+    .option-card .oc-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .option-card .oc-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .reveal-grid { display: flex; gap: 10px; margin: 10px 0; }
+    .reveal-card {
+      flex: 1; background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 12px; text-align: center;
+    }
+    .reveal-card .rv-avatar {
+      width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 8px; display: flex;
+      align-items: center; justify-content: center; font-size: 22px;
+    }
+    .reveal-card .rv-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .reveal-card .rv-id { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+    .reveal-card .rv-handle { margin-top: 6px; }
+    .doc-sheet {
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+      font-size: 12px; color: var(--text); box-shadow: var(--shadow);
+    }
+    .doc-sheet .ds-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted var(--line); }
+    .doc-sheet .ds-row:last-child { border-bottom: none; }
+    .doc-sheet .ds-row .k { color: var(--text-2); }
+    .doc-sheet .ds-row .v { font-weight: 600; }
+    .status-flow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; }
+    .status-flow .sf-step { padding: 4px 9px; border-radius: 999px; background: var(--neutral-50); border: 1px solid var(--line); color: var(--text-2); }
+    .status-flow .sf-step.done { background: #E2F7EC; border-color: #B8E8D0; color: #087443; }
+    .status-flow .sf-step.current { background: var(--primary-light); border-color: #C6DDF2; color: var(--navy); }
+    .status-flow .sf-arrow { color: var(--neutral-400); }
+    .lock-banner {
+      background: linear-gradient(135deg, #0F3D68 0%, #005EB8 100%); color: var(--white); border-radius: 16px;
+      padding: 16px; text-align: center; margin-bottom: 12px;
+    }
+    .lock-banner .lb-check { font-size: 30px; }
+    .lock-banner .lb-title { font-size: 16px; font-weight: 800; margin-top: 2px; }
+    .lock-banner .lb-sub { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+    /* Dark hero treatment — lock + reveal screen only */
+    .phone-content.dark .lock-banner {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .phone-content.dark .reveal-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .phone-content.dark .reveal-card .rv-name { color: #FFFFFF; text-shadow: 0 0 18px rgba(165,180,252,0.55); }
+    .phone-content.dark .reveal-card .rv-id { color: #B9D2EA; }
+    .phone-content.dark .alert-success { background: rgba(18,190,106,0.12); border-color: rgba(18,190,106,0.35); color: #A9EBC6; }
+    .phone-content.dark .alert-success strong { color: #D9F6E7; }
+    .phone-content.dark .alert-success .alert-icon { color: #4ADE80; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Create agreement card
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Create Agreement">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 9 &mdash; Create the Agreement Card</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Terms live in a structured card, not chat text. Eligibility is re-checked at the moment of creation, and any rest or
+      cap warnings are shown on the card itself.
+      <br><span class="story-ref blue">US-AGR-01.01</span> <span class="story-ref blue">US-AGR-01.03</span> <span class="story-ref blue">US-AGR-01.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">New agreement</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="agr-card">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Exchange agreement</div>
+              <div class="agr-id">with SkyHeron-07 &middot; draft</div>
+            </div>
+            <span class="badge badge-violet">&#9883; draft</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8595;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You give &mdash; 27 Dec &middot; Early</div>
+                <div class="m-sub">04:00&ndash;12:00 &middot; RAMP/G1 &middot; BLR</div>
+              </div>
+              <span class="shift-chip early">Early</span>
+            </div>
+            <div class="agr-leg-row">
+              <div class="al-dir take">&#8593;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You receive &mdash; 30 Dec &middot; Early</div>
+                <div class="m-sub">04:00&ndash;12:00 &middot; RAMP/G1 &middot; BLR</div>
+              </div>
+              <span class="shift-chip early">Early</span>
+            </div>
+            <div class="rc-foot" style="margin-top:8px;">
+              <span class="text-small text-muted">Return terms</span>
+              <span class="warn-chip ok">None &mdash; direct exchange</span>
+            </div>
+            <div class="rc-foot">
+              <span class="warn-chip estimated">&#9888;&#65039; 8h rest &middot; estimated</span>
+              <span class="info-icon">i</span>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Eligibility (employer, grade, department, station) is verified again right now &mdash; a suspended counterparty rejects the card.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Propose v1 to SkyHeron-07</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Card saves in <strong>proposed</strong> state at version 1 and is mirrored into the chat (US-AGR-01.01).</li>
+        <li>Legs come from the request; editing happens later and bumps the version.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-01</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Return terms selector
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Return Terms">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 9 &mdash; Return Terms (None / Date / Open)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A cover agreement has one leg plus return terms: none, a pinned future date, or open. On lock, an open or dated cover
+      creates exactly one return shift owed by the requester to the coverer, due end of next month.
+      <br><span class="story-ref blue">US-AGR-01.02</span> <span class="story-ref blue">US-AGR-01.05</span> <span class="story-ref blue">US-AGR-03.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Cover &middot; return terms</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Cover &mdash; 26 Dec &middot; Night</div>
+              <div class="m-sub">SkyKite-19 covers your shift &middot; one leg</div>
+            </div>
+            <span class="shift-chip night">Night</span>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">No return</div>
+              <div class="oc-sub">Pure favour &mdash; nothing owed</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="option-card selected">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">Pinned return date</div>
+              <div class="oc-sub">Sat 2 Jan 2027 &middot; Night &middot; must be in the future</div>
+            </div>
+            <span class="checkbox-box checked">&#10003;</span>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">Open return</div>
+              <div class="oc-sub">Agree the date later in chat &mdash; due by 31 Jan 2027</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:11.5px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div>On lock, a return shift is created &mdash; you owe SkyKite-19 one shift. A past date is rejected.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Save return terms</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Return units are whole shifts &mdash; halves are impossible (US-RET-01.06).</li>
+        <li>The return shift lifecycle (scheduling, honour, overdue) is Module 9.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-01.02</span> <span class="story-ref blue">US-AGR-01.05</span> <span class="story-ref">US-RET-01</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Proposed v1 + approvals
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Proposed v1">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 9 &mdash; Proposed v1 &amp; Dual Approval</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Each party approves the exact version they see. One approval moves the card to one_approved; both approvals on the
+      same version lock it.
+      <br><span class="story-ref blue">US-AGR-03.01</span> <span class="story-ref blue">US-AGR-03.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">AGR-2311</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="agr-card">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Exchange agreement</div>
+              <div class="agr-id">AGR-2311 &middot; <span class="agr-version">v1 &middot; proposed</span></div>
+            </div>
+            <span class="badge badge-forapproval">&#9203; proposed</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8595;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You give &mdash; 27 Dec &middot; Early</div>
+                <div class="m-sub">04:00&ndash;12:00 &middot; BLR</div>
+              </div>
+            </div>
+            <div class="agr-leg-row">
+              <div class="al-dir take">&#8593;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You receive &mdash; 30 Dec &middot; Early</div>
+                <div class="m-sub">04:00&ndash;12:00 &middot; BLR</div>
+              </div>
+            </div>
+            <div class="rc-foot">
+              <span class="warn-chip estimated">&#9888;&#65039; 8h rest &middot; estimated</span>
+              <span class="warn-chip ok">&#10003; within caps</span>
+            </div>
+            <div class="approve-track">
+              <div class="approve-pill done">&#10003; SkyHeron-07</div>
+              <div class="approve-pill waiting">&#9203; You</div>
+            </div>
+            <div class="text-small text-muted text-center" style="margin-top:6px;">SkyHeron-07 approved v1 &middot; 15 Dec 09:40</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Approve v1</button>
+        <div class="text-center" style="margin-top:10px;">
+          <span class="chip">&#9998; Request edit</span>&nbsp;<span class="chip">Decline</span>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Warnings stay advisory &mdash; both parties may approve anyway (US-MAT-03.04).</li>
+        <li>Estimated &rarr; calculated label flips when both upload rosters (US-MAT-02.07/.08).</li>
+        <li>Declining a proposal reopens the request if its date hasn&rsquo;t passed (US-AGR-08.05).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-01</span> <span class="story-ref blue">US-AGR-03</span> <span class="story-ref">US-AGR-08.05</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Edit → v2 resets approvals
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Edit Resets v2">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 9 &mdash; Any Edit Resets Both Approvals</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      An edit bumps the version to v2, clears both approvals, notifies both parties and writes a system message. Approving
+      a stale version returns AGREEMENT_VERSION_STALE; after lock, edits return AGREEMENT_LOCKED.
+      <br><span class="story-ref blue">US-AGR-02.01</span> <span class="story-ref blue">US-AGR-02.02</span> <span class="story-ref blue">US-AGR-02.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">AGR-2311</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#9998;&#65039;</span>
+          <div><strong>Edited to v2.</strong> Both approvals were reset &mdash; each side must re-approve the new terms.</div>
+        </div>
+        <div class="agr-card">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Exchange agreement</div>
+              <div class="agr-id">AGR-2311 &middot; <span class="agr-version">v2 &middot; proposed</span> &middot; edited 15 Dec 09:11</div>
+            </div>
+            <span class="badge badge-forapproval">&#9203; proposed</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8595;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You give &mdash; 27 Dec &middot; Early</div>
+                <div class="m-sub">unchanged from v1</div>
+              </div>
+            </div>
+            <div class="agr-leg-row">
+              <div class="al-dir take">&#8593;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">You receive &mdash; 31 Dec &middot; Early</div>
+                <div class="m-sub" style="color:var(--blue);">changed &mdash; was 30 Dec in v1</div>
+              </div>
+            </div>
+            <div class="approve-track">
+              <div class="approve-pill">&#9711; SkyHeron-07</div>
+              <div class="approve-pill">&#9711; You</div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9888;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:12.5px;color:var(--danger);">AGREEMENT_VERSION_STALE</div>
+              <div class="m-sub">Approving from a stale v1 screen is rejected &mdash; reload v2</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Approve v2</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Concurrent approve-vs-edit resolves consistently &mdash; never an approval bound to changed terms (US-AGR-02.04).</li>
+        <li>Editing recalculates expiry from the edit time (US-AGR-06.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-02</span> <span class="story-ref">US-AGR-06.04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Lock + identity reveal
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Lock + Reveal">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 9 &mdash; Both Approve &rarr; Lock &amp; Identity Reveal</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The lock commits atomically: terms freeze, availability is consumed, competing matches lapse, counters increment,
+      cover return shifts are created. Real names and employee IDs are revealed to the two parties only now, as a snapshot.
+      <br><span class="story-ref blue">US-AGR-03.02</span> <span class="story-ref blue">US-AGR-03.07</span> <span class="story-ref blue">US-AGR-04.02</span> <span class="story-ref blue">US-AGR-04.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">AGR-2311</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content dark">
+        <div class="lock-banner">
+          <div class="lb-check">&#128274;</div>
+          <div class="lb-title">Agreement locked</div>
+          <div class="lb-sub">Both approved v2 &middot; 15 Dec 2026, 11:03 &middot; terms are frozen</div>
+        </div>
+        <div class="reveal-grid">
+          <div class="reveal-card">
+            <div class="rv-avatar" style="background:rgba(232,241,250,0.16);color:#E8F1FA;">&#129413;</div>
+            <div class="rv-name">Priya Raman</div>
+            <div class="rv-id" style="margin-top:4px;"><span class="dc-chip blue" style="font-size:11px;">EMP-10432</span></div>
+            <div class="rv-id" style="margin-top:3px;">RAMP/G1 &middot; BLR</div>
+            <div class="rv-handle"><span class="handle-tag" style="font-size:10.5px;">SkyFalcon-42</span></div>
+          </div>
+          <div class="reveal-card">
+            <div class="rv-avatar" style="background:rgba(238,240,254,0.16);color:#DDE1FC;">&#129413;</div>
+            <div class="rv-name">Arjun Nair</div>
+            <div class="rv-id" style="margin-top:4px;"><span class="dc-chip blue" style="font-size:11px;">EMP-10277</span></div>
+            <div class="rv-id" style="margin-top:3px;">RAMP/G1 &middot; BLR</div>
+            <div class="rv-handle"><span class="handle-tag" style="font-size:10.5px;">SkyHeron-07</span></div>
+          </div>
+        </div>
+        <div class="alert alert-success" style="font-size:11.5px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Identities are revealed <strong>only to the two of you</strong>, as at approval &mdash; later profile changes never alter this snapshot.</div>
+        </div>
+        <div class="m-card darkglass">
+          <div class="m-row">
+            <span style="font-size:16px;">&#128197;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:12.5px;">Availability consumed</div>
+              <div class="m-sub">27 &amp; 30 Dec no longer matchable &middot; other open matches lapsed</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-blue btn-block btn-lg">Get confirmation document</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Any failure mid-lock rolls back everything &mdash; no partial application (US-AGR-03.07).</li>
+        <li>Counters increment once per member for the period (US-AGR-03.05); cover locks create the return shift (US-AGR-03.06).</li>
+        <li>Third parties can never fetch these identities (US-AGR-04.04); the snapshot survives later cancellation (US-AGR-04.06).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-03</span> <span class="story-ref blue">US-AGR-04</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Confirmation document
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Confirmation Doc">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 9 &mdash; Confirmation Document (PDF + Text)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The lock produces a PDF and a copy-paste text version from the employer&rsquo;s template. Old agreements keep the template
+      version in force at their lock time; download links are private and expire quickly.
+      <br><span class="story-ref blue">US-AGR-05.01</span> <span class="story-ref blue">US-AGR-05.03</span> <span class="story-ref blue">US-AGR-05.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Confirmation</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="doc-sheet">
+          <div class="text-center" style="margin-bottom:8px;">
+            <strong style="font-size:13px;">SKYHANDLE &mdash; SHIFT EXCHANGE CONFIRMATION</strong><br>
+            <span class="text-small text-muted">Template v3 &middot; AGR-2311 &middot; issued 15 Dec 2026</span>
+          </div>
+          <div class="ds-row"><span class="k">Employee A</span><span class="v">Priya Raman &middot; EMP-10432</span></div>
+          <div class="ds-row"><span class="k">Employee B</span><span class="v">Arjun Nair &middot; EMP-10277</span></div>
+          <div class="ds-row"><span class="k">A transfers</span><span class="v">27 Dec 2026 &middot; Early 04:00&ndash;12:00</span></div>
+          <div class="ds-row"><span class="k">B transfers</span><span class="v">31 Dec 2026 &middot; Early 04:00&ndash;12:00</span></div>
+          <div class="ds-row"><span class="k">Department / Grade / Station</span><span class="v">RAMP &middot; G1 &middot; BLR</span></div>
+          <div class="ds-row"><span class="k">Both approved</span><span class="v">15 Dec 2026, 11:03 UTC</span></div>
+        </div>
+        <div class="d-flex gap-8" style="margin-top:12px;">
+          <button class="btn btn-primary" style="flex:1;">&#11015;&#65039; PDF</button>
+          <button class="btn btn-outline" style="flex:1;">&#128203; Copy text</button>
+        </div>
+        <div class="form-hint text-center" style="margin-top:8px;">Private link &middot; expires in 15 minutes &middot; parties only</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Fields and their order follow the employer template (US-AGR-05.02).</li>
+        <li>Clipboard holds the full text version (US-AGR-05.06).</li>
+        <li>A non-party requesting the document is refused (US-AGR-05.05).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-05</span> <span class="story-ref">US-HIS-03.04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: Employer outcome recording
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="Employer Outcome">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 9 &mdash; Recording the Employer&rsquo;s Decision</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The app never approves anything itself &mdash; members record what the employer decided. Either party can record; the
+      statuses run both_approved &rarr; submitted &rarr; employer_approved &rarr; completed, with rejected and withdrawn as exits.
+      <br><span class="story-ref blue">US-AGR-07.01</span> <span class="story-ref blue">US-AGR-07.06</span> <span class="story-ref blue">US-AGR-07.08</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">AGR-2311 &middot; outcome</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="status-flow" style="margin-bottom:12px;">
+          <span class="sf-step done">both approved</span><span class="sf-arrow">&rarr;</span>
+          <span class="sf-step current">submitted</span><span class="sf-arrow">&rarr;</span>
+          <span class="sf-step">employer approved</span><span class="sf-arrow">&rarr;</span>
+          <span class="sf-step">completed</span>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">&#128228; Submitted to employer</div>
+              <div class="oc-sub">You handed the confirmation to the roster office &middot; counterparty notified</div>
+            </div>
+            <span class="checkbox-box checked">&#10003;</span>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">&#9989; Approved by employer</div>
+              <div class="oc-sub">Needs Arjun&rsquo;s confirmation before completing</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">&#10060; Rejected by employer</div>
+              <div class="oc-sub">Availability is released; the swap no longer occupies days</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="oc-title">&#8635; Withdrawn</div>
+              <div class="oc-sub">Cancels the agreement and reverses counters</div>
+            </div>
+            <span class="checkbox-box"></span>
+          </div>
+        </div>
+        <div class="form-hint text-center">Outcomes are only recordable from both_approved &mdash; earlier attempts are rejected as illegal transitions.</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Recording Submitted notifies the counterparty (US-AGR-07.01).</li>
+        <li>Rejected frees the consumed availability (US-AGR-07.04); Withdrawn cancels and reverses counters (US-AGR-07.05).</li>
+        <li>No actor &mdash; member or operator &mdash; can set employer_approved without a recorded outcome (US-AGR-07.08).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-07</span> <span class="story-ref">US-OPS-03.02</span> <span class="story-ref">J1</span> <span class="story-ref">J5</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 8: Counterparty confirm / dispute
+     ============================================================ -->
+<div class="screen" id="screen-8" data-title="Confirm / Dispute">
+  <div class="screen-label">&#8505;&#65039; Screen 8 of 9 &mdash; Counterparty Confirms or Disputes</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A recorded &ldquo;Approved by employer&rdquo; needs the other party&rsquo;s confirmation to complete. A dispute flags the outcome,
+      blocks completion, and surfaces the agreement in the operator queue for cancellation.
+      <br><span class="story-ref blue">US-AGR-07.02</span> <span class="story-ref blue">US-AGR-07.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">AGR-2311</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <span style="font-size:20px;">&#128228;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">SkyHeron-07 recorded: Approved</div>
+              <div class="m-sub">&ldquo;Roster office accepted &mdash; 16 Dec, 10:20&rdquo;</div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card text-center" style="padding:18px 14px;">
+          <div class="m-title" style="font-size:14px;">Does this match what you know?</div>
+          <div class="m-sub" style="margin:4px auto 12px;max-width:250px;">Confirming moves the swap to completed. Disputing flags it for operator review &mdash; it will not complete.</div>
+          <button class="btn btn-success" style="width:100%;margin-bottom:8px;">&#10003; Confirm &mdash; complete the swap</button>
+          <button class="btn btn-outline" style="width:100%;color:var(--danger);border-color:#FBD3D0;">&#9878;&#65039; Dispute this outcome</button>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9878;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:12.5px;">If you dispute</div>
+              <div class="m-sub">Outcome is flagged disputed &middot; status stays put &middot; the operator sees it in the dispute queue and may cancel (never approve)</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Confirm path: employer_approved &rarr; completed (US-AGR-07.02).</li>
+        <li>Dispute path: operator queue, cancel-only resolution (US-AGR-07.03, US-OPS-03.01).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-07.02</span> <span class="story-ref blue">US-AGR-07.03</span> <span class="story-ref">US-OPS-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 9: Expiry
+     ============================================================ -->
+<div class="screen" id="screen-9" data-title="Expiry">
+  <div class="screen-label">&#8505;&#65039; Screen 9 of 9 &mdash; Unapproved Agreements Expire</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A proposal expires 72 hours after it was made &mdash; or 24 hours before the first affected shift, whichever comes
+      first. Both-approved agreements never expire; any edit restarts the clock.
+      <br><span class="story-ref blue">US-AGR-06.01</span> <span class="story-ref blue">US-AGR-06.02</span> <span class="story-ref blue">US-AGR-06.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Agreements</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="agr-card" style="opacity:0.75;">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Exchange agreement</div>
+              <div class="agr-id">AGR-2302 &middot; v1 &middot; proposed 5 Dec, 18:00</div>
+            </div>
+            <span class="badge badge-expired">&#9203; Expired</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8595;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">20 Dec &middot; Early</div>
+                <div class="m-sub">expired 8 Dec, 18:00 &mdash; 72h rule</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="agr-card" style="opacity:0.75;">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Exchange agreement</div>
+              <div class="agr-id">AGR-2305 &middot; v1 &middot; proposed 5 Dec, 09:00</div>
+            </div>
+            <span class="badge badge-expired">&#9203; Expired</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8595;</div>
+              <div class="m-row-block">
+                <div class="m-title" style="font-size:13px;">6 Dec, 14:00 &middot; Early</div>
+                <div class="m-sub">earlier rule won &mdash; expired at 24h before first shift</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128337;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Expiry rules</div>
+              <div class="m-sub">72h from proposal &middot; or 24h before first shift &middot; approved never expires &middot; edits recalculate from edit time</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:11.5px;">
+          <span class="alert-icon">&#128276;</span>
+          <div>Expiry writes a system message in the chat and notifies both members.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Both-approved agreements are immune (US-AGR-06.03).</li>
+        <li>System message + notification accompany every expiry (US-AGR-06.01).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AGR-06</span> <span class="story-ref">J6</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 7 &mdash; Agreement Card &amp; Employer Hand-off</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 9</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

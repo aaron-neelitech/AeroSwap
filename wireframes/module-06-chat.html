@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 - Chat: Private &amp; Protected | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .conn-strip {
+      display: flex; align-items: center; gap: 8px; background: #FEF6E7; border: 1px solid #FDE0B2;
+      color: #935F0B; font-size: 11.5px; font-weight: 600; border-radius: 10px; padding: 7px 12px; margin-bottom: 8px;
+    }
+    .conn-strip .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); flex-shrink: 0; }
+    .conn-strip.err { background: #FEECEB; border-color: #FBD3D0; color: #B42318; }
+    .conn-strip.err .pulse { background: var(--danger); }
+    .identity-lock {
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .reason-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--text-2); cursor: pointer; background: var(--white); }
+    .reason-chip.active { background: #FEECEB; border-color: #FBD3D0; color: #B42318; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Chats list
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Chats List">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 6 &mdash; Chats List</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Chat rooms exist only between members connected by a request response. There is no way to open a chat with an
+      unconnected member &mdash; no UI action and no direct API route.
+      <br><span class="story-ref blue">US-CHT-01.01</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Chats</span><span class="appbar-action">&#9851;</span></div>
+      <div class="phone-content">
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#129413;</div>
+            <div class="ml-body">
+              <div class="ml-title d-flex align-center gap-8">SkyHeron-07 <span class="badge badge-approved" style="font-size:10px;">agreement live</span></div>
+              <div class="ml-sub">Can you do the 28th? &middot; 2m ago</div>
+            </div>
+            <div class="ml-end"><span class="tab-badge">2</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#129414;</div>
+            <div class="ml-body">
+              <div class="ml-title d-flex align-center gap-8">SkyKite-19 <span class="badge badge-cancelled" style="font-size:10px;">closed</span></div>
+              <div class="ml-sub">&#128274; Swap completed &middot; read-only &middot; 11 Dec</div>
+            </div>
+            <div class="ml-end"><span class="ml-chevron">&#8250;</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#129417;</div>
+            <div class="ml-body">
+              <div class="ml-title d-flex align-center gap-8">SkyOwl-23 <span class="badge badge-expired" style="font-size:10px;">expired</span></div>
+              <div class="ml-sub">&#128274; Request expired &mdash; conversation closed &middot; 9 Dec</div>
+            </div>
+            <div class="ml-end"><span class="ml-chevron">&#8250;</span></div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Messages are text-only and stored encrypted. Bodies are deleted after retention; the agreement record remains.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<div class="t-dot"></div></div>
+        <div class="phone-tab active"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><div class="t-dot"></div></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<div class="t-dot"></div></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>A direct API call to open a chat with an unconnected member returns not found (US-CHT-01.01, level S).</li>
+        <li>Realtime delivery target: under one second (US-CHT-01.02).</li>
+        <li>Closed rooms stay listed, read-only, until retention cleans bodies (US-CHT-06).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-01</span> <span class="story-ref blue">US-CHT-06</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Conversation with system messages
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Conversation">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 6 &mdash; Conversation &amp; Immutable System Messages</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      System messages narrate the agreement lifecycle (create, edit, approve, cancel, expire), are styled apart from user
+      text, and cannot be edited or deleted by anyone &mdash; no such endpoint exists.
+      <br><span class="story-ref blue">US-CHT-05.01</span> <span class="story-ref blue">US-CHT-05.02</span> <span class="story-ref blue">US-CHT-05.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title"><span class="handle-tag" style="font-size:11px;">&#129413; SkyHeron-07</span></span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="chat-scroll">
+          <div class="chat-day-sep">14 DEC</div>
+          <div class="bubble system">&#128274; Chat opened for request REQ-8814</div>
+          <div class="bubble them">Hi! I can take the 27th if you cover my 30th Early.<span class="b-meta">14:02</span></div>
+          <div class="bubble me">The 30th works. Drafting the agreement now.<span class="b-meta">14:05 &#10003;&#10003;</span></div>
+          <div class="bubble system">&#128274; Agreement AGR-2311 created &mdash; v1 proposed</div>
+          <div class="chat-day-sep">15 DEC</div>
+          <div class="bubble system">&#128274; AGR-2311 edited to v2 &mdash; all approvals reset</div>
+          <div class="bubble them">Changed my offer to the 31st &mdash; ok?<span class="b-meta">09:11</span></div>
+          <div class="bubble me">Yes, better for me too.<span class="b-meta">09:14 &#10003;&#10003;</span></div>
+          <div class="bubble system">&#128274; SkyFalcon-42 approved v2</div>
+        </div>
+        <div class="chat-inputbar">
+          <div class="ci-field">Message&hellip;</div>
+          <div class="ci-send">&#10148;</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>System rows carry a lock glyph and dashed indigo styling &mdash; visually distinct from user bubbles (US-CHT-05.01).</li>
+        <li>Every lifecycle event writes its system message (US-CHT-05.03).</li>
+        <li>Message bodies are encrypted at rest (US-CHT-01.06).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-05</span> <span class="story-ref">US-AGR-02</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Report / block
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Report / Block">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 6 &mdash; Report or Block</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Report and Block controls are always visible in an open conversation. A report lands in the operator queue with the
+      conversation attached; blocking hides both members from each other until unblocked.
+      <br><span class="story-ref blue">US-CHT-04.01</span> <span class="story-ref blue">US-CHT-04.02</span> <span class="story-ref blue">US-CHT-04.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Chat</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content" style="opacity:0.55;">
+        <div class="chat-scroll">
+          <div class="bubble them">Are you still ok for the 27th?<span class="b-meta">13:58</span></div>
+          <div class="bubble me">Yes &mdash; agreement is proposed.<span class="b-meta">14:01 &#10003;&#10003;</span></div>
+        </div>
+      </div>
+      <div class="phone-content" style="padding-top:0;">
+        <div class="bottom-sheet">
+          <div class="sheet-grab"></div>
+          <div class="sheet-title">Report or block SkyHeron-07</div>
+          <div class="d-flex gap-8" style="flex-wrap:wrap;margin-bottom:10px;">
+            <span class="reason-chip active">Abuse</span>
+            <span class="reason-chip">Harassment</span>
+            <span class="reason-chip">Spam</span>
+            <span class="reason-chip">Other</span>
+          </div>
+          <div class="form-group">
+            <div class="form-input" style="min-height:56px;font-size:12.5px;color:var(--neutral-400);">Add context (optional)&hellip;</div>
+          </div>
+          <button class="btn btn-danger btn-block" style="margin-bottom:8px;">&#9873;&#65039; Submit report</button>
+          <button class="btn btn-outline btn-block">&#128683; Block this member</button>
+          <div class="form-hint" style="margin-top:8px;">
+            Reporting attaches this conversation for the operator review. Blocking stops delivery and hides both members&rsquo; requests from each other &mdash; unblocking restores visibility.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Blocked member&rsquo;s messages are not delivered; neither sees the other&rsquo;s requests (US-CHT-04.01).</li>
+        <li>Report closes the loop: the reporter receives an outcome notification (US-CHT-04.05).</li>
+        <li>Store-rules compliance: visible controls are a hard requirement (US-CHT-04.03, NFR-08).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-04</span> <span class="story-ref">US-OPS-01</span> <span class="story-ref">J8</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Pre-approval identity masking
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Identity Masked">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 6 &mdash; Identity Masked Before Both Approvals</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The system never supplies another member&rsquo;s contact details &mdash; only the handle. Text the user types is delivered
+      exactly as typed, so members may share their own number if they choose.
+      <br><span class="story-ref blue">US-CHT-01.04</span> <span class="story-ref blue">US-CHT-01.05</span> <span class="story-ref blue">US-AGR-04.01</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title"><span class="handle-tag" style="font-size:11px;">&#129414; SkyKite-19</span></span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="identity-lock" style="margin-bottom:10px;">
+          <div class="ml-icon violet" style="width:42px;height:42px;font-size:19px;">&#128274;</div>
+          <div class="m-row-block">
+            <div class="m-title" style="font-size:13px;">Real name &amp; employee ID: locked</div>
+            <div class="m-sub">Revealed to both parties only when you both approve the agreement</div>
+          </div>
+          <span class="info-icon">i</span>
+        </div>
+        <div class="chat-scroll">
+          <div class="bubble them">If you take my 21st Night I can cover your 24th.<span class="b-meta">10:12</span></div>
+          <div class="bubble me">Deal. My number is 555-0142 if you want to coordinate outside the app.<span class="b-meta">10:15 &#10003;&#10003;</span></div>
+          <div class="bubble them">Thanks &mdash; 555-0177 mine.<span class="b-meta">10:16</span></div>
+        </div>
+        <div class="alert alert-info" style="font-size:11.5px;margin-top:8px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>The app masks nothing you type yourself &mdash; but it never reveals the other side&rsquo;s identity for you.</div>
+        </div>
+        <div class="chat-inputbar">
+          <div class="ci-field">Message&hellip;</div>
+          <div class="ci-send">&#10148;</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Requesting the counterparty&rsquo;s identity before both approvals returns nothing (US-AGR-04.01, level S).</li>
+        <li>No screen or API supplies another member&rsquo;s contact details (US-CHT-01.05).</li>
+        <li>Black-box scans assert the real name/employee ID never appear pre-approval (US-XC-05.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-01.04</span> <span class="story-ref blue">US-CHT-01.05</span> <span class="story-ref">US-XC-05</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Closed read-only chat
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Closed Chat">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 6 &mdash; Closed, Read-Only Chat</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      A chat closes when its agreement completes or the request date passes. After the retention window (default 90 days,
+      configurable) message bodies are deleted; the agreement record and its audit trail remain.
+      <br><span class="story-ref blue">US-CHT-06.01</span> <span class="story-ref blue">US-CHT-06.03</span> <span class="story-ref blue">US-CHT-06.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar">
+        <span class="appbar-back">&#8592;</span>
+        <span class="appbar-title"><span class="handle-tag" style="font-size:11px;">&#129414; SkyKite-19</span></span>
+        <span class="badge badge-cancelled" style="font-size:10px;">Closed</span>
+      </div>
+      <div class="phone-content">
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Completed 12 Dec 2026 &middot; this conversation is read-only and its history will be cleared after 90 days.</div>
+        </div>
+        <div class="chat-scroll">
+          <div class="bubble system">&#128274; Agreement AGR-2298 created &mdash; v1 proposed</div>
+          <div class="bubble system">&#128274; AGR-2298 both-approved &mdash; identities revealed</div>
+          <div class="bubble me">Great, submitting to the employer today.<span class="b-meta">11 Dec &#10003;&#10003;</span></div>
+          <div class="bubble system">&#128274; Employer approved &mdash; swap completed</div>
+        </div>
+        <div class="chat-inputbar" style="opacity:0.55;">
+          <div class="ci-field" style="background:var(--neutral-100);">Chat is closed &mdash; read-only</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Also closes on date-pass without agreement (US-CHT-06.02).</li>
+        <li>Retention deletes bodies only &mdash; completed-swap records survive for history and audit (US-CHT-06.03).</li>
+        <li>Employer can shorten retention (e.g. 30 days) without a deploy (US-CHT-06.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-06</span> <span class="story-ref">US-HIS-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Offline & connection states
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Offline States">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 6 &mdash; Offline, Retry &amp; Reconnect</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Messages survive connectivity loss: writes are stored first and announced second, sends show state and retry without
+      duplicating, and reconnection catches up from the last message id. The socket is kept alive with ping/pong and works
+      across realtime replicas.
+      <br><span class="story-ref blue">US-CHT-02.01</span> <span class="story-ref blue">US-CHT-02.05</span> <span class="story-ref blue">US-CHT-02.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9675;&#9675;&#9675;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Chat</span><span class="appbar-action">&#8942;</span></div>
+      <div class="phone-content">
+        <div class="conn-strip"><span class="pulse"></span> Reconnecting&hellip; attempt 3 &middot; next try in 16s (backoff 4s &rarr; 8s &rarr; 16s)</div>
+        <div class="chat-scroll">
+          <div class="bubble them">See you on the 27th then.<span class="b-meta">13:44</span></div>
+          <div class="bubble me">Perfect &mdash; submitted to employer.<span class="b-meta">13:46 &#10003;&#10003;</span></div>
+          <div class="bubble me">Also I can&hellip;<span class="send-state">Sending&hellip;</span></div>
+          <div class="bubble me">Pick up the 31st too?<span class="send-state failed">&#9888;&#65039; Failed &mdash; tap to retry</span></div>
+        </div>
+        <div class="alert alert-info" style="font-size:11.5px;margin-top:6px;">
+          <span class="alert-icon">&#128260;</span>
+          <div>On reconnect: sync from last message id &mdash; each missed message arrives once, in order. Text-only chat: attachments are not offered and non-text kinds are rejected by the API.</div>
+        </div>
+        <div class="chat-inputbar">
+          <div class="ci-field">Message&hellip;</div>
+          <div class="ci-send">&#10148;</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Store-then-announce: an announce failure still leaves the message stored for sync (US-CHT-02.05).</li>
+        <li>Retry is idempotent by message id &mdash; no duplicates after socket + catch-up overlap (US-CHT-02.02, .06).</li>
+        <li>Ping/pong every 25&ndash;30s keeps connections past the 240s platform limit (US-CHT-02.04); delivery works across replicas (US-CHT-03.01).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-CHT-02</span> <span class="story-ref blue">US-CHT-03</span> <span class="story-ref blue">US-CHT-01.03</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 6 &mdash; Chat: Private &amp; Protected</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 6</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSwap — Wireframe Flows</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--neutral-100); }
+
+    .hero {
+      background: linear-gradient(135deg, #0F3D68 0%, #0B2E52 45%, #005EB8 100%);
+      color: var(--white);
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 32px; font-weight: 700; color: var(--white); margin-bottom: 8px; letter-spacing: -0.5px; }
+    .hero .subtitle { font-size: 16px; opacity: 0.85; margin-bottom: 4px; }
+    .hero .meta { font-size: 13px; opacity: 0.6; margin-top: 12px; }
+    .hero .logo-text { font-size: 44px; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; }
+    .hero .logo-text span { color: #7ECFFF; }
+
+    .stats-bar { display: flex; justify-content: center; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+    .stat-item { text-align: center; }
+    .stat-item .stat-num { font-size: 28px; font-weight: 700; }
+    .stat-item .stat-label { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .page-content { max-width: 1120px; margin: 0 auto; padding: 32px 24px 48px; }
+
+    .wave-section { margin-bottom: 32px; }
+    .wave-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--neutral-200);
+    }
+    .wave-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px;
+      color: var(--white); border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .wave-badge.wave-1 { background: linear-gradient(135deg, #0F3D68, #005EB8); box-shadow: 0 2px 8px rgba(0,94,184,0.3); }
+    .wave-badge.wave-2 { background: #6366F1; }
+    .wave-badge.wave-3 { background: #6366F1; }
+    .wave-title { font-size: 18px; font-weight: 600; color: var(--neutral-900); }
+    .wave-desc { font-size: 13px; color: var(--neutral-600); }
+
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .module-card {
+      background: var(--white); border: 1px solid var(--neutral-200); border-radius: var(--radius-lg);
+      padding: 20px; box-shadow: var(--shadow-sm); transition: all 0.2s;
+      display: flex; flex-direction: column; position: relative;
+    }
+    .module-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--primary); }
+    .module-card .module-num {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--neutral-400); margin-bottom: 6px;
+    }
+    .module-card .module-name { font-size: 16px; font-weight: 600; color: var(--neutral-900); margin-bottom: 8px; line-height: 1.3; }
+    .module-card .module-desc { font-size: 13px; color: var(--neutral-600); line-height: 1.5; flex: 1; margin-bottom: 12px; }
+    .module-card .module-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--neutral-100);
+    }
+    .module-card .screen-count { font-size: 12px; color: var(--neutral-400); display: flex; align-items: center; gap: 4px; }
+    .module-card .module-link {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px;
+      background: var(--primary); color: var(--white); border-radius: var(--radius);
+      font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.15s;
+    }
+    .module-card .module-link:hover { background: var(--primary-dark); }
+    .module-card .module-icon { font-size: 24px; margin-bottom: 8px; }
+    .module-card .story-points {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--neutral-400);
+      background: var(--neutral-100); padding: 2px 8px; border-radius: 10px;
+    }
+
+    .page-footer { background: var(--neutral-900); color: var(--neutral-400); padding: 24px 32px; text-align: center; font-size: 13px; }
+    .page-footer strong { color: var(--white); }
+    .page-footer a { color: var(--primary); text-decoration: none; }
+    .page-footer .footer-row { display: flex; justify-content: center; gap: 24px; margin-top: 8px; flex-wrap: wrap; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 24px; }
+      .hero .logo-text { font-size: 32px; }
+      .stats-bar { gap: 20px; }
+      .module-grid { grid-template-columns: 1fr; }
+      .page-content { padding: 24px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero Header -->
+<div class="hero">
+  <div class="logo-text">Aero<span>Swap</span></div>
+  <h1>Shift Exchange for Aviation Ground Ops — Wireframe Flows</h1>
+  <div class="subtitle">Anonymous, rule-aware shift swapping · NeeliTech</div>
+  <div class="meta">Flutter member app (iOS + Android) + Go operator console (web) &middot; Built from AeroSwap Build Spec v1.0 user stories &amp; PRD v1.2</div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">17</div><div class="stat-label">Modules</div></div>
+    <div class="stat-item"><div class="stat-num">101</div><div class="stat-label">Screens</div></div>
+    <div class="stat-item"><div class="stat-num">76</div><div class="stat-label">User Stories</div></div>
+    <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">E2E Journeys</div></div>
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Platforms</div></div>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <!-- ==================== MEMBER MOBILE APP ==================== -->
+  <div class="wave-section">
+    <div class="wave-header">
+      <span class="wave-badge wave-1">&#9992; Member Mobile App</span>
+      <div>
+        <span class="wave-title">Flutter · iOS + Android</span>
+        <div class="wave-desc">The ground-staff experience: passwordless sign-in, availability declarations, rule-aware matching, chats, agreements and return shifts — under anonymous handles until both parties approve.</div>
+      </div>
+    </div>
+    <div class="module-grid">
+
+      <div class="module-card">
+        <div class="module-icon">&#128274;</div>
+        <div class="module-num">Module 1</div>
+        <div class="module-name">Onboarding &amp; Identity</div>
+        <div class="module-desc">Email one-time-code sign-in with employer derived from the email domain, work-profile setup, generated anonymous handle, biometric unlock, settings and in-app account deletion.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 8 screens</div>
+            <div class="story-points">&#9889; US-IDN · US-TEN-03</div>
+          </div>
+          <a href="module-01-onboarding-identity.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128197;</div>
+        <div class="module-num">Module 2</div>
+        <div class="module-name">Availability Declaration</div>
+        <div class="module-desc">Roster-published prompt, primary pattern selection, off-day / available-day marking with shift-type preferences, &ldquo;Not swapping this month&rdquo;, expiry warnings and per-period reset.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 7 screens</div>
+            <div class="story-points">&#9889; US-AVL</div>
+          </div>
+          <a href="module-02-availability.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128204;</div>
+        <div class="module-num">Module 3</div>
+        <div class="module-name">Home &amp; Swap Board</div>
+        <div class="module-desc">Member dashboard (caps used, returns owed, digest), the eligible-only swap board with rest/cap warning chips (estimated vs calculated), filters by date / shift type / private label, and the opportunity digest.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 6 screens</div>
+            <div class="story-points">&#9889; US-MAT · US-REQ-08</div>
+          </div>
+          <a href="module-03-home-board.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#10010;</div>
+        <div class="module-num">Module 4</div>
+        <div class="module-name">Post a Request</div>
+        <div class="module-desc">Post an exchange (give a day, offer days or wildcard), post a cover request that creates a return shift, broadcast to all eligible colleagues (rate-limited) and direct requests to saved colleagues.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 7 screens</div>
+            <div class="story-points">&#9889; US-REQ-01…04</div>
+          </div>
+          <a href="module-04-post-request.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128172;</div>
+        <div class="module-num">Module 5</div>
+        <div class="module-name">Respond, Select &amp; Race Safety</div>
+        <div class="module-desc">Responding to a request opens chat; the requester picks one responder and others are declined. Exact-inverse match badges, warning acknowledgement, first-valid-accept-wins (ALREADY_TAKEN) and expiry states.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 6 screens</div>
+            <div class="story-points">&#9889; US-REQ-05…09 · US-MAT-04</div>
+          </div>
+          <a href="module-05-respond-select.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128172;</div>
+        <div class="module-num">Module 6</div>
+        <div class="module-name">Chat — Private &amp; Protected</div>
+        <div class="module-desc">Text-only realtime chat that exists only between connected members. Immutable system messages, report / block controls, handles-only identity before approval, closed read-only chats and offline reconnect states.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 6 screens</div>
+            <div class="story-points">&#9889; US-CHT</div>
+          </div>
+          <a href="module-06-chat.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#129523;</div>
+        <div class="module-num">Module 7</div>
+        <div class="module-name">Agreement Card &amp; Employer Hand-off</div>
+        <div class="module-desc">Structured agreement cards (legs + return terms), any-edit-resets-approvals versioning, both-approve lock with identity reveal, confirmation PDF + copy text, employer outcome recording with confirm/dispute, 72-hour expiry.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 9 screens</div>
+            <div class="story-points">&#9889; US-AGR</div>
+          </div>
+          <a href="module-07-agreement.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128207;</div>
+        <div class="module-num">Module 8</div>
+        <div class="module-name">Split Ranges &amp; Full-Month Swap</div>
+        <div class="module-desc">Multi-day ranges up to 5 days as parent + single-day children, partial vs all-or-nothing coverage, different coverers per day, one-count-per-range cap accounting, and full-month roster inversion with boundary-only rest checks.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 6 screens</div>
+            <div class="story-points">&#9889; US-SPL · US-ROS-06</div>
+          </div>
+          <a href="module-08-split-fullmonth.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128260;</div>
+        <div class="module-num">Module 9</div>
+        <div class="module-name">Return Shifts</div>
+        <div class="module-desc">What I owe and what I am owed, scheduling a return through a new agreement, honour + creditor confirmation, daily overdue reminders, restriction from cover requests after grace, and restriction lift.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 6 screens</div>
+            <div class="story-points">&#9889; US-RET</div>
+          </div>
+          <a href="module-09-return-shifts.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#127991;</div>
+        <div class="module-num">Module 10</div>
+        <div class="module-name">Private Labels &amp; Reliability</div>
+        <div class="module-desc">&ldquo;Save this colleague?&rdquo; prompt after completion, encrypted private labels searchable only by their owner, colleague handle profiles with plain completed-swaps / returns-honoured counts (no scores), and direct requests from a label.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 5 screens</div>
+            <div class="story-points">&#9889; US-SOC</div>
+          </div>
+          <a href="module-10-labels-reliability.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128220;</div>
+        <div class="module-num">Module 11</div>
+        <div class="module-name">History &amp; Export</div>
+        <div class="module-desc">Swaps grouped as Requested / Accepted / Rejected / Cancelled / Completed, search by handle, date range or own label (never real names), swap detail with per-state identity rules, injection-safe CSV export and per-swap PDF.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 5 screens</div>
+            <div class="story-points">&#9889; US-HIS</div>
+          </div>
+          <a href="module-11-history-export.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128276;</div>
+        <div class="module-num">Module 12</div>
+        <div class="module-name">Notifications &amp; Roster Upload</div>
+        <div class="module-desc">Private notification inbox (no personal data in pushes), per-type preferences with locked safety notices, CSV/Excel roster upload from the template with row-level validation, review-before-confirm and calculated-rest upgrade.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128241; 7 screens</div>
+            <div class="story-points">&#9889; US-NOT · US-ROS</div>
+          </div>
+          <a href="module-12-notifications-roster.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== OPERATOR CONSOLE ==================== -->
+  <div class="wave-section">
+    <div class="wave-header">
+      <span class="wave-badge wave-2">&#9881; Operator Console</span>
+      <div>
+        <span class="wave-title">Web · SSO + MFA</span>
+        <div class="wave-desc">The NeeliTech back office: employer tenancy and configuration, safety and re-verification queues, return-shift write-offs and dispute cancellation (never approval), and personal-data-free analytics.</div>
+      </div>
+    </div>
+    <div class="module-grid">
+
+      <div class="module-card">
+        <div class="module-icon">&#9878;</div>
+        <div class="module-num">Module 13</div>
+        <div class="module-name">Safety &amp; Report Queue</div>
+        <div class="module-desc">SSO + MFA sign-in, console home with queue overview, abuse reports with the reporting conversation attached, actions (warn / suspend / restore / dismiss), reporter outcome notifications and full audit.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128421; 5 screens</div>
+            <div class="story-points">&#9889; US-OPS-01 · US-OPS-04</div>
+          </div>
+          <a href="module-13-operator-reports-safety.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128101;</div>
+        <div class="module-num">Module 14</div>
+        <div class="module-name">Members &amp; Re-verification</div>
+        <div class="module-desc">Re-verification queue showing old and new grade / department / station values after member-initiated changes, approve or reject with reason, handle-based member lookup and suspended-member views with paused requests.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128421; 4 screens</div>
+            <div class="story-points">&#9889; US-OPS-02 · US-IDN-05</div>
+          </div>
+          <a href="module-14-operator-members.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#127970;</div>
+        <div class="module-num">Module 15</div>
+        <div class="module-name">Employers &amp; Configuration</div>
+        <div class="module-desc">Multi-employer tenancy: create employers with email domains, roster period and publication day; maintain departments, grades, stations and shift types (incl. cross-midnight); tune rule thresholds live — rest hours, caps, split max, agreement expiry, return grace, restriction toggle; confirmation templates.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128421; 7 screens</div>
+            <div class="story-points">&#9889; US-TEN</div>
+          </div>
+          <a href="module-15-operator-employers.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128220;</div>
+        <div class="module-num">Module 16</div>
+        <div class="module-name">Returns &amp; Disputes</div>
+        <div class="module-desc">Open return-shift ledger with filters, operator write-off (notifies both parties, lifts restrictions, audited), disputed agreement queue, and cancel-only powers — the console exposes no control that approves or completes a swap.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128421; 4 screens</div>
+            <div class="story-points">&#9889; US-RET-04 · US-OPS-03</div>
+          </div>
+          <a href="module-16-operator-returns-disputes.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">&#128200;</div>
+        <div class="module-num">Module 17</div>
+        <div class="module-name">Analytics &amp; Reporting</div>
+        <div class="module-desc">Per-employer usage figures — active members, declarations, requests, match and completion rates, overdue returns, roster-day load — running on the read replica, with zero personal data by design.</div>
+        <div class="module-footer">
+          <div>
+            <div class="screen-count">&#128421; 3 screens</div>
+            <div class="story-points">&#9889; US-RPT-01</div>
+          </div>
+          <a href="module-17-operator-analytics.html" class="module-link">View Wireframes &#8594;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="page-footer">
+  <p><strong>AeroSwap</strong> — Wireframe Flows for Review</p>
+  <div class="footer-row">
+    <span>NeeliTech</span>
+    <span>|</span>
+    <span>17 Modules, 101 Screens</span>
+    <span>|</span>
+    <span>76 User Stories, 10 End-to-End Journeys</span>
+  </div>
+  <div class="footer-row" style="margin-top: 12px; font-size: 12px; opacity: 0.6;">
+    <span>Flutter member app + Go API + PostgreSQL &middot; Built from AeroSwap Build Specification v1.0 &amp; PRD v1.2</span>
+  </div>
+</div>
+
+</body>
+</html>

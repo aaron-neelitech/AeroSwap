@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 9 - Return Shifts | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dir-badge {
+      width: 34px; height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .dir-badge.owe { background: #FEECEB; color: var(--danger); }
+    .dir-badge.owed { background: #E2F7EC; color: var(--success); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Returns home (I owe / Owed to me)
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Returns Home">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 6 &mdash; Returns: I Owe / Owed to Me</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      When someone covers your shift, you owe them one return shift. Direction is fixed: the requester is the debtor, the coverer the creditor. Returns are due by the end of the month after the agreement locked (locked 10 Dec &rarr; due 31 Jan) and are visible on your profile.
+      <br><span class="story-ref blue">US-RET-01.01&ndash;.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Return shifts</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="seg">
+          <div class="seg-item active">I owe (1)</div>
+          <div class="seg-item">Owed to me (2)</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="ml-body">
+              <div class="ml-title">Owe <span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span></div>
+              <div class="ml-sub">1 shift &middot; from cover on 26 Dec &middot; due 31 Jan 2027</div>
+            </div>
+            <div class="ml-end">
+              <span class="badge badge-pending">&#9203; open</span>
+            </div>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Schedule this return</div>
+              <div class="m-sub">Agree a date with SkyHeron-07 through a new agreement</div>
+            </div>
+            <span class="btn btn-sm btn-blue">Schedule</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="m-sub" style="margin:0 2px 6px;font-weight:700;color:var(--text);">Owed to me</div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="dir-badge owed">&#8628;</div>
+            <div class="ml-body">
+              <div class="ml-title"><span class="handle-tag" style="font-size:10.5px;">&#129414; SkyKite-19</span> owes you</div>
+              <div class="ml-sub">1 shift &middot; scheduled 14 Jan &middot; Night</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-info">&#128197; scheduled</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="dir-badge owed">&#8628;</div>
+            <div class="ml-body">
+              <div class="ml-title"><span class="handle-tag" style="font-size:10.5px;">&#129417; SkyOwl-23</span> owes you</div>
+              <div class="ml-sub">1 shift &middot; cleared 3 Dec</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-completed">&#10003; honoured</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Whole units only &mdash; there is no half a return shift (US-RET-01.06).</li>
+        <li>Open &rarr; scheduled &rarr; honoured is the only happy path; disputed returns stay open for the operator (US-RET-02.02).</li>
+        <li>Due date is end of <strong>next</strong> month, not +30 days.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-01</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Schedule a return
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Schedule Return">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 6 &mdash; Schedule a Return Date</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Scheduling creates a new agreement for the chosen date and links it to the open return &mdash; status becomes scheduled. The debt is strictly bilateral: it can never be transferred to a third member, and only whole units exist.
+      <br><span class="story-ref blue">US-RET-01.04&ndash;.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Schedule return</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Owe SkyHeron-07 one shift</div>
+              <div class="m-sub">Due by 31 Jan 2027 &middot; 26 days left</div>
+            </div>
+            <span class="badge badge-pending">&#9203; open</span>
+          </div>
+        </div>
+        <div class="cal-head"><span class="cal-month">January 2027</span><span class="m-sub">pick your give day</span></div>
+        <div class="cal-grid">
+          <div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div><div class="cal-dow">S</div>
+          <div class="cal-day dim">28</div><div class="cal-day dim">29</div><div class="cal-day dim">30</div><div class="cal-day dim">31</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+          <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
+          <div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day selected">14</div><div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
+          <div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
+          <div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
+        </div>
+        <div class="m-card" style="margin-top:10px;">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Thu 14 Jan 2027 &middot; Night</div>
+              <div class="m-sub">Creates agreement A-1061 &middot; links to this return</div>
+            </div>
+            <span class="shift-chip night">&#127769; Night</span>
+          </div>
+        </div>
+        <div class="alert alert-error" style="font-size:12px;">
+          <span class="alert-icon">&#9940;</span>
+          <div><strong>Not transferable.</strong> No screen or API path exists to move this debt to another colleague &mdash; attempts are rejected. Half units likewise.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Propose 14 Jan to SkyHeron-07</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>The new agreement passes the same eligibility checks as any swap (grade/dept/station, rest warning).</li>
+        <li>On both-approve lock, the token flips to <strong>scheduled</strong> (US-RET-01.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-01</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Honour flow
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Honour + Confirm">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 6 &mdash; Mark Honoured &rarr; Creditor Confirms</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      After the scheduled shift is worked, the debtor marks it honoured; the creditor confirms; the return clears and the debtor&rsquo;s returns-honoured count rises. If the creditor disputes instead, the return stays open and lands in the operator queue.
+      <br><span class="story-ref blue">US-RET-02.01&ndash;.02</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Return detail</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--success);">
+          <div class="m-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Return to SkyHeron-07</div>
+              <div class="m-sub">Thu 14 Jan &middot; Night &middot; shift completed 05:40</div>
+            </div>
+            <span class="badge badge-forapproval">&#9203; awaiting confirm</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Two-step clearance</div>
+          <div class="timeline">
+            <div class="timeline-item success">
+              <div style="font-size:12.5px;font-weight:600;">You marked honoured &middot; 15 Jan 09:12</div>
+              <div class="m-sub">Debtor attests the shift was worked</div>
+            </div>
+            <div class="timeline-item warning">
+              <div style="font-size:12.5px;font-weight:600;">SkyHeron-07 confirms</div>
+              <div class="m-sub">Creditor tap clears the debt &mdash; or disputes</div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128200;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Reliability impact</div>
+              <div class="m-sub">Returns honoured: 3 &rarr; 4 (plain count, no score)</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#9878;&#65039;</span>
+          <div><strong>Dispute path:</strong> the creditor disputing keeps the return open and files it to the operator queue &mdash; it never silently clears.</div>
+        </div>
+        <button class="btn btn-success btn-block btn-lg">Confirm honour</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Screen shows the creditor-side confirm action; the debtor side is identical with &ldquo;Mark honoured&rdquo;.</li>
+        <li>Honouring the last overdue return also lifts restriction (screen 6).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-02</span> <span class="story-ref blue">US-SOC-02</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Overdue reminder
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Overdue Reminder">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 6 &mdash; Overdue: Daily Reminders</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Overdue returns trigger exactly one reminder per day (the job is idempotent &mdash; double runs send nothing extra). Nothing fires before the due date beyond an optional due-soon notice, and reminders push the debtor to schedule even when no date is pinned.
+      <br><span class="story-ref blue">US-RET-03.01&ndash;.02</span> <span class="story-ref blue">US-RET-03.06&ndash;.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Return shifts</span></div>
+      <div class="phone-content">
+        <div class="push-toast" style="margin:0 auto 14px;">
+          <div class="pt-head">&#128260; AeroSwap<span class="pt-time">now</span></div>
+          <div>Return shift overdue &mdash; schedule with SkyHeron-07</div>
+          <div class="pt-actions">
+            <button class="pt-btn">Schedule</button>
+            <button class="pt-btn">Later</button>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);">
+          <div class="m-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;color:var(--danger);">Overdue by 8 days</div>
+              <div class="m-sub">Owe SkyHeron-07 &middot; was due 31 Jan 2027</div>
+            </div>
+            <span class="badge badge-returned">&#9888; overdue</span>
+          </div>
+          <div class="divider" style="margin:10px 0;"></div>
+          <div class="m-sub">Reminders sent: 8 of 8 days &middot; one per day, no duplicates</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:6px;">Reminder ladder</div>
+          <div class="m-row" style="margin-bottom:5px;"><span class="warn-chip info">due soon</span><span class="m-sub">friendly notice before 31 Jan &mdash; nothing before that</span></div>
+          <div class="m-row" style="margin-bottom:5px;"><span class="warn-chip estimated">due</span><span class="m-sub">1 Feb: overdue begins, daily reminders start</span></div>
+          <div class="m-row"><span class="warn-chip cap">day 7+</span><span class="m-sub">restriction review &mdash; next screen</span></div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Push payload carries a type and identifiers only &mdash; no names, no message text (US-NOT-01.04).</li>
+        <li>Reminder copy never states the amount owed to anyone but the debtor.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-03</span> <span class="story-ref blue">US-NOT-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Restricted state
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Restricted State">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 6 &mdash; Restricted: Cover Blocked, Exchanges OK</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      After the grace period (7 days overdue by default, employer-configurable, or disabled entirely) the debtor is restricted: posting <strong>cover</strong> requests returns RETURN_RESTRICTED, while direct <strong>exchanges</strong> keep working. The debtor is notified the moment restriction applies.
+      <br><span class="story-ref blue">US-RET-03.03&ndash;.05</span> <span class="story-ref blue">US-REQ-02.03&ndash;.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Post a request</span></div>
+      <div class="phone-content">
+        <div class="alert alert-error" style="font-size:12.5px;">
+          <span class="alert-icon">&#128683;</span>
+          <div><strong>You are restricted.</strong> An overdue return shift is blocking cover requests. Honour or schedule it to lift the restriction.</div>
+        </div>
+        <div class="m-card" style="border:1.5px solid var(--danger);opacity:0.75;">
+          <div class="m-row">
+            <span style="font-size:22px;">&#128717;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;color:var(--danger);">Cover request &mdash; blocked</div>
+              <div class="m-sub">Ask someone to cover a day without offering one back</div>
+            </div>
+            <span class="warn-chip blocked">RETURN_RESTRICTED</span>
+          </div>
+        </div>
+        <div class="m-card" style="border:1.5px solid var(--success);">
+          <div class="m-row">
+            <span style="font-size:22px;">&#8644;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Direct exchange &mdash; available</div>
+              <div class="m-sub">Give a day, get a day. Restriction does not apply here.</div>
+            </div>
+            <span class="warn-chip ok">allowed</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Clear this to unlock</div>
+              <div class="m-sub">Owe SkyHeron-07 &middot; overdue 8 days &middot; restriction applied 8 Feb</div>
+            </div>
+            <span class="btn btn-sm btn-warning">Schedule</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#9881;&#65039;</span>
+          <div>Employers can disable restriction entirely &mdash; reminders then continue without the block (US-RET-03.04).</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Restriction notice is a <strong>safety notification</strong> &mdash; the member cannot switch it off in preferences (US-NOT-02.02).</li>
+        <li>Responding to other people&rsquo;s requests is unaffected.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-03</span> <span class="story-ref blue">US-REQ-02</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Restriction lifted
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Restriction Lifted">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 6 &mdash; Restriction Lifted</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The moment the last overdue return is honoured (or written off by the operator / by account deletion), the restriction lifts automatically and the member is notified. No operator action is needed on the honour path.
+      <br><span class="story-ref blue">US-RET-02.03</span> <span class="story-ref blue">US-RET-04.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Return shifts</span></div>
+      <div class="phone-content">
+        <div class="push-toast" style="margin:0 auto 14px;">
+          <div class="pt-head">&#9989; AeroSwap<span class="pt-time">now</span></div>
+          <div>Restriction lifted &mdash; all return shifts cleared</div>
+        </div>
+        <div class="m-card text-center" style="border:1.5px solid var(--success);padding:22px 16px;">
+          <div style="font-size:40px;">&#128275;</div>
+          <div class="m-title" style="margin-top:6px;">Full access restored</div>
+          <div class="m-sub" style="max-width:250px;margin:4px auto 0;">Cover requests are available again. Thanks for clearing the balance.</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="dir-badge owe">&#8600;</div>
+            <div class="ml-body">
+              <div class="ml-title">Return to SkyHeron-07</div>
+              <div class="ml-sub">Worked 14 Jan &middot; confirmed 15 Jan</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-completed">&#10003; honoured</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#128200;</div>
+            <div class="ml-body">
+              <div class="ml-title">Returns honoured: 4</div>
+              <div class="ml-sub">Count visible on your handle profile &mdash; plain numbers only</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128104;&#8205;&#128187;</span>
+          <div>Operator write-offs clear restrictions the same way &mdash; both parties are notified and an audit event is written (US-RET-04).</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Back to board</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Lift is automatic &mdash; the restriction job re-evaluates after every honour/write-off.</li>
+        <li>Closes journey J2 end-to-end: cover &rarr; return &rarr; reminders &rarr; restriction &rarr; honour &rarr; lift.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-RET-02</span> <span class="story-ref blue">US-RET-04</span> <span class="story-ref">J2</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 9 &mdash; Return Shifts</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 6</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

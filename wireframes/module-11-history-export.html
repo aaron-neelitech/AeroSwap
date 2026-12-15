@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 11 - History &amp; Export | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hist-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+    .hist-tab {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--white);
+      font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; cursor: pointer;
+    }
+    .hist-tab.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .csv-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .csv-table th { background: var(--navy); color: var(--white); padding: 6px 8px; text-align: left; font-weight: 600; }
+    .csv-table td { border: 1px solid var(--line); padding: 5px 8px; color: var(--text); background: var(--white); }
+    .pdf-doc { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .pdf-doc .pd-line { height: 7px; border-radius: 3px; background: #EAECF0; margin-bottom: 7px; }
+    .pdf-doc .pd-line.w90 { width: 90%; } .pdf-doc .pd-line.w70 { width: 70%; } .pdf-doc .pd-line.w50 { width: 50%; }
+    .pdf-doc .pd-head { height: 12px; width: 40%; border-radius: 4px; background: var(--navy); margin: 0 auto 12px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: History by status tabs
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="History Tabs">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 5 &mdash; History Grouped by Status</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Internal agreement states map to five member-facing groups: <strong>Requested</strong> (proposed, one_approved), <strong>Accepted</strong> (both_approved, submitted, employer_approved), <strong>Rejected</strong> (declined, employer_rejected), <strong>Cancelled</strong> (cancelled, expired), <strong>Completed</strong>. Only your own swaps ever appear; counterparties show as handles until both approved.
+      <br><span class="story-ref blue">US-HIS-01.01&ndash;.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">My history</span><span class="appbar-action">&#8681;</span></div>
+      <div class="phone-content">
+        <div class="hist-tabs">
+          <div class="hist-tab active">Requested (2)</div>
+          <div class="hist-tab">Accepted (3)</div>
+          <div class="hist-tab">Rejected (1)</div>
+          <div class="hist-tab">Cancelled (1)</div>
+          <div class="hist-tab">Completed (4)</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#129523;</div>
+            <div class="ml-body">
+              <div class="ml-title">Exchange &middot; A-1051</div>
+              <div class="ml-sub">with <span class="handle-tag" style="font-size:10.5px;">&#129414; SkyKite-19</span> &middot; 27 Dec &harr; 30 Dec</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-pending">&#9203; one_approved</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon">&#129523;</div>
+            <div class="ml-body">
+              <div class="ml-title">Cover &middot; A-1049</div>
+              <div class="ml-sub">for <span class="handle-tag" style="font-size:10.5px;">&#129413; SkyHeron-07</span> &middot; 28 Dec Night</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-forapproval">&#128221; proposed</span></div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Counterparty identity appears only on agreements that reached both_approved &mdash; earlier rows show the handle forever.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Requested count (2) matches proposed + one_approved rows only.</li>
+        <li>Isolation: member C&rsquo;s swaps are structurally absent, not hidden (US-HIS-01.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-HIS-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Search history
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Search History">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 5 &mdash; Search by Handle / Date / Label</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Search matches handles, date ranges and your own labels. It never matches real names or employee IDs &mdash; searching &ldquo;Priya Raman&rdquo; returns nothing, by design.
+      <br><span class="story-ref blue">US-HIS-02.01&ndash;.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Search history</span></div>
+      <div class="phone-content">
+        <div class="d-flex gap-8" style="margin-bottom:10px;">
+          <div class="chat-inputbar" style="flex:1;padding:0;border:none;">
+            <div class="ci-field" style="flex:1;color:var(--text);">&#128269;&nbsp; SkyHeron-07</div>
+          </div>
+          <span class="btn btn-sm btn-blue">Search</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="chip active">Dec 2026</span>
+          <span class="chip">Label: Ravi pair</span>
+          <span class="chip">All statuses</span>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#129523;</div>
+            <div class="ml-body">
+              <div class="ml-title">Exchange &middot; A-1042</div>
+              <div class="ml-sub">27 Dec &harr; 30 Dec &middot; completed 2 Jan</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-completed">&#10003; Completed</span></div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon">&#129523;</div>
+            <div class="ml-body">
+              <div class="ml-title">Cover &middot; A-1038</div>
+              <div class="ml-sub">26 Dec &middot; return honoured 14 Jan</div>
+            </div>
+            <div class="ml-end"><span class="badge badge-completed">&#10003; Completed</span></div>
+          </div>
+        </div>
+        <div class="m-card" style="border:1.5px dashed var(--line);text-align:center;padding:18px 14px;">
+          <div style="font-size:22px;">&#128269;</div>
+          <div class="m-title" style="font-size:13px;margin-top:4px;">No matches for &ldquo;Priya Raman&rdquo;</div>
+          <div class="m-sub">History search matches handles, dates and your labels &mdash; never real names</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Successful result (top) and privacy empty-state (bottom) shown together for review.</li>
+        <li>Date-range chip opens a month picker; label chip lists only your labels.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-HIS-02</span> <span class="story-ref blue">US-SOC-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Swap detail + timeline
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Swap Detail">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 5 &mdash; Swap Detail &amp; Event Timeline</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The detail view shows the legs, the per-state identity rule (handle before both approvals; identity snapshot as-at-approval afterwards) and an immutable event timeline mirroring the audit trail.
+      <br><span class="story-ref blue">US-HIS-01.03</span> <span class="story-ref blue">US-AGR-04.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">A-1042</span><span class="appbar-action">&#8681;</span></div>
+      <div class="phone-content">
+        <div class="agr-card">
+          <div class="agr-head">
+            <div>
+              <div class="agr-title">Direct exchange</div>
+              <div class="agr-id">A-1042 &middot; v2 &middot; completed</div>
+            </div>
+            <span class="badge badge-completed">&#10003;</span>
+          </div>
+          <div class="agr-body">
+            <div class="agr-leg-row">
+              <div class="al-dir give">&#8600;</div>
+              <div class="m-row-block" style="flex:1;">
+                <div class="m-title" style="font-size:12.5px;">Sun 27 Dec &middot; Early 04:00&ndash;12:00</div>
+                <div class="m-sub">You gave &rarr; SkyHeron-07</div>
+              </div>
+              <span class="shift-chip early">&#9728;&#65039; Early</span>
+            </div>
+            <div class="agr-leg-row">
+              <div class="al-dir take">&#8628;</div>
+              <div class="m-row-block" style="flex:1;">
+                <div class="m-title" style="font-size:12.5px;">Wed 30 Dec &middot; Early 04:00&ndash;12:00</div>
+                <div class="m-sub">SkyHeron-07 gave &rarr; You</div>
+              </div>
+              <span class="shift-chip early">&#9728;&#65039; Early</span>
+            </div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Counterparty &mdash; revealed at approval</div>
+          <div class="m-row">
+            <span class="handle-tag">&#129413; SkyHeron-07</span>
+            <span class="m-sub">Arjun Nair &middot; EMP-10277 <span style="color:var(--neutral-400);">(snapshot 19 Dec)</span></span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:4px;">Timeline</div>
+          <div class="timeline">
+            <div class="timeline-item"><div style="font-size:12px;font-weight:600;">Proposed v1 &middot; 18 Dec 21:04</div></div>
+            <div class="timeline-item warning"><div style="font-size:12px;font-weight:600;">Edited &rarr; v2 &middot; approvals reset &middot; 19 Dec 08:10</div></div>
+            <div class="timeline-item success"><div style="font-size:12px;font-weight:600;">Both approved &middot; identity revealed &middot; 19 Dec 12:33</div></div>
+            <div class="timeline-item"><div style="font-size:12px;font-weight:600;">Employer approved &middot; recorded 20 Dec</div></div>
+            <div class="timeline-item success"><div style="font-size:12px;font-weight:600;">Completed &middot; 2 Jan</div></div>
+          </div>
+        </div>
+        <div class="d-flex gap-8">
+          <span class="btn btn-outline" style="flex:1;">&#128196; PDF</span>
+          <span class="btn btn-outline" style="flex:1;">&#128202; CSV</span>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Snapshot rule: if the counterparty later changes profile, this screen still shows the 19-Dec values (US-AGR-04.03).</li>
+        <li>Timeline events carry no personal data &mdash; mirrors the tamper-evident audit log.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-HIS-01</span> <span class="story-ref blue">US-AGR-04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: CSV export
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="CSV Export">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 5 &mdash; CSV Export (Injection-Safe)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Exports contain exactly your swaps: date, counterparty handle, legs, status, outcome. Any cell starting with =, +, -, @ or a tab is neutralised so spreadsheet formulas cannot execute. The file holds no other member&rsquo;s private data.
+      <br><span class="story-ref blue">US-HIS-03.01&ndash;.03</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Export history</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Range</div>
+          <div class="seg">
+            <div class="seg-item active">Dec 2026</div>
+            <div class="seg-item">Last 90 days</div>
+            <div class="seg-item">All</div>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-title" style="font-size:13px;margin-bottom:8px;">Preview &mdash; aeroswap-history.csv</div>
+          <div style="overflow-x:auto;">
+            <table class="csv-table">
+              <tr><th>date</th><th>counterparty</th><th>legs</th><th>status</th><th>outcome</th></tr>
+              <tr><td>2026-12-27</td><td>SkyHeron-07</td><td>give 27 / take 30</td><td>completed</td><td>employer_approved</td></tr>
+              <tr><td>2026-12-26</td><td>SkyHeron-07</td><td>cover 26</td><td>completed</td><td>return honoured</td></tr>
+              <tr><td>2026-12-14</td><td>SkyKite-19</td><td>give 14 / take 17</td><td>cancelled</td><td>withdrawn</td></tr>
+              <tr><td>2026-12-08</td><td>SkyOwl-23</td><td>give 8 / take 11</td><td>expired</td><td>&apos;- not =SUM(...)</td></tr>
+            </table>
+          </div>
+          <div class="form-hint" style="margin-top:6px;">The label cell &ldquo;+SUM(&hellip;)&rdquo; was neutralised with a leading apostrophe</div>
+        </div>
+        <div class="alert alert-success" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Your data only.</strong> No other member&rsquo;s labels, chats or identity ever enter the file.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">&#8681; Download CSV</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Neutralisation applies to = + - @ and tab prefixes (US-HIS-03.02).</li>
+        <li>Download link is private and short-lived, like the PDF link.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-HIS-03</span> <span class="story-ref blue">US-AGR-05.04</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Per-swap PDF
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Per-Swap PDF">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 5 &mdash; Per-Swap PDF (Confirmation Template)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Each locked agreement produces a PDF built from the employer&rsquo;s confirmation template &mdash; the version in force at lock time, so later template edits never rewrite old documents. The link is private and expires; &ldquo;Copy text&rdquo; yields the same content as plain text.
+      <br><span class="story-ref blue">US-HIS-03.04</span> <span class="story-ref blue">US-AGR-05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">A-1042 &middot; PDF</span></div>
+      <div class="phone-content">
+        <div class="pdf-doc">
+          <div class="pd-head"></div>
+          <div class="pd-line w90"></div>
+          <div class="pd-line"></div>
+          <div class="pd-line w70"></div>
+          <div class="pd-line"></div>
+          <div class="pd-line w50"></div>
+          <div class="d-flex gap-8" style="margin-top:10px;">
+            <span class="shift-chip early">&#9728;&#65039; 27 Dec Early</span>
+            <span class="shift-chip early">&#9728;&#65039; 30 Dec Early</span>
+          </div>
+          <div class="pd-line w70" style="margin-top:10px;"></div>
+          <div class="pd-line w90"></div>
+          <div class="form-hint text-center" style="margin-top:8px;">SkyHandle template v3 &middot; locked 19 Dec 2026</div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128279;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Private link &middot; expires in 15 min</div>
+              <div class="m-sub">Regenerated on each download; stale links fail</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;">
+          <span class="alert-icon">&#128065;&#65039;</span>
+          <div>Only the two agreement parties can request this document &mdash; a third member&rsquo;s request is refused (US-AGR-05.05).</div>
+        </div>
+        <div class="d-flex gap-8">
+          <button class="btn btn-primary" style="flex:1;">&#8681; PDF</button>
+          <button class="btn btn-outline" style="flex:1;">&#128203; Copy text</button>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Copy text fills the clipboard with the full plain-text version (US-AGR-05.06).</li>
+        <li>Template versioning: an old agreement always renders its lock-time template (US-AGR-05.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-HIS-03</span> <span class="story-ref blue">US-AGR-05</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 11 &mdash; History &amp; Export</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 5</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

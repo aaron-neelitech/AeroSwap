@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 15 — Employers &amp; Configuration | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    .domain-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: var(--primary-light); color: var(--navy); font-size: 12.5px; font-weight: 600; margin: 2px 4px 2px 0;
+    }
+    .domain-pill .dp-x { color: var(--neutral-400); cursor: pointer; font-weight: 700; }
+    .radio-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
+    .radio-row.sel { border-color: var(--blue); background: var(--primary-light); }
+    .radio-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--neutral-400); flex-shrink: 0; margin-top: 2px; }
+    .radio-row.sel .radio-dot { border-color: var(--blue); background: radial-gradient(circle at center, var(--blue) 0 5px, transparent 5px); }
+    .threshold-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #EAECF0; }
+    .threshold-row:last-child { border-bottom: none; }
+    .threshold-row .th-label { font-size: 14px; font-weight: 600; color: var(--text); }
+    .threshold-row .th-sub { font-size: 12px; color: var(--text-2); }
+    .num-input { width: 90px; text-align: center; }
+    .field-order li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: var(--white); font-size: 13px; cursor: grab; }
+    .field-order .fo-grip { color: var(--neutral-400); }
+    .field-order .fo-token { font-family: ui-monospace, monospace; background: var(--neutral-100); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Employer list
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Employer List">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 7 &mdash; Employers</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Tenancy root: every member, request and rule belongs to exactly one employer, resolved from the verified email domain. Rows here never mix data across employers.
+      <br><span class="story-ref blue">US-TEN-01</span> <span class="story-ref blue">US-TEN-03</span> <span class="story-ref">US-XC-01</span> <span class="story-ref">J10</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item active"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Employers</div>
+          <div class="page-actions"><button class="btn btn-primary">&#10010; New employer</button></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>All employers</h3><span class="badge badge-info">2 active</span></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Employer</th><th>Email domains</th><th>Roster period</th><th>Publication day</th><th>Active members</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>SkyHandle</strong> <span class="text-small text-muted">(E1)</span></td>
+                  <td><span class="domain-pill">skyhandle.example</span><span class="domain-pill">skyhandle-ops.example</span></td>
+                  <td>Calendar month</td>
+                  <td>25th</td>
+                  <td>4,182</td>
+                  <td><span class="badge badge-approved">active</span></td>
+                  <td><button class="btn btn-outline btn-sm">Configure &#8594;</button></td>
+                </tr>
+                <tr>
+                  <td><strong>GroundCo</strong> <span class="text-small text-muted">(E2)</span></td>
+                  <td><span class="domain-pill">groundco.example</span></td>
+                  <td>26th &rarr; 25th</td>
+                  <td>25th</td>
+                  <td>1,204</td>
+                  <td><span class="badge badge-approved">active</span></td>
+                  <td><button class="btn btn-outline btn-sm">Configure &#8594;</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Isolation is structural.</strong> Row-level security keeps every tenant table partitioned by employer; a connection without tenant context returns zero rows (US-XC-01.01&ndash;.03). GroundCo uses the same department names as SkyHandle &mdash; isolation never relies on names (fixture E2).</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Create employer
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Create Employer">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 7 &mdash; Create Employer</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      An employer starts with its email domains, roster period and publication day. Anything unset falls back to the default configuration; creation is audited with no personal data.
+      <br><span class="story-ref blue">US-TEN-01.01&ndash;.06</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item active"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">New employer</div>
+          <div class="page-actions"><a class="btn btn-outline btn-sm">&#8592; Back to list</a></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Identity</h3></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Employer name <span class="required">*</span></label>
+                <input class="form-input" type="text" value="SkyHandle">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email domains <span class="required">*</span> <span class="info-icon">i</span></label>
+                <div><span class="domain-pill">skyhandle.example <span class="dp-x">&#10005;</span></span><span class="domain-pill">skyhandle-ops.example <span class="dp-x">&#10005;</span></span></div>
+                <div class="d-flex gap-8 mt-8">
+                  <input class="form-input" type="text" placeholder="add another domain&hellip;">
+                  <button class="btn btn-outline">Add</button>
+                </div>
+                <div class="form-hint">Any listed domain resolves sign-ups to this employer (US-TEN-01.02). A domain can belong to only one employer.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Roster cycle</h3></div>
+            <div class="panel-body">
+              <div class="radio-row sel">
+                <span class="radio-dot"></span>
+                <div>
+                  <div class="fw-600">Calendar month</div>
+                  <small>Period runs 1st &rarr; end of month. Default.</small>
+                </div>
+              </div>
+              <div class="radio-row">
+                <span class="radio-dot"></span>
+                <div>
+                  <div class="fw-600">Offset period (26th &rarr; 25th)</div>
+                  <small>Periods generated 26th to 25th; expiry date is the period end (US-TEN-01.04).</small>
+                </div>
+              </div>
+              <div class="form-group mt-16">
+                <label class="form-label">Roster publication day <span class="required">*</span></label>
+                <input class="form-input num-input" type="number" value="25">
+                <div class="form-error">Publication day must be between 1 and 31 &mdash; &ldquo;0&rdquo; and &ldquo;32&rdquo; are rejected at field level, nothing saved (US-TEN-01.05).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div class="text-small text-muted">Unset settings inherit the default configuration (Appendix B): rest 12 h &middot; caps 4/4 &middot; split max 5 &middot; agreement expiry 72 h &middot; return grace 7 days.</div>
+          <div class="action-group">
+            <button class="btn btn-outline">Cancel</button>
+            <button class="btn btn-primary">Create employer</button>
+          </div>
+        </div>
+
+        <div class="alert alert-success">
+          <span class="alert-icon">&#128221;</span>
+          <div>On create: <strong>employer.created</strong> audit event with the operator id and no personal data (US-TEN-01.06).</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Reference data
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Reference Data">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 7 &mdash; Reference Data (SkyHandle E1)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Departments, grades and stations are editable per employer without engineering work. Seeded departments match the build spec; retiring one keeps existing members and agreements untouched.
+      <br><span class="story-ref blue">US-TEN-02.01</span> <span class="story-ref blue">US-TEN-02.03</span> <span class="story-ref blue">US-TEN-02.05</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item active"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Reference Data</div>
+          <div class="page-actions">
+            <span class="chip active">SkyHandle (E1)</span>
+            <span class="chip">GroundCo (E2)</span>
+            <button class="btn btn-primary">&#10010; Add</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab active">Departments</div>
+          <div class="tab">Grades</div>
+          <div class="tab">Stations</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Departments</h3><span class="text-small text-muted">seeded list, editable (US-TEN-02.01)</span></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Code</th><th>Members</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>CHECK-IN</strong></td><td>612</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                <tr><td><strong>GATES</strong></td><td>548</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button> <button class="btn btn-ghost btn-sm">Retire</button></td></tr>
+                <tr><td><strong>PREM</strong></td><td>410</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                <tr><td><strong>RAMP</strong></td><td>1,872</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                <tr><td><strong>STPC</strong></td><td>318</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                <tr><td><strong>PREM-IO</strong></td><td>422</td><td><span class="badge badge-approved">active</span></td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                <tr><td><strong>CARGO</strong> <span class="text-small text-muted">(retired Mar 2026)</span></td><td>37 keep it</td><td><span class="badge badge-cancelled">retired</span></td><td><button class="btn btn-ghost btn-sm">Restore</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>Retiring GATES</strong> (it has active members): new sign-ups can no longer choose it, existing members keep it, and existing agreements are unaffected (US-TEN-02.05). A sign-up request containing an unknown department code is rejected outright (US-IDN-04.04).</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Add station</h3></div>
+            <div class="panel-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Code <span class="required">*</span></label>
+                  <input class="form-input" type="text" value="MAA">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">IANA time zone <span class="required">*</span></label>
+                  <input class="form-input" type="text" value="Asia/Kolkata">
+                </div>
+              </div>
+              <div class="form-error">A station cannot be saved without a valid IANA time zone (US-TEN-02.03).</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Grades</h3></div>
+            <div class="panel-body no-pad">
+              <table class="data-table">
+                <thead><tr><th>Code</th><th>Members</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>G1</strong></td><td>2,910</td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                  <tr><td><strong>G2</strong></td><td>1,204</td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                  <tr><td><strong>G3</strong></td><td>68</td><td><button class="btn btn-outline btn-sm">Edit</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Shift types
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Shift Types">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 7 &mdash; Shift Types (Cross-Midnight)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Each shift type carries nominal times. A 20:00&ndash;04:00 duty is stored as crossing midnight with an 8-hour duration &mdash; the basis for rest maths and the Early/Mid/Night colour coding seen across the app.
+      <br><span class="story-ref blue">US-TEN-02.04</span> <span class="story-ref">US-MAT-02</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item active"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Shift Types &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><button class="btn btn-primary">&#10010; Add shift type</button></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Configured types</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Type</th><th>Colour coding</th><th>Nominal start</th><th>Nominal end</th><th>Crosses midnight</th><th>Duration</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Early</strong></td>
+                  <td><span class="shift-chip early">&#9788; Early</span></td>
+                  <td>04:00</td><td>12:00</td>
+                  <td>No</td><td>8 h</td>
+                  <td><button class="btn btn-outline btn-sm">Edit</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Mid</strong></td>
+                  <td><span class="shift-chip mid">&#9728; Mid</span></td>
+                  <td>12:00</td><td>20:00</td>
+                  <td>No</td><td>8 h</td>
+                  <td><button class="btn btn-outline btn-sm">Edit</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Night</strong></td>
+                  <td><span class="shift-chip night">&#9789; Night</span></td>
+                  <td>20:00</td><td>04:00</td>
+                  <td><span class="badge badge-violet">yes</span></td>
+                  <td>8 h</td>
+                  <td><button class="btn btn-outline btn-sm">Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Add / edit shift type</h3></div>
+            <div class="panel-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" value="Night">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Colour</label>
+                  <div class="d-flex gap-8">
+                    <span class="shift-chip early" style="cursor:pointer;">&#9788; Early</span>
+                    <span class="shift-chip mid" style="cursor:pointer;">&#9728; Mid</span>
+                    <span class="shift-chip night" style="cursor:pointer;border-width:2px;">&#9789; Night</span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nominal start <span class="required">*</span></label>
+                  <input class="form-input" type="time" value="20:00">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nominal end <span class="required">*</span></label>
+                  <input class="form-input" type="time" value="04:00">
+                </div>
+              </div>
+              <div class="alert alert-success" style="margin-bottom:0;">
+                <span class="alert-icon">&#10003;</span>
+                <div>Saving 20:00&rarr;04:00 stores the type as <strong>crossing midnight</strong> with duration <strong>8 h</strong> (US-TEN-02.04).</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Where these times are used</h3></div>
+            <div class="panel-body">
+              <ul style="padding-left:18px;">
+                <li class="mb-8">Rest-gap maths against the configured threshold (US-MAT-02.01)</li>
+                <li class="mb-8">Estimated rest for members without an uploaded roster &mdash; unmarked days assumed on primary pattern (US-MAT-02.09)</li>
+                <li class="mb-8">Calendar dots, chips and board filters in the member app</li>
+                <li>Full-month swap boundary validation (US-SPL-04.04)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Rule thresholds
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Rule Thresholds">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 7 &mdash; Rule Thresholds (No Deployment)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Every rule constant is data. Changing the rest threshold from 12 h to 10 h takes effect on the next matching run &mdash; no restart, no deployment &mdash; and each employer&rsquo;s thresholds apply only to its own members.
+      <br><span class="story-ref blue">US-TEN-02.02</span> <span class="story-ref blue">US-TEN-02.06</span> <span class="story-ref">US-MAT-02.10</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item active"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Rule Thresholds</div>
+          <div class="page-actions">
+            <span class="chip active">SkyHandle (E1)</span>
+            <span class="chip">GroundCo (E2)</span>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Matching &amp; fatigue</h3><span class="badge badge-info">applies immediately</span></div>
+          <div class="panel-body">
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Minimum rest threshold</div>
+                <div class="th-sub">Gap required between duties around a gained shift. 12 h default; shown as a warning, never a hidden block.</div>
+              </div>
+              <div class="d-flex gap-8 align-center">
+                <input class="form-input num-input" type="number" value="10">
+                <span class="text-small text-muted">hours</span>
+                <span class="info-icon" title="Example: an 11-hour gap carries a warning at 12 h but not at 10 h (US-TEN-02.02, US-MAT-02.03)">i</span>
+              </div>
+            </div>
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Replacement cap</div>
+                <div class="th-sub">Advisory cap per member per period. Warning only &mdash; both parties may still approve (US-MAT-03.04).</div>
+              </div>
+              <div class="d-flex gap-8 align-center"><input class="form-input num-input" type="number" value="4"><span class="text-small text-muted">per period</span></div>
+            </div>
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Return cap</div>
+                <div class="th-sub">Return shifts a member may owe / give per period.</div>
+              </div>
+              <div class="d-flex gap-8 align-center"><input class="form-input num-input" type="number" value="4"><span class="text-small text-muted">per period</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Lifecycles</h3></div>
+          <div class="panel-body">
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Split-range maximum</div>
+                <div class="th-sub">Longest consecutive-day range a member may post (US-SPL-01.05).</div>
+              </div>
+              <div class="d-flex gap-8 align-center"><input class="form-input num-input" type="number" value="5"><span class="text-small text-muted">days</span></div>
+            </div>
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Agreement expiry</div>
+                <div class="th-sub">Unapproved proposals expire after this long &mdash; or 24 h before the first shift, whichever is earlier (US-AGR-06).</div>
+              </div>
+              <div class="d-flex gap-8 align-center"><input class="form-input num-input" type="number" value="72"><span class="text-small text-muted">hours</span></div>
+            </div>
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Return grace period</div>
+                <div class="th-sub">Overdue returns trigger daily reminders; restriction applies after grace (US-RET-03.03).</div>
+              </div>
+              <div class="d-flex gap-8 align-center"><input class="form-input num-input" type="number" value="7"><span class="text-small text-muted">days</span></div>
+            </div>
+            <div class="threshold-row">
+              <div>
+                <div class="th-label">Restriction enforcement</div>
+                <div class="th-sub">When off, overdue members are reminded but never restricted from cover requests (US-RET-03.04).</div>
+              </div>
+              <div class="toggle on"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Per-employer isolation.</strong> SkyHandle at 10 h and GroundCo at 12 h is legal state: matching in each employer uses only its own threshold (US-TEN-02.06). Every change writes a settings.audited event.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Confirmation templates
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Confirmation Templates">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 7 &mdash; Confirmation Document Templates</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The PDF and copy-paste text a member hands to their employer are built from this template. Agreements keep the template version in force at lock time &mdash; later edits never rewrite old documents.
+      <br><span class="story-ref blue">US-AGR-05.01&ndash;.06</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item active"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Confirmation Templates &mdash; SkyHandle (E1)</div>
+          <div class="page-actions">
+            <span class="badge badge-approved">v2 &mdash; in force</span>
+            <span class="badge badge-draft">v3 &mdash; draft</span>
+            <button class="btn btn-primary">Publish v3</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Field order <span class="info-icon" title="Fields and labels appear in this order with correct values (US-AGR-05.02)">i</span></h3></div>
+            <div class="panel-body">
+              <ul class="field-order" style="list-style:none;">
+                <li><span class="fo-grip">&#9776;</span> <span class="fo-token">{{employer.name}}</span> Shift Exchange Confirmation</li>
+                <li><span class="fo-grip">&#9776;</span> <span class="fo-token">{{agreement.id}}</span> &middot; locked <span class="fo-token">{{agreement.locked_at}}</span></li>
+                <li><span class="fo-grip">&#9776;</span> Party A &mdash; <span class="fo-token">{{member_a.name}}</span> &middot; <span class="fo-token">{{member_a.employee_id}}</span></li>
+                <li><span class="fo-grip">&#9776;</span> Party B &mdash; <span class="fo-token">{{member_b.name}}</span> &middot; <span class="fo-token">{{member_b.employee_id}}</span></li>
+                <li><span class="fo-grip">&#9776;</span> Legs &mdash; <span class="fo-token">{{agreement.legs}}</span> (date, shift type, direction)</li>
+                <li><span class="fo-grip">&#9776;</span> Return terms &mdash; <span class="fo-token">{{agreement.return_terms}}</span></li>
+                <li><span class="fo-grip">&#9776;</span> Approval timestamps &mdash; <span class="fo-token">{{agreement.approvals}}</span></li>
+                <li><span class="fo-grip">&#9776;</span> Signature block &mdash; <span class="fo-token">{{employer.signature_note}}</span></li>
+              </ul>
+              <div class="form-hint">Drag to reorder. Real names and employee IDs enter the document only because both parties approved &mdash; the reveal gate (US-AGR-04).</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Versioning</h3></div>
+            <div class="panel-body">
+              <table class="data-table">
+                <thead><tr><th>Version</th><th>Published</th><th>Agreements using it</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>v1</td><td>Aug 2026</td><td>312</td><td><span class="badge badge-cancelled">closed</span></td></tr>
+                  <tr><td>v2</td><td>Oct 2026</td><td>1,945</td><td><span class="badge badge-approved">in force</span></td></tr>
+                  <tr><td>v3</td><td>&mdash;</td><td>0</td><td><span class="badge badge-draft">draft</span></td></tr>
+                </tbody>
+              </table>
+              <div class="alert alert-info" style="margin-bottom:0;">
+                <span class="alert-icon">&#128196;</span>
+                <div>Editing the template after a lock does <strong>not</strong> rebuild that agreement&rsquo;s document &mdash; it is served from the version in force at lock time (US-AGR-05.03). Download links are private and expire quickly (US-AGR-05.04).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: Domain management + errors
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="Domain Management">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 7 &mdash; Domain Management &amp; Errors</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Domains map sign-ups to employers. Adding a domain that already belongs elsewhere is rejected at field level; case variants of a registered domain resolve to the same employer, lookalike sub-domains do not.
+      <br><span class="story-ref blue">US-TEN-01.02/.03</span> <span class="story-ref blue">US-TEN-03.01&ndash;.04</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item active"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Domains &mdash; GroundCo (E2)</div>
+          <div class="page-actions"><a class="btn btn-outline btn-sm">&#8592; Back to employers</a></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Registered domains</h3></div>
+          <div class="panel-body">
+            <span class="domain-pill">groundco.example <span class="dp-x">&#10005;</span></span>
+            <div class="d-flex gap-8 mt-16">
+              <input class="form-input" type="text" value="skyhandle.example" style="max-width:320px;">
+              <button class="btn btn-outline">Add domain</button>
+            </div>
+            <div class="form-error mt-8">&#9940; skyhandle.example is already registered to <strong>SkyHandle (E1)</strong> &mdash; a domain can belong to only one employer. The request is rejected and E2 is unchanged (US-TEN-01.03).</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Resolution behaviour</h3></div>
+            <div class="panel-body no-pad">
+              <table class="data-table">
+                <thead><tr><th>Entered at sign-up</th><th>Resolves to</th></tr></thead>
+                <tbody>
+                  <tr><td>a@groundco.example</td><td><span class="badge badge-approved">GroundCo (E2)</span></td></tr>
+                  <tr><td>A@GroundCo.EXAMPLE</td><td><span class="badge badge-approved">GroundCo (E2)</span> <span class="text-small text-muted">&mdash; case-insensitive (US-TEN-03.04)</span></td></tr>
+                  <tr><td>a@mail.groundco.example</td><td><span class="badge badge-rejected">DOMAIN_NOT_REGISTERED</span> <span class="text-small text-muted">&mdash; sub-domains are not implicit</span></td></tr>
+                  <tr><td>a@other.example</td><td><span class="badge badge-rejected">DOMAIN_NOT_REGISTERED</span> <span class="text-small text-muted">&mdash; no email sent (US-TEN-03.03)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Removal rules</h3></div>
+            <div class="panel-body">
+              <ul style="padding-left:18px;">
+                <li class="mb-8">An employer must keep at least one registered domain.</li>
+                <li class="mb-8">Removing a domain stops new sign-ups from resolving to it; existing members are unaffected.</li>
+                <li>Removing the last domain of an employer with active members is blocked with a field-level message.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 15 &mdash; Employers &amp; Configuration</strong>
+    AeroSwap Wireframes &middot; Operator Console
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 7</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

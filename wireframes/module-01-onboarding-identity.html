@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 - Onboarding &amp; Identity | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific touches only; all shared components live in styles.css */
+    .otp-row { display: flex; gap: 8px; justify-content: center; margin: 14px 0; }
+    .otp-box {
+      width: 44px; height: 52px; border: 2px solid var(--neutral-200); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--neutral-900); background: var(--white);
+    }
+    .otp-box.filled { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .otp-box.shake { border-color: var(--danger); background: #FDE7E9; color: var(--danger); }
+    .brand-splash {
+      min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #0F3D68 0%, #0B2E52 55%, #005EB8 100%); color: var(--white); text-align: center; padding: 24px;
+    }
+    .brand-splash .logo { font-size: 42px; font-weight: 800; letter-spacing: 2px; }
+    .brand-splash .logo span { color: #7ECFFF; }
+    .brand-splash .tag { font-size: 14px; opacity: 0.85; margin: 6px 0 36px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--neutral-600); margin-bottom: 5px; }
+    .field {
+      background: var(--white); border: 1.5px solid var(--neutral-200); border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; color: var(--neutral-900);
+    }
+    .field.error { border-color: var(--danger); background: #FFF5F5; }
+    .field .placeholder { color: var(--neutral-400); }
+    .picker-value { display: flex; justify-content: space-between; align-items: center; }
+    .picker-value .chev { color: var(--neutral-400); }
+    .handle-hero {
+      background: var(--white); border: 1px solid var(--neutral-200); border-radius: 16px; padding: 22px;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .handle-hero .hh-avatar {
+      width: 74px; height: 74px; border-radius: 50%; background: #EDE7F6; color: var(--violet);
+      display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 10px;
+    }
+    .handle-hero .hh-name { font-size: 20px; font-weight: 800; color: var(--violet); }
+    .step-dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 14px; }
+    .step-dots .sd { width: 8px; height: 8px; border-radius: 4px; background: var(--neutral-200); }
+    .step-dots .sd.active { width: 22px; background: var(--white); }
+    /* Dark hero screen (theme image motif) */
+    .phone-content.dark .handle-hero {
+      background: rgba(255,255,255,0.08);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .phone-content.dark .handle-hero .hh-name { color: #A5B4FC; }
+    .phone-content.dark .handle-hero .m-sub { color: #B9D2EA; }
+    .phone-content.dark .handle-hero .divider { border-top: 1px solid rgba(255,255,255,0.14); }
+    .phone-content.dark .handle-hero strong { color: #FFFFFF; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Welcome / Splash
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Welcome">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 8 &mdash; Welcome / Splash</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Entry point. No sign-up organisational picker exists &mdash; the employer is derived later from the email domain, so the member never chooses one.
+      <br><span class="story-ref blue">US-TEN-03</span> <span class="story-ref blue">US-IDN-01</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="brand-splash">
+        <div class="logo">Aero<span>Swap</span></div>
+        <div class="tag">Swap shifts. Stay rested. Stay anonymous.</div>
+        <button class="btn btn-lg" style="background:#FFFFFF;color:#0F3D68;border-color:#FFFFFF;width:230px;">Sign in with work email</button>
+        <div style="font-size:11px;opacity:0.7;margin-top:18px;max-width:250px;">Passwordless &middot; one-time code to your corporate mailbox<br>&#128274; Identity stays private until both sides approve a swap</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Single CTA &mdash; email sign-in. No social logins, no passwords.</li>
+        <li>Privacy promise stated up front: handles, not names.</li>
+        <li>App-store review account is invisible here; it uses a fixed OTP only when the review switch is enabled server-side (US-IDN-07).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-TEN-03</span> <span class="story-ref blue">US-IDN-01</span> <span class="story-ref">J1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Email entry — employer derived
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Email → Employer">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 8 &mdash; Email Entry (Employer Derived)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Typing a corporate email resolves the employer from its registered domains (E1 accepts both skyhandle.example and skyhandle-ops.example). An unregistered domain is refused before any email is sent &mdash; the client cannot pick an employer.
+      <br><span class="story-ref blue">US-TEN-03.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Sign in</span></div>
+      <div class="phone-content">
+        <div class="step-dots"><span class="sd active"></span><span class="sd"></span><span class="sd"></span></div>
+        <div class="field-label">Work email</div>
+        <div class="field">a@skyhandle.example</div>
+        <div class="m-card" style="border-left:3px solid var(--success);margin-top:10px;">
+          <div class="m-row">
+            <span style="font-size:20px;">&#9989;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Employer recognised</div>
+              <div class="m-sub">SkyHandle &middot; domain skyhandle.example</div>
+            </div>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--danger);margin-top:10px;">
+          <div class="m-row">
+            <span style="font-size:18px;">&#9888;&#65039;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;color:var(--danger);">DOMAIN_NOT_REGISTERED</div>
+              <div class="m-sub">mail.skyhandle.example is not registered &mdash; use your corporate address</div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:12px;font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div>Your employer is detected automatically. Sign-up requests that try to submit an employer id are ignored.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Send one-time code</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Rate-limited per email, device and IP (US-IDN-01.06)</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li><strong>Success state</strong> (green) and <strong>error state</strong> (red) shown together for review.</li>
+        <li>Case-insensitive domain matching; lookalike sub-domains rejected (US-TEN-03.04).</li>
+        <li>&ldquo;Send code&rdquo; disabled until a registered domain resolves.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-TEN-03</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: OTP verification
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="OTP Verify">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 8 &mdash; One-Time Code</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Six-digit code with countdown, single use, attempt limit and lockout. Only an HMAC of the code is stored server-side. Correct code activates the account immediately &mdash; no operator approval step.
+      <br><span class="story-ref blue">US-IDN-01.01&ndash;.07</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Verify your email</span></div>
+      <div class="phone-content">
+        <div class="step-dots"><span class="sd active"></span><span class="sd active"></span><span class="sd"></span></div>
+        <div class="text-center text-muted" style="font-size:12.5px;">Code sent to <strong>a@skyhandle.example</strong></div>
+        <div class="otp-row">
+          <div class="otp-box filled">4</div>
+          <div class="otp-box filled">7</div>
+          <div class="otp-box filled">2</div>
+          <div class="otp-box filled">9</div>
+          <div class="otp-box"> </div>
+          <div class="otp-box shake"> </div>
+        </div>
+        <div class="text-center" style="font-size:12px;color:var(--neutral-400);">Code expires in <strong>04:52</strong></div>
+        <div class="alert alert-error" style="margin-top:14px;font-size:12px;">
+          <span class="alert-icon">&#10060;</span>
+          <div><strong>OTP_INVALID</strong> &mdash; 2 of 5 attempts used. Challenge locks after the limit and a new code is required.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:6px;">Verify</button>
+        <div class="text-center" style="margin-top:10px;">
+          <span class="chip">Resend code</span>
+        </div>
+        <div class="form-hint text-center" style="margin-top:6px;">Expired or reused codes are rejected (OTP_EXPIRED, single use)</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Boxes show a filled / active / error mix to demonstrate states.</li>
+        <li>First successful sign-in creates the <strong>active</strong> account and issues access + refresh tokens (US-IDN-01.01).</li>
+        <li>Refresh rotation + reuse detection continue silently after this screen (US-IDN-02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-01</span> <span class="story-ref blue">US-IDN-02</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Work profile setup
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Profile Setup">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 8 &mdash; Work Profile Setup</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Real name, employee ID, department, grade and station are captured once and stored encrypted with blind-index hashes. Choices come from the employer&rsquo;s lists &mdash; free text is rejected. Employee ID must be unique within the employer.
+      <br><span class="story-ref blue">US-IDN-04.01&ndash;.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Your work profile</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="step-dots"><span class="sd active"></span><span class="sd active"></span><span class="sd active"></span></div>
+        <div class="field-label">Full name <span style="color:var(--danger)">*</span></div>
+        <div class="field">Priya Raman</div>
+        <div style="height:10px;"></div>
+        <div class="field-label">Employee ID <span style="color:var(--danger)">*</span></div>
+        <div class="field">EMP-10432</div>
+        <div class="form-hint">Visible only to swap partners after both approve &mdash; encrypted at rest</div>
+        <div style="height:10px;"></div>
+        <div class="field-label">Department <span style="color:var(--danger)">*</span></div>
+        <div class="field"><div class="picker-value"><span>RAMP</span><span class="chev">&#9662;</span></div></div>
+        <div class="form-hint">CHECK-IN &middot; GATES &middot; PREM &middot; RAMP &middot; STPC &middot; PREM-IO</div>
+        <div style="height:10px;"></div>
+        <div class="field-label">Grade <span style="color:var(--danger)">*</span></div>
+        <div class="field"><div class="picker-value"><span>G1</span><span class="chev">&#9662;</span></div></div>
+        <div style="height:10px;"></div>
+        <div class="field-label">Station <span style="color:var(--danger)">*</span></div>
+        <div class="field"><div class="picker-value"><span>BLR &mdash; Bengaluru (Asia/Kolkata)</span><span class="chev">&#9662;</span></div></div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:16px;">Save profile</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Duplicate employee ID in the same employer &rarr; field error; the same ID in another employer is fine (US-IDN-04.02/.03).</li>
+        <li>Department/grade/station drive hard matching keys &mdash; same employer + grade + department + station only (US-MAT-01).</li>
+        <li>Station fixes the display time zone for all dates shown to this member.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-04</span> <span class="story-ref">US-MAT-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Anonymous handle assigned
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Handle Assigned">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 8 &mdash; Anonymous Handle Assigned</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The system generates a handle from a word list &mdash; unique per employer, containing no names, email fragments or employee IDs. Members cannot choose or edit it, and every list/screen shows only handles.
+      <br><span class="story-ref blue">US-IDN-03.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">You&rsquo;re in &#127881;</span></div>
+      <div class="phone-content dark">
+        <div class="handle-hero">
+          <div class="hh-avatar">&#129413;</div>
+          <div class="hh-name">SkyFalcon-42</div>
+          <div class="m-sub text-center" style="margin-top:4px;">Your identity inside AeroSwap</div>
+          <div class="divider"></div>
+          <div style="font-size:12.5px;color:#B9D2EA;line-height:1.55;">
+            Colleagues see <strong>only this handle</strong> &mdash; never your name, email or employee ID &mdash; until you both approve a swap agreement.
+          </div>
+        </div>
+        <div class="m-card darkglass" style="margin-top:14px;">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128274;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Why a handle?</div>
+              <div class="m-sub">Privacy by default. Generated by the system &mdash; cannot be chosen or changed.</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <div class="m-card darkglass">
+          <div class="m-row">
+            <span style="font-size:18px;">&#128197;</span>
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Next: declare availability</div>
+              <div class="m-sub">December roster is live &mdash; mark your off &amp; available days</div>
+            </div>
+            <span class="ml-chevron" style="color:#B9D2EA;">&#8250;</span>
+          </div>
+        </div>
+        <button class="btn btn-blue btn-block btn-lg" style="margin-top:12px;">Start swapping</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Handle is display identity everywhere: board, chat, history, labels.</li>
+        <li>Real identity has exactly two reveal points &mdash; both-approved agreements (US-AGR-04) and nowhere else.</li>
+        <li>Account is <strong>active</strong> immediately; declaration (Module 2) gates matching, not activation.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-03</span> <span class="story-ref blue">US-XC-05</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Biometric unlock
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Biometric Unlock">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 8 &mdash; Biometric Unlock</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Device biometrics open the stored session locally for convenience &mdash; they are not server authentication. A revoked server session still forces a fresh sign-in on the next API call.
+      <br><span class="story-ref blue">US-IDN-02.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Quick unlock</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center" style="padding:26px 16px;">
+          <div style="font-size:44px;">&#128374;&#65039;</div>
+          <div class="m-title" style="margin-top:6px;">Enable Face ID / fingerprint</div>
+          <div class="m-sub" style="max-width:250px;margin:6px auto 0;">Open AeroSwap instantly without a new one-time code</div>
+          <div class="toggle on" style="margin:16px auto 0;"></div>
+        </div>
+        <div class="alert alert-warning" style="font-size:12px;margin-top:12px;">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>Not a sign-in.</strong> If your session is revoked server-side, biometrics will not restore it &mdash; you&rsquo;ll be asked for a fresh code (US-IDN-02.05).</div>
+        </div>
+        <div class="m-card">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13px;">Session renews quietly</div>
+              <div class="m-sub">Refresh tokens rotate; reuse of an old one revokes the whole family</div>
+            </div>
+            <span class="info-icon">i</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" style="margin-top:12px;">Continue</button>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>30-day refresh lifetime, tested on the fixed clock (US-IDN-02.03).</li>
+        <li>Skippable &mdash; OTP sign-in always remains available.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-02</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: Settings
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="Settings">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 8 &mdash; Settings &amp; Profile</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Editing grade, department or station sends the member back to re-verification: suspended, requests paused, future agreements re-validated. Identity fields show masked values; deletion is reachable in-app.
+      <br><span class="story-ref blue">US-IDN-05</span> <span class="story-ref blue">US-IDN-06.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Profile &amp; settings</span></div>
+      <div class="phone-content">
+        <div class="m-card text-center">
+          <span class="handle-tag">&#129413; SkyFalcon-42</span>
+          <div class="m-sub" style="margin-top:6px;">RAMP &middot; G1 &middot; BLR &middot; SkyHandle</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#128100;</div>
+            <div class="ml-body">
+              <div class="ml-title">Work details</div>
+              <div class="ml-sub">Grade, department, station &mdash; edits re-verify your profile</div>
+            </div>
+            <span class="warn-chip info">re-verify</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#128197;</div>
+            <div class="ml-body">
+              <div class="ml-title">Availability</div>
+              <div class="ml-sub">December declared &middot; expires 31 Dec</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">My labels</div>
+              <div class="ml-sub">3 private labels</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon orange">&#128276;</div>
+            <div class="ml-body">
+              <div class="ml-title">Notifications</div>
+              <div class="ml-sub">Digest, quiet hours, per-type switches</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon red">&#128465;&#65039;</div>
+            <div class="ml-body">
+              <div class="ml-title" style="color:var(--danger);">Delete account</div>
+              <div class="ml-sub">Erases identity &mdash; history keeps an anonymous tombstone</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Grade change &rarr; suspended + requests paused + counterparty agreements re-validated (US-IDN-05.01&ndash;.03).</li>
+        <li>Suspended members are invisible on the board until re-verified (US-IDN-05.04, J7).</li>
+        <li>Delete is confirmed on the next screen with its consequences listed.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-05</span> <span class="story-ref blue">US-IDN-06</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 8: Delete account
+     ============================================================ -->
+<div class="screen" id="screen-8" data-title="Delete Account">
+  <div class="screen-label">&#8505;&#65039; Screen 8 of 8 &mdash; Delete Account</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Self-service deletion: identity erased, handle tombstoned on history, sessions and device tokens revoked, open return shifts written off with the creditor notified, private labels (both directions) deleted, open requests and proposals cancelled.
+      <br><span class="story-ref blue">US-IDN-06.01&ndash;.07</span> <span class="story-ref">J9</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Delete account</span></div>
+      <div class="phone-content">
+        <div class="alert alert-error">
+          <span class="alert-icon">&#9888;&#65039;</span>
+          <div><strong>This cannot be undone.</strong> Review what happens to your data.</div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon red">&#128100;</div>
+            <div class="ml-body">
+              <div class="ml-title">Identity erased</div>
+              <div class="ml-sub">Name, employee ID, email &mdash; permanently</div>
+            </div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon">&#128220;</div>
+            <div class="ml-body">
+              <div class="ml-title">History tombstoned</div>
+              <div class="ml-sub">Counterparties keep their swap records; your handle remains as a marker</div>
+            </div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon orange">&#128260;</div>
+            <div class="ml-body">
+              <div class="ml-title">Return shift written off</div>
+              <div class="ml-sub">You owe SkyHeron-07 one return &mdash; they will be notified</div>
+            </div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon violet">&#127991;</div>
+            <div class="ml-body">
+              <div class="ml-title">Labels deleted</div>
+              <div class="ml-sub">Yours and those saved for you</div>
+            </div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon">&#10060;</div>
+            <div class="ml-body">
+              <div class="ml-title">Open items cancelled</div>
+              <div class="ml-sub">1 open request, 1 proposed agreement &mdash; cancelled with system message</div>
+            </div>
+          </div>
+        </div>
+        <div class="form-checkbox" style="margin:12px 2px;">
+          <span class="checkbox-box"></span>
+          <span style="font-size:12.5px;">I understand my data will be erased</span>
+        </div>
+        <button class="btn btn-danger btn-block btn-lg">Delete my account</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Re-registering later creates a fresh account with a new handle (US-IDN-06.07)</div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Confirmation requires the checkbox + a final tap; destructive action is explicit (US-IDN-06.06).</li>
+        <li>Creditor notification on write-off mirrors the operator flow (US-RET-04.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-IDN-06</span> <span class="story-ref blue">US-RET-04</span> <span class="story-ref">J9</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 1 &mdash; Onboarding &amp; Identity</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 8</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 16 — Returns &amp; Disputes | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    tr.overdue td { background: #FEF6F7 !important; }
+    .agr-mini { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; background: var(--white); }
+    .agr-mini .am-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .dir-badge { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+    .dir-badge.give { background: #FEECEB; color: var(--danger); }
+    .dir-badge.take { background: #E2F7EC; color: var(--success); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Open return-shift ledger
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Returns Ledger">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 4 &mdash; Open Return-Shift Ledger</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Every cover swap creates a whole-unit return shift owed by the requester to the coverer, due at the end of the following period. Operators see debtors and creditors as handles only.
+      <br><span class="story-ref blue">US-RET-01.01&ndash;.06</span> <span class="story-ref blue">US-AGR-03.06</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item active"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Return Shifts &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-pending">4 overdue</span> <span class="badge badge-info">9 open total</span></div>
+        </div>
+
+        <div class="search-bar">
+          <select class="form-select" style="width:180px;"><option>SkyHandle (E1)</option><option>GroundCo (E2)</option></select>
+          <select class="form-select" style="width:160px;"><option>All statuses</option><option>open</option><option>scheduled</option><option>overdue</option><option>honoured</option><option>written_off</option></select>
+          <label class="form-checkbox"><span class="checkbox-box checked">&#10003;</span> Overdue only</label>
+          <div class="search-input"><span>&#128269;</span><input type="text" placeholder="Filter by handle&hellip;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Open &amp; overdue returns</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Return</th><th>Debtor</th><th>Creditor</th><th>Origin cover</th><th>Due</th><th>Status</th><th>Reminders</th><th></th></tr></thead>
+              <tbody>
+                <tr class="overdue">
+                  <td>RET-2026-0117</td>
+                  <td><span class="handle-tag">SkyKite-19</span></td>
+                  <td><span class="handle-tag">SkyFalcon-42</span></td>
+                  <td class="text-small">26 Nov cover &middot; AGR-2026-0431</td>
+                  <td>31 Dec</td>
+                  <td><span class="badge badge-rejected">overdue &middot; restricted</span></td>
+                  <td class="text-small">daily since 01 Dec</td>
+                  <td><button class="btn btn-primary btn-sm">Write off &#8594;</button></td>
+                </tr>
+                <tr class="overdue">
+                  <td>RET-2026-0114</td>
+                  <td><span class="handle-tag">SkyOwl-23</span></td>
+                  <td><span class="handle-tag">SkyHeron-07</span></td>
+                  <td class="text-small">28 Nov cover &middot; AGR-2026-0418</td>
+                  <td>31 Dec</td>
+                  <td><span class="badge badge-rejected">overdue &middot; 13 days</span></td>
+                  <td class="text-small">daily since 01 Dec</td>
+                  <td><button class="btn btn-primary btn-sm">Write off &#8594;</button></td>
+                </tr>
+                <tr>
+                  <td>RET-2026-0121</td>
+                  <td><span class="handle-tag">SkyHeron-07</span></td>
+                  <td><span class="handle-tag">SkyKite-19</span></td>
+                  <td class="text-small">04 Dec cover &middot; AGR-2026-0455</td>
+                  <td>31 Jan</td>
+                  <td><span class="badge badge-forapproval">scheduled &middot; 22 Jan</span></td>
+                  <td class="text-small">due-soon only</td>
+                  <td><button class="btn btn-ghost btn-sm">View</button></td>
+                </tr>
+                <tr>
+                  <td>RET-2026-0122</td>
+                  <td><span class="handle-tag">SkyFalcon-42</span></td>
+                  <td><span class="handle-tag">SkyOwl-23</span></td>
+                  <td class="text-small">07 Dec cover &middot; AGR-2026-0461</td>
+                  <td>31 Jan</td>
+                  <td><span class="badge badge-info">open</span></td>
+                  <td class="text-small">&mdash;</td>
+                  <td><button class="btn btn-ghost btn-sm">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination"><span>Showing 4 of 9 &middot; overdue first</span><div class="page-buttons"><span class="page-btn active">1</span><span class="page-btn">2</span><span class="page-btn">&#8250;</span></div></div>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#128274;</span>
+          <div>Members settle returns themselves &mdash; schedule via a new agreement, honour, creditor confirms (US-RET-02.01). Operator action here is <strong>write-off only</strong>; returns are whole units and can never be transferred to a third member (US-RET-01.05/.06).</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Write-off modal
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Write-off Modal">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 4 &mdash; Write Off a Return Shift</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Write-off ends a dead debt: status becomes written_off, both parties are notified, any restriction is lifted if this was the last overdue item, and an operator.wrote_off_return audit event records the decision.
+      <br><span class="story-ref blue">US-RET-04.01&ndash;.03</span> <span class="story-ref">US-OPS-04</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item active"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Return Shifts &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-pending">4 overdue</span></div>
+        </div>
+
+        <div class="panel" style="opacity:0.45;">
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Return</th><th>Debtor</th><th>Creditor</th><th>Due</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr class="overdue"><td>RET-2026-0117</td><td><span class="handle-tag">SkyKite-19</span></td><td><span class="handle-tag">SkyFalcon-42</span></td><td>31 Dec</td><td><span class="badge badge-rejected">overdue &middot; restricted</span></td></tr>
+                <tr><td>RET-2026-0121</td><td><span class="handle-tag">SkyHeron-07</span></td><td><span class="handle-tag">SkyKite-19</span></td><td>31 Jan</td><td><span class="badge badge-forapproval">scheduled</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-overlay">
+          <div class="modal">
+            <div class="modal-header">
+              <h2>Write off RET-2026-0117?</h2>
+              <small>SkyHandle (E1) &middot; overdue since 01 Dec 2026 &middot; daily reminders running</small>
+            </div>
+            <div class="modal-body">
+              <table class="data-table" style="margin-bottom:14px;">
+                <tbody>
+                  <tr><td><strong>Debtor</strong></td><td><span class="handle-tag">SkyKite-19</span></td></tr>
+                  <tr><td><strong>Creditor</strong></td><td><span class="handle-tag">SkyFalcon-42</span></td></tr>
+                  <tr><td><strong>Origin</strong></td><td class="text-small">Cover of 26 Nov Early &middot; AGR-2026-0431</td></tr>
+                  <tr><td><strong>Overdue</strong></td><td class="text-small">13 days &middot; restriction active since 08 Dec (7-day grace)</td></tr>
+                </tbody>
+              </table>
+
+              <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Effects of write-off:</strong>
+                  <ul style="padding-left:18px;margin-top:4px;">
+                    <li>Status &rarr; <strong>written_off</strong> &mdash; the debt no longer restricts anyone</li>
+                    <li>Both parties notified (US-RET-04.01)</li>
+                    <li>Debtor&rsquo;s restriction lifted if this was the last overdue item (US-RET-04.03)</li>
+                    <li><strong>operator.wrote_off_return</strong> audit event with operator id, no personal data</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Reason <span class="required">*</span></label>
+                <textarea class="form-textarea" rows="2">Debtor on extended medical leave; creditor agrees to release.</textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline">Cancel</button>
+              <button class="btn btn-danger">Write off return</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Disputed agreements queue
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Disputed Agreements">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 4 &mdash; Disputed Agreements Queue</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      When one party records an employer outcome and the other disputes it, the agreement lands here flagged disputed &mdash; it cannot complete on its own. Members never resolve each other&rsquo;s disputes; operators do.
+      <br><span class="story-ref blue">US-AGR-07.03</span> <span class="story-ref blue">US-RET-02.02</span> <span class="story-ref">US-OPS-03</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item active"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Disputed Agreements &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-returned">1 disputed</span></div>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="alert-icon">&#9878;</span>
+          <div>A disputed outcome <strong>does not become completed</strong>. The operator&rsquo;s only resolution power here is cancellation &mdash; see next screen.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Open disputes</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Agreement</th><th>Parties</th><th>Outcome recorded</th><th>Recorded by</th><th>Disputed by</th><th>Dispute reason</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>AGR-2026-0455</td>
+                  <td><span class="handle-tag">SkyHeron-07</span> &#8596; <span class="handle-tag">SkyOwl-23</span></td>
+                  <td><span class="badge badge-forapproval">Approved (employer)</span></td>
+                  <td><span class="handle-tag">SkyHeron-07</span></td>
+                  <td><span class="handle-tag">SkyOwl-23</span></td>
+                  <td class="text-small">&ldquo;Shift was worked by me; roster office never received the form&rdquo;</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Agreement facts &mdash; AGR-2026-0455</h3></div>
+          <div class="panel-body">
+            <div class="agr-mini">
+              <div class="am-row"><span class="dir-badge give">&#8600;</span> <span><strong>SkyHeron-07 gives</strong> 04 Dec Early (04:00&ndash;12:00) to SkyOwl-23</span> <span class="shift-chip early" style="margin-left:auto;">&#9788; Early</span></div>
+            </div>
+            <div class="agr-mini">
+              <div class="am-row"><span class="dir-badge take">&#8600;</span> <span><strong>Return shift created</strong> &mdash; owed by SkyHeron-07, due 31 Dec &middot; RET-2026-0121 (scheduled 22 Jan)</span></div>
+            </div>
+            <table class="data-table" style="margin-top:10px;">
+              <tbody>
+                <tr><td><strong>Locked</strong></td><td>04 Dec 2026 07:12 UTC (both approved)</td></tr>
+                <tr><td><strong>Outcome recorded</strong></td><td>&ldquo;Approved&rdquo; by SkyHeron-07 on 05 Dec &mdash; awaiting counterparty confirmation when disputed</td></tr>
+                <tr><td><strong>Current status</strong></td><td><span class="badge badge-returned">disputed</span> &mdash; cannot complete while flagged (US-AGR-07.03)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Cancel disputed agreement (cancel-only powers)
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Cancel Disputed">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 4 &mdash; Cancel a Disputed Agreement</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Operators may cancel a disputed agreement &mdash; and that is the extent of their power over swaps. No screen, button or API path exists that approves or completes a swap on a member&rsquo;s behalf.
+      <br><span class="story-ref blue">US-OPS-03.01</span> <span class="story-ref blue">US-OPS-03.02</span> <span class="story-ref">US-AGR-09</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item active"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Dispute AGR-2026-0455 &mdash; Resolution</div>
+          <div class="page-actions"><a class="btn btn-outline btn-sm">&#8592; Back to queue</a></div>
+        </div>
+
+        <div class="alert alert-error">
+          <span class="alert-icon">&#128683;</span>
+          <div><strong>Cancel-only powers.</strong> There is no control anywhere in this console &mdash; and no API path &mdash; that approves, completes or force-advances a swap. A crafted operator request to set employer_approved is refused by the server (US-OPS-03.02). Completion belongs to the two members and their employer alone (US-AGR-07.08).</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Dispute summary</h3></div>
+            <div class="panel-body">
+              <table class="data-table">
+                <tbody>
+                  <tr><td><strong>Parties</strong></td><td><span class="handle-tag">SkyHeron-07</span> &#8596; <span class="handle-tag">SkyOwl-23</span></td></tr>
+                  <tr><td><strong>Claim</strong></td><td class="text-small">SkyHeron-07 recorded employer &ldquo;Approved&rdquo;; SkyOwl-23 disputes &mdash; says the roster office never received the form</td></tr>
+                  <tr><td><strong>Attached</strong></td><td class="text-small">Agreement card v2 &middot; chat log (31 msgs) &middot; confirmation document PDF</td></tr>
+                  <tr><td><strong>Return link</strong></td><td class="text-small">RET-2026-0121 &mdash; ends if the agreement is cancelled</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Cancel agreement</h3><span class="badge badge-rejected">destructive</span></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label class="form-label">Reason <span class="required">*</span></label>
+                <textarea class="form-textarea" rows="3">Unable to verify the employer outcome; parties give conflicting accounts. Agreement cancelled so both calendars and counters are restored.</textarea>
+              </div>
+              <div class="alert alert-warning" style="margin-bottom:12px;">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Effects:</strong> status &rarr; cancelled &middot; counters and availability reversed &middot; linked return shift RET-2026-0121 ends &middot; system message written to the chat &middot; both parties notified &middot; audit event with operator id (US-AGR-08.01, US-OPS-03.01).</div>
+              </div>
+              <div class="d-flex gap-8">
+                <button class="btn btn-outline">Request more info instead</button>
+                <button class="btn btn-danger">Cancel agreement</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 16 &mdash; Returns &amp; Disputes</strong>
+    AeroSwap Wireframes &middot; Operator Console
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 4</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

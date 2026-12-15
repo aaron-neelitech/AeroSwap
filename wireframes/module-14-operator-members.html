@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 14 — Members &amp; Re-verification | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    .diff-old, .diff-new { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .diff-old { background: #EFEEF0; color: var(--text-2); }
+    .diff-new { background: var(--primary-light); color: var(--navy); }
+    .diff-arrow { color: var(--neutral-400); margin: 0 6px; }
+    .profile-hero { display: flex; align-items: center; gap: 16px; padding: 18px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 16px; }
+    .profile-hero .ph-avatar {
+      width: 64px; height: 64px; border-radius: 50%; background: #EEF0FE; color: var(--violet);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+    }
+    .kv-table td:first-child { width: 220px; text-align: left; font-weight: 600; color: var(--text-2); }
+    .kv-table td { text-align: left; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Re-verification queue
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Re-verification Queue">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 4 &mdash; Re-verification Queue (Old &#8594; New)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Members who edit their own grade, department or station land here suspended, with old and new values side by side. Nothing else about the member is shown &mdash; handles only.
+      <br><span class="story-ref blue">US-OPS-02.01</span> <span class="story-ref blue">US-IDN-05.01</span> <span class="story-ref">J7</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item active"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Re-verification &mdash; SkyHandle (E1)</div>
+          <div class="page-actions">
+            <span class="badge badge-pending">2 pending</span>
+            <span class="chip active">SkyHandle (E1)</span>
+            <span class="chip">GroundCo (E2)</span>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#9203;</span>
+          <div>Each change below <strong>suspended the member immediately</strong>: requests paused, invisible on the board, and future agreements re-validated against the new values (US-IDN-05.01&ndash;.04).</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Pending cases</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Case</th><th>Member</th><th>Requested change</th><th>Requested (UTC)</th><th>Side effects</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>RV-2026-0034</td>
+                  <td><span class="handle-tag">SkyFalcon-42</span></td>
+                  <td>Grade <span class="diff-old">G1</span><span class="diff-arrow">&#8594;</span><span class="diff-new">G2</span></td>
+                  <td>14 Dec 08:47</td>
+                  <td class="text-small">1 open request paused &middot; 1 future agreement re-validated</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+                <tr>
+                  <td>RV-2026-0033</td>
+                  <td><span class="handle-tag">SkyOwl-23</span></td>
+                  <td>Station <span class="diff-old">BLR</span><span class="diff-arrow">&#8594;</span><span class="diff-new">DXB</span></td>
+                  <td>13 Dec 19:15</td>
+                  <td class="text-small">No open requests &middot; display timezone moves to Asia/Dubai</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Recently closed</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Case</th><th>Member</th><th>Change</th><th>Outcome</th><th>Decided</th></tr></thead>
+              <tbody>
+                <tr><td>RV-2026-0031</td><td><span class="handle-tag">SkyOwl-23</span></td><td>Department RAMP &#8594; PREM</td><td><span class="badge badge-approved">approved</span></td><td>11 Dec 16:02</td></tr>
+                <tr><td>RV-2026-0030</td><td><span class="handle-tag">SkyKite-19</span></td><td>Grade G2 &#8594; G1</td><td><span class="badge badge-rejected">rejected</span></td><td>09 Dec 10:38</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Approve / reject with reason
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Approve / Reject">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 4 &mdash; Approve or Reject with Reason</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Approve restores the member to active, resumes paused requests and notifies them. Reject keeps them suspended, notifies them, and records the reason &mdash; without personal data.
+      <br><span class="story-ref blue">US-OPS-02.02</span> <span class="story-ref blue">US-OPS-02.03</span> <span class="story-ref">US-IDN-05.05/.06</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item active"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Re-verification &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-pending">2 pending</span></div>
+        </div>
+
+        <div class="panel" style="opacity:0.45;">
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Case</th><th>Member</th><th>Requested change</th><th>Requested</th></tr></thead>
+              <tbody>
+                <tr><td>RV-2026-0034</td><td><span class="handle-tag">SkyFalcon-42</span></td><td>Grade G1 &#8594; G2</td><td>14 Dec 08:47</td></tr>
+                <tr><td>RV-2026-0033</td><td><span class="handle-tag">SkyOwl-23</span></td><td>Station BLR &#8594; DXB</td><td>13 Dec 19:15</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-overlay">
+          <div class="modal modal-lg">
+            <div class="modal-header">
+              <h2>Review RV-2026-0034</h2>
+              <small><span class="handle-tag">SkyFalcon-42</span> &middot; SkyHandle (E1) &middot; requested 14 Dec 2026 08:47 UTC</small>
+            </div>
+            <div class="modal-body">
+              <table class="data-table kv-table" style="margin-bottom:14px;">
+                <tbody>
+                  <tr><td>Field</td><td><strong>Grade</strong></td></tr>
+                  <tr><td>Change</td><td><span class="diff-old">G1</span><span class="diff-arrow">&#8594;</span><span class="diff-new">G2</span></td></tr>
+                  <tr><td>Department / Station</td><td>RAMP &middot; BLR <span class="text-muted">(unchanged)</span></td></tr>
+                  <tr><td>Paused items</td><td>1 open request &middot; 1 future agreement with <span class="handle-tag">SkyHeron-07</span> (same G1)</td></tr>
+                  <tr><td>Agreement impact if approved</td><td class="text-small">Grade no longer matches &rarr; agreement would be <strong>cancelled with a system message</strong>, both notified (US-IDN-05.02)</td></tr>
+                </tbody>
+              </table>
+
+              <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div>If the new grade breaks a hard key with any counterparty, those agreements are cancelled automatically &mdash; matching only happens within same employer + grade + department + station.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Decision</label>
+                <div class="d-flex gap-8">
+                  <button class="btn btn-success">&#10003; Approve &mdash; restore to active</button>
+                  <button class="btn btn-danger">&#10007; Reject &mdash; keep suspended</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Reason (required for rejection) <span class="required">*</span></label>
+                <textarea class="form-textarea" rows="2" placeholder="e.g. promotion letter not yet effective for this roster period"></textarea>
+                <div class="form-hint">Stored with the audit event. No personal data &mdash; handles and operator id only (US-OPS-02.03, US-OPS-04.02).</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline">Cancel</button>
+              <button class="btn btn-success">Approve &amp; notify member</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Member lookup by handle
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Member Lookup">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 4 &mdash; Member Lookup (Handle Only)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Operators find members by generated handle. There is no name, email or employee-ID search &mdash; real identity is encrypted and reachable only through the two identity functions after both parties approve an agreement.
+      <br><span class="story-ref blue">US-IDN-03.05</span> <span class="story-ref blue">US-AGR-04.05</span> <span class="story-ref">US-XC-05</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item active"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Member Lookup &mdash; SkyHandle (E1)</div>
+          <div class="page-actions">
+            <span class="chip active">SkyHandle (E1)</span>
+            <span class="chip">GroundCo (E2)</span>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <div class="search-input">
+            <span>&#128269;</span>
+            <input type="text" value="SkyHeron">
+          </div>
+          <button class="btn btn-primary">Search handles</button>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Handles only.</strong> No name, email or employee-ID search exists anywhere in the console &mdash; those fields are encrypted with blind-index lookup reserved to the identity functions (US-IDN-04.05/.06).</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Results (1)</h3><span class="text-small text-muted">query: &ldquo;SkyHeron&rdquo;</span></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Handle</th><th>Employer</th><th>Department</th><th>Grade</th><th>Station</th><th>Status</th><th>This period</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="handle-tag">SkyHeron-07</span></td>
+                  <td>SkyHandle (E1)</td>
+                  <td>PREM</td>
+                  <td>G1</td>
+                  <td>BLR</td>
+                  <td><span class="badge badge-approved">active</span></td>
+                  <td class="text-small">2 swaps &middot; 0 returns owed</td>
+                  <td><button class="btn btn-outline btn-sm">Open &#8594;</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>What this search cannot do</h3></div>
+          <div class="panel-body">
+            <ul style="padding-left:18px;">
+              <li class="mb-8">&#10007; Search by real name &mdash; names are never indexed for operators (US-XC-05.01)</li>
+              <li class="mb-8">&#10007; Search by corporate email or employee ID</li>
+              <li class="mb-8">&#10007; List identity snapshots from past agreements &mdash; visible only to the two parties (US-AGR-04.04)</li>
+              <li>&#10003; Look up work attributes (department / grade / station), status and period activity by handle</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Suspended member detail
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Suspended Member Detail">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 4 &mdash; Suspended Member Detail</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      While suspended: requests are paused, the member is invisible on the board, and future agreements whose hard keys no longer match were cancelled with a system message. Restoration happens through the re-verification queue only.
+      <br><span class="story-ref blue">US-IDN-05.02&ndash;.05</span> <span class="story-ref">J7</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item active"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Member detail</div>
+          <div class="page-actions"><a class="btn btn-outline btn-sm">&#8592; Back to lookup</a></div>
+        </div>
+
+        <div class="profile-hero">
+          <div class="ph-avatar">&#129413;</div>
+          <div class="flex-1">
+            <h2 style="display:flex;align-items:center;gap:10px;"><span class="handle-tag" style="font-size:15px;">SkyFalcon-42</span> <span class="badge badge-returned">suspended &mdash; pending re-verification</span></h2>
+            <small>SkyHandle (E1) &middot; RAMP &middot; G1 (requested G2) &middot; BLR &middot; member since Nov 2026</small>
+          </div>
+          <button class="btn btn-primary">Open case RV-2026-0034 &#8594;</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Effects while suspended</h3></div>
+            <div class="panel-body">
+              <table class="data-table kv-table">
+                <tbody>
+                  <tr><td>Board visibility</td><td>Invisible &mdash; requests do not appear to eligible colleagues (US-IDN-05.04)</td></tr>
+                  <tr><td>Open requests</td><td><span class="badge badge-pending">1 paused</span> &ldquo;Give 27 Dec, offer 30 Dec&rdquo;</td></tr>
+                  <tr><td>Future agreement</td><td><span class="badge badge-rejected">cancelled</span> with <span class="handle-tag">SkyHeron-07</span> &mdash; requested grade G2 no longer matches (US-IDN-05.02)</td></tr>
+                  <tr><td>Return shifts</td><td>Unaffected &mdash; 0 owed, 1 owed to member</td></tr>
+                  <tr><td>Matching</td><td>Excluded from every board, digest and broadcast</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Case timeline</h3><span class="badge badge-violet">audited</span></div>
+            <div class="panel-body">
+              <div class="timeline">
+                <div class="timeline-item warning">
+                  <strong>Profile change requested &mdash; suspended</strong>
+                  <div class="text-small text-muted">14 Dec 2026 08:47:12.104553 UTC</div>
+                  <div class="text-small">Grade G1 &#8594; G2 &middot; member notified &middot; requests paused</div>
+                </div>
+                <div class="timeline-item danger">
+                  <strong>Agreement cancelled by re-validation</strong>
+                  <div class="text-small text-muted">14 Dec 2026 08:47:12.331006 UTC</div>
+                  <div class="text-small">System message written to chat &middot; both parties notified</div>
+                </div>
+                <div class="timeline-item">
+                  <strong>Awaiting operator decision</strong>
+                  <div class="text-small text-muted">Case RV-2026-0034 &middot; approve restores, reject keeps suspended (US-IDN-05.05/.06)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 14 &mdash; Members &amp; Re-verification</strong>
+    AeroSwap Wireframes &middot; Operator Console
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 4</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

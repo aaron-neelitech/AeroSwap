@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 13 — Safety &amp; Report Queue | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    .login-wrap { display: flex; justify-content: center; padding: 56px 24px; }
+    .login-card {
+      width: 420px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 20px; box-shadow: var(--shadow-lg); padding: 32px;
+    }
+    .login-brand { text-align: center; margin-bottom: 24px; }
+    .login-brand .lb-logo {
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 10px;
+      background: linear-gradient(180deg, #0F3D68 0%, #0B2E52 100%); color: var(--white);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; letter-spacing: 1px;
+    }
+    .login-brand h2 { font-size: 18px; }
+    .login-brand p { font-size: 12.5px; color: var(--text-2); }
+    .mfa-row { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+    .mfa-box {
+      width: 42px; height: 48px; border: 1.5px solid var(--line); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--text);
+    }
+    .mfa-box.filled { border-color: var(--blue); background: var(--primary-light); color: var(--navy); }
+    .conv-excerpt { background: var(--neutral-50); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12.5px; }
+    .conv-excerpt .ce-row { display: flex; gap: 8px; margin-bottom: 6px; }
+    .conv-excerpt .ce-handle { font-weight: 700; color: var(--violet); flex-shrink: 0; }
+    .action-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .action-choice .ac-opt {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      font-size: 13px; font-weight: 600; color: var(--text-2); cursor: pointer;
+    }
+    .action-choice .ac-opt.sel { border-color: var(--blue); background: var(--primary-light); color: var(--navy); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Operator sign-in (SSO + MFA)
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Operator Sign-in">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 5 &mdash; Operator Sign-in (SSO + MFA)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The back office is protected by company SSO with mandatory MFA &mdash; an operator without MFA is refused outright. Member access tokens never work on operator endpoints.
+      <br><span class="story-ref blue">US-OPS-04.01</span> <span class="story-ref blue">US-OPS-04.03</span> <span class="story-ref">US-OPS-04</span>
+    </div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="lb-logo">AS</div>
+        <h2>AeroSwap Operator Console</h2>
+        <p>NeeliTech operations &middot; audited access</p>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg">&#128274; Sign in with NeeliTech SSO</button>
+
+      <div class="divider"></div>
+      <div class="form-label">Multi-factor code</div>
+      <div class="mfa-row">
+        <div class="mfa-box filled">3</div>
+        <div class="mfa-box filled">8</div>
+        <div class="mfa-box filled">1</div>
+        <div class="mfa-box"> </div>
+        <div class="mfa-box"> </div>
+        <div class="mfa-box"> </div>
+      </div>
+      <button class="btn btn-blue btn-block">Verify &amp; open console</button>
+
+      <div class="alert alert-error" style="margin-top:14px;">
+        <span class="alert-icon">&#9940;</span>
+        <div><strong>Access refused &mdash; MFA required.</strong> Sign-in cannot complete without a second factor (US-OPS-04.01).</div>
+      </div>
+      <div class="alert alert-warning" style="margin-top:0;">
+        <span class="alert-icon">&#128274;</span>
+        <div>Member access tokens presented to operator endpoints are rejected &mdash; the two token audiences never cross (US-OPS-04.03).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Console home / queue overview
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Console Home">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 5 &mdash; Console Home &amp; Queue Overview</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Landing view per employer: open abuse reports, pending re-verifications, disputed agreements and overdue return shifts at a glance. Switching employer scope reloads every queue &mdash; data never mixes.
+      <br><span class="story-ref blue">US-OPS-01.01</span> <span class="story-ref blue">US-OPS-02.01</span> <span class="story-ref">US-XC-01</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item active"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Dashboard &mdash; December 2026</div>
+          <div class="page-actions d-flex gap-8">
+            <span class="chip active">SkyHandle (E1)</span>
+            <span class="chip">GroundCo (E2)</span>
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          <span class="alert-icon">&#128274;</span>
+          <div>Employer scope is fixed per view. With <strong>SkyHandle (E1)</strong> selected, no GroundCo (E2) row is ever included in queues or reports (US-XC-01).</div>
+        </div>
+
+        <div class="summary-cards">
+          <div class="summary-card warning-border">
+            <div class="card-label">Open Reports</div>
+            <div class="card-value">3</div>
+            <div class="card-sub">abuse reports awaiting review</div>
+          </div>
+          <div class="summary-card highlight-border">
+            <div class="card-label">Pending Re-verifications</div>
+            <div class="card-value">2</div>
+            <div class="card-sub">grade / station changes to confirm</div>
+          </div>
+          <div class="summary-card danger-border" style="border-left-color: var(--danger);">
+            <div class="card-label">Disputed Agreements</div>
+            <div class="card-value">1</div>
+            <div class="card-sub">employer outcome contested</div>
+          </div>
+          <div class="summary-card accent-border">
+            <div class="card-label">Overdue Returns</div>
+            <div class="card-value">4</div>
+            <div class="card-sub">past due, reminders running</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Recent queue activity</h3><span class="badge badge-info">SkyHandle &middot; E1</span></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Time (UTC)</th><th>Event</th><th>Subject</th><th>Queue</th></tr></thead>
+              <tbody>
+                <tr><td>14 Dec 09:12</td><td>Report submitted &mdash; reason: abusive messages</td><td><span class="handle-tag">SkyFalcon-42 &#8594; SkyKite-19</span></td><td><a class="btn btn-ghost btn-sm">Reports &#8594;</a></td></tr>
+                <tr><td>14 Dec 08:47</td><td>Re-verification requested (grade G1 &#8594; G2)</td><td><span class="handle-tag">SkyFalcon-42</span></td><td><a class="btn btn-ghost btn-sm">Re-verification &#8594;</a></td></tr>
+                <tr><td>13 Dec 18:03</td><td>Agreement disputed after employer outcome recorded</td><td><span class="handle-tag">SkyHeron-07 &#8596; SkyOwl-23</span></td><td><a class="btn btn-ghost btn-sm">Disputes &#8594;</a></td></tr>
+                <tr><td>13 Dec 14:20</td><td>Return shift 7 days overdue &mdash; restriction applied</td><td><span class="handle-tag">SkyKite-19</span></td><td><a class="btn btn-ghost btn-sm">Returns &#8594;</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Report queue with conversation attached
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Report Queue">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 5 &mdash; Report Queue &amp; Attached Conversation</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Each report lists with the reporting conversation attached. The console offers no way to read a conversation that has not been reported &mdash; privacy is structural, not policy.
+      <br><span class="story-ref blue">US-OPS-01.01</span> <span class="story-ref blue">US-OPS-01.03</span> <span class="story-ref">US-CHT-04.02</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item active"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Abuse Reports &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-pending">3 open</span></div>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Reported conversations only.</strong> For a conversation with no report, this console offers no way to read it (US-OPS-01.03). Message bodies shown here are decrypted for review and the access is audited.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Open reports</h3></div>
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Report ID</th><th>Reporter</th><th>Reported member</th><th>Reason</th><th>Conversation</th><th>Received (UTC)</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>RPT-2026-0112</td>
+                  <td><span class="handle-tag">SkyFalcon-42</span></td>
+                  <td><span class="handle-tag">SkyKite-19</span></td>
+                  <td>Abusive messages</td>
+                  <td><a class="btn btn-outline btn-sm">&#128172; View (14 msgs)</a></td>
+                  <td>14 Dec 09:12</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+                <tr>
+                  <td>RPT-2026-0111</td>
+                  <td><span class="handle-tag">SkyOwl-23</span></td>
+                  <td><span class="handle-tag">SkyHeron-07</span></td>
+                  <td>Harassment after swap completed</td>
+                  <td><a class="btn btn-outline btn-sm">&#128172; View (6 msgs)</a></td>
+                  <td>12 Dec 21:40</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+                <tr>
+                  <td>RPT-2026-0109</td>
+                  <td><span class="handle-tag">SkyKite-19</span></td>
+                  <td><span class="handle-tag">SkyFalcon-42</span></td>
+                  <td>Spam / repeated requests</td>
+                  <td><a class="btn btn-outline btn-sm">&#128172; View (22 msgs)</a></td>
+                  <td>10 Dec 11:05</td>
+                  <td><button class="btn btn-primary btn-sm">Review &#8594;</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h3>Attached conversation &mdash; RPT-2026-0112</h3><span class="badge badge-info">decrypted for review</span></div>
+          <div class="panel-body">
+            <div class="conv-excerpt">
+              <div class="ce-row"><span class="ce-handle">SkyFalcon-42:</span><span>Can you cover the 27th Early? I&rsquo;ll pay back on the 30th.</span></div>
+              <div class="ce-row"><span class="ce-handle">SkyKite-19:</span><span>Not interested, stop asking me.</span></div>
+              <div class="ce-row"><span class="ce-handle">SkyKite-19:</span><span>You&rsquo;ll regret it. I know which gate you work.</span></div>
+              <div class="ce-row"><span class="ce-handle" style="color:var(--violet);">System:</span><span style="color:var(--violet);">SkyFalcon-42 reported this conversation &middot; 14 Dec 09:12 UTC</span></div>
+            </div>
+            <div class="form-hint" style="margin-top:8px;">Excerpt truncated &mdash; full timeline available in the review modal (next screen).</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Action modal (warn / suspend / restore / dismiss)
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Review & Action">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 5 &mdash; Review &amp; Action Modal</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      One modal, four actions: warn, suspend, restore or dismiss &mdash; each requires a reason, applies immediately and writes an audit event. The reporter is always told the outcome.
+      <br><span class="story-ref blue">US-OPS-01.02</span> <span class="story-ref">US-CHT-04.05</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item active"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Abuse Reports &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-pending">3 open</span></div>
+        </div>
+
+        <div class="panel" style="opacity:0.45;">
+          <div class="panel-body no-pad">
+            <table class="data-table">
+              <thead><tr><th>Report ID</th><th>Reporter</th><th>Reported member</th><th>Reason</th><th>Received</th></tr></thead>
+              <tbody>
+                <tr><td>RPT-2026-0112</td><td><span class="handle-tag">SkyFalcon-42</span></td><td><span class="handle-tag">SkyKite-19</span></td><td>Abusive messages</td><td>14 Dec 09:12</td></tr>
+                <tr><td>RPT-2026-0111</td><td><span class="handle-tag">SkyOwl-23</span></td><td><span class="handle-tag">SkyHeron-07</span></td><td>Harassment</td><td>12 Dec 21:40</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-overlay">
+          <div class="modal modal-lg">
+            <div class="modal-header">
+              <h2>Review RPT-2026-0112</h2>
+              <small>Reporter <span class="handle-tag">SkyFalcon-42</span> &middot; Reported <span class="handle-tag">SkyKite-19</span> &middot; 14 msgs &middot; 14 Dec 2026</small>
+            </div>
+            <div class="modal-body">
+              <div class="conv-excerpt" style="margin-bottom:14px;">
+                <div class="ce-row"><span class="ce-handle">SkyKite-19:</span><span>You&rsquo;ll regret it. I know which gate you work.</span></div>
+                <div class="ce-row"><span class="ce-handle">SkyFalcon-42:</span><span>That&rsquo;s a threat. Reporting this.</span></div>
+                <div class="ce-row"><span class="ce-handle" style="color:var(--violet);">System:</span><span style="color:var(--violet);">Conversation reported &middot; attachments never exist (text-only chat)</span></div>
+              </div>
+
+              <div class="form-label">Action</div>
+              <div class="action-choice">
+                <div class="ac-opt">&#9888;&#65039; Warn <small style="display:block;font-weight:400;">formal warning notification</small></div>
+                <div class="ac-opt sel">&#128683; Suspend <small style="display:block;font-weight:400;">pauses requests, hides from board</small></div>
+                <div class="ac-opt">&#128260; Restore <small style="display:block;font-weight:400;">reinstate a suspended member</small></div>
+                <div class="ac-opt">&#10003; Dismiss <small style="display:block;font-weight:400;">no breach found</small></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Reason <span class="required">*</span></label>
+                <textarea class="form-textarea" rows="3">Threatening message directed at another member in swap chat.</textarea>
+                <div class="form-hint">Recorded with the audit event &mdash; contains no personal data beyond handles.</div>
+              </div>
+
+              <div class="alert alert-info" style="margin-bottom:0;">
+                <span class="alert-icon">&#128276;</span>
+                <div>The reporter <span class="handle-tag">SkyFalcon-42</span> receives a report-outcome notification when this action completes (US-CHT-04.05).</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline">Cancel</button>
+              <button class="btn btn-danger">Suspend SkyKite-19 &amp; apply</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Outcome + audit
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Outcome & Audit">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 5 &mdash; Outcome Applied &amp; Audit Event</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      After the action applies: the queue updates, the reporter is notified of the outcome, and an audit event records the operator id &mdash; with no personal data.
+      <br><span class="story-ref blue">US-OPS-01.02</span> <span class="story-ref blue">US-OPS-04.02</span> <span class="story-ref">US-CHT-04.05</span>
+    </div>
+  </div>
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-logo">AS</div>
+      <div class="header-title">AeroSwap Operator Console</div>
+      <div class="header-user">
+        <div class="header-user-info">
+          <div class="user-initial">NeeliTech Ops</div>
+          <div class="user-name">ops@neelitech.example &middot; SSO + MFA</div>
+        </div>
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="sidebar">
+        <div class="section-label">Overview</div>
+        <a class="nav-item"><span class="nav-icon">&#9776;</span> Dashboard</a>
+        <a class="nav-item"><span class="nav-icon">&#128202;</span> Analytics</a>
+        <div class="section-label">Queues</div>
+        <a class="nav-item active"><span class="nav-icon">&#9873;</span> Reports</a>
+        <a class="nav-item"><span class="nav-icon">&#128100;</span> Re-verification</a>
+        <a class="nav-item"><span class="nav-icon">&#9878;</span> Disputes</a>
+        <a class="nav-item"><span class="nav-icon">&#128260;</span> Returns</a>
+        <div class="section-label">Configuration</div>
+        <a class="nav-item"><span class="nav-icon">&#127970;</span> Employers</a>
+        <a class="nav-item"><span class="nav-icon">&#128193;</span> Reference Data</a>
+        <a class="nav-item"><span class="nav-icon">&#9881;</span> Thresholds</a>
+        <a class="nav-item"><span class="nav-icon">&#128196;</span> Templates</a>
+      </nav>
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">Abuse Reports &mdash; SkyHandle (E1)</div>
+          <div class="page-actions"><span class="badge badge-approved">2 open &middot; 1 resolved</span></div>
+        </div>
+
+        <div class="alert alert-success">
+          <span class="alert-icon">&#10003;</span>
+          <div><strong>RPT-2026-0112 resolved &mdash; member suspended.</strong> Reporter <span class="handle-tag">SkyFalcon-42</span> has been notified of the outcome.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header"><h3>Report outcome</h3><span class="badge badge-approved">resolved</span></div>
+            <div class="panel-body">
+              <table class="data-table">
+                <tbody>
+                  <tr><td><strong>Report</strong></td><td>RPT-2026-0112</td></tr>
+                  <tr><td><strong>Action taken</strong></td><td>&#128683; Suspend &mdash; requests paused, hidden from board &middot; <span class="handle-tag">SkyKite-19</span></td></tr>
+                  <tr><td><strong>Reporter notified</strong></td><td><span class="handle-tag">SkyFalcon-42</span> &middot; report_outcome push + inbox, 14 Dec 09:31 UTC</td></tr>
+                  <tr><td><strong>Reason</strong></td><td>Threatening message directed at another member in swap chat.</td></tr>
+                  <tr><td><strong>Conversation</strong></td><td>Closed to future messages; retained per compliance hold</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Audit event</h3><span class="badge badge-violet">append-only</span></div>
+            <div class="panel-body">
+              <div class="timeline">
+                <div class="timeline-item">
+                  <strong>report.reviewed</strong>
+                  <div class="text-small text-muted">14 Dec 2026 09:31:04.512901 UTC &middot; actor: operator id op-7f3a (SSO + MFA)</div>
+                  <div class="text-small">payload: { report: RPT-2026-0112, action: suspend, reason_hash }</div>
+                </div>
+                <div class="timeline-item">
+                  <strong>report.created</strong>
+                  <div class="text-small text-muted">14 Dec 2026 09:12:18.004220 UTC &middot; actor: member handle SkyFalcon-42</div>
+                  <div class="text-small">payload: { conversation_id, reason: abusive_messages }</div>
+                </div>
+              </div>
+              <div class="alert alert-warning" style="margin-bottom:0;">
+                <span class="alert-icon">&#128274;</span>
+                <div>No personal data in audit events &mdash; operator id and handles only (US-OPS-04.02). Rows are hash-chained and cannot be updated or deleted.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 13 &mdash; Safety &amp; Report Queue</strong>
+    AeroSwap Wireframes &middot; Operator Console
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 5</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 - Availability Declaration | AeroSwap Wireframes</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Module-specific layout touches only */
+    .dim-layer { opacity: 0.45; pointer-events: none; }
+    .pattern-note {
+      display: flex; gap: 10px; align-items: flex-start; background: var(--white);
+      border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 10px;
+    }
+    .quiet-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 16px; text-align: center; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     SCREEN 1: Roster-published prompt (push)
+     ============================================================ -->
+<div class="screen active" id="screen-1" data-title="Roster Published Prompt">
+  <div class="screen-label">&#8505;&#65039; Screen 1 of 7 &mdash; Roster-Published Prompt</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      When the roster publishes (26 Nov 00:00 in the employer&rsquo;s zone for a 25th publication day), every active member without a declaration gets exactly one prompt &mdash; at most two reminders, never a third, and nothing once declared. The one-tap action sets &ldquo;Not swapping&rdquo; without opening the app.
+      <br><span class="story-ref blue">US-AVL-03.01&ndash;.07</span> <span class="story-ref blue">US-TEN-05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">AeroSwap</span><span class="appbar-action">&#128276;</span></div>
+      <div class="phone-content">
+        <!-- dimmed home behind the push -->
+        <div class="dim-layer">
+          <div class="m-card">
+            <div class="m-row">
+              <div class="m-row-block">
+                <div class="m-title">Thursday, 26 November</div>
+                <div class="m-sub">Roster day &mdash; SkyHandle publishes December rosters</div>
+              </div>
+              <span style="font-size:20px;">&#128202;</span>
+            </div>
+          </div>
+        </div>
+        <!-- push toast -->
+        <div class="push-toast" style="margin:14px auto 0;">
+          <div class="pt-head">&#9992; AeroSwap <span class="pt-time">now</span></div>
+          <div>December roster is published. Declare your availability to start matching.</div>
+          <div class="pt-actions">
+            <button class="pt-btn">Not swapping this month</button>
+            <button class="pt-btn">Declare</button>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:14px;font-size:12px;">
+          <span class="alert-icon">&#128172;</span>
+          <div>Fallback: on devices without action buttons, tapping the notification opens this same declaration screen.</div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Prompt fires at the employer&rsquo;s own publication moment &mdash; E2 members (26th&ndash;25th period) are prompted at E2&rsquo;s moment, not E1&rsquo;s (US-AVL-03.02).</li>
+        <li>Reminders stop the moment the member declares (US-AVL-03.04).</li>
+        <li>The reminder job is idempotent &mdash; running twice for a period never double-notifies (US-AVL-03.07).</li>
+        <li>Push payload carries type + ids only, never personal data.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-03</span> <span class="story-ref blue">US-AVL-04</span> <span class="story-ref">J6</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 2: Declaration home — pattern picker
+     ============================================================ -->
+<div class="screen" id="screen-2" data-title="Declare — Pattern">
+  <div class="screen-label">&#8505;&#65039; Screen 2 of 7 &mdash; Declaration Home (Primary Pattern)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      The declaration has two parts: a primary pattern for the period, and per-day marks. A full declaration (pattern + days) is what makes the member eligible for matching. Dates are station-local &mdash; a DXB member&rsquo;s 1 Jan stays a DXB date. Marking outside the current period is rejected.
+      <br><span class="story-ref blue">US-AVL-01.01</span> <span class="story-ref blue">US-AVL-01.05</span> <span class="story-ref blue">US-AVL-01.06</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Declare availability</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title">December 2026</div>
+              <div class="m-sub">SkyHandle &middot; calendar-month period &middot; ends 31 Dec</div>
+            </div>
+            <span class="warn-chip info">not declared</span>
+          </div>
+        </div>
+        <div class="field-label" style="font-size:12px;font-weight:700;color:var(--text-2);margin:12px 2px 6px;">Your primary pattern this period</div>
+        <div class="seg">
+          <div class="seg-item active">&#127749; Early<br><small>04:00&ndash;12:00</small></div>
+          <div class="seg-item">&#9728;&#65039; Mid<br><small>12:00&ndash;20:00</small></div>
+          <div class="seg-item">&#127769; Night<br><small>20:00&ndash;04:00</small></div>
+        </div>
+        <div class="pattern-note">
+          <span class="info-icon">i</span>
+          <div style="font-size:12px;color:var(--text-2);">
+            The pattern feeds rest <strong>estimation</strong>: until you upload a roster, unmarked days are treated as working your primary pattern.
+          </div>
+        </div>
+        <div class="m-stat-row">
+          <div class="m-stat"><div class="num">2</div><div class="lbl">Off days</div></div>
+          <div class="m-stat"><div class="num">1</div><div class="lbl">Available days</div></div>
+          <div class="m-stat"><div class="num">&mdash;</div><div class="lbl">Roster</div></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Mark days on calendar</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Step 2 of 2 &mdash; mark off days and available days</div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Pattern choice mirrors the employer&rsquo;s shift types with their nominal times.</li>
+        <li>Declaration is editable any time &mdash; matching uses the new value immediately (US-AVL-01.04).</li>
+        <li>Not declared = invisible: no board presence, no match notifications (US-AVL-04.01).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-01</span> <span class="story-ref blue">US-MAT-02.09</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3: Calendar marking
+     ============================================================ -->
+<div class="screen" id="screen-3" data-title="Mark Days">
+  <div class="screen-label">&#8505;&#65039; Screen 3 of 7 &mdash; Calendar Marking (Off / Available)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Tap a day to toggle it: <strong>Off</strong> (grey) = a day you can give away; <strong>Available</strong> (green) = a day you could work, tagged with shift-type dots. Available-day preferences feed the matching engine directly.
+      <br><span class="story-ref blue">US-AVL-01.01&ndash;.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Mark your days</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="cal-head">
+            <span style="cursor:pointer;">&#9664;</span>
+            <span class="cal-month">December 2026</span>
+            <span style="color:var(--neutral-400);">BLR &middot; IST</span>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
+            <div class="cal-day dim"></div><div class="cal-day dim"></div>
+            <div class="cal-day"><span>1</span></div><div class="cal-day"><span>2</span></div><div class="cal-day"><span>3</span></div><div class="cal-day"><span>4</span></div><div class="cal-day"><span>5</span></div>
+            <div class="cal-day"><span>6</span></div><div class="cal-day"><span>7</span></div><div class="cal-day"><span>8</span></div><div class="cal-day"><span>9</span></div><div class="cal-day"><span>10</span></div><div class="cal-day"><span>11</span></div><div class="cal-day"><span>12</span></div>
+            <div class="cal-day"><span>13</span></div><div class="cal-day today"><span>14</span></div><div class="cal-day"><span>15</span></div><div class="cal-day"><span>16</span></div><div class="cal-day"><span>17</span></div><div class="cal-day"><span>18</span></div><div class="cal-day"><span>19</span></div>
+            <div class="cal-day"><span>20</span></div><div class="cal-day"><span>21</span></div><div class="cal-day"><span>22</span></div><div class="cal-day"><span>23</span></div><div class="cal-day"><span>24</span></div><div class="cal-day"><span>25</span></div><div class="cal-day off"><span>26</span></div>
+            <div class="cal-day off"><span>27</span></div><div class="cal-day avail selected"><span>28</span><span class="cd-dots"><span class="cd-dot m"></span><span class="cd-dot a"></span></span></div><div class="cal-day"><span>29</span></div><div class="cal-day"><span>30</span></div><div class="cal-day"><span>31</span></div><div class="cal-day dim"></div><div class="cal-day dim"></div>
+          </div>
+          <div class="cal-legend">
+            <span class="lg"><span class="lg-sw" style="background:#EFEEF0;"></span> Off &middot; giveable</span>
+            <span class="lg"><span class="lg-sw" style="background:#E2F7EC;border-color:#B8E8D0;"></span> Available</span>
+            <span class="lg"><span class="cd-dot m" style="width:8px;height:8px;"></span> Early</span>
+            <span class="lg"><span class="cd-dot a" style="width:8px;height:8px;"></span> Mid</span>
+            <span class="lg"><span class="cd-dot n" style="width:8px;height:8px;"></span> Night</span>
+          </div>
+        </div>
+        <div class="m-card" style="border-left:3px solid var(--blue);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title" style="font-size:13.5px;">Mon 28 Dec &middot; Available</div>
+              <div class="m-sub">Early + Mid &middot; tap to edit preferences</div>
+            </div>
+            <span class="ml-chevron">&#8250;</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Save declaration</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Edits apply to matching immediately (US-AVL-01.04)</div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Week of 26&ndash;31 shows the fixture: 26 + 27 off, 28 available for Early + Mid (US-AVL-01.01).</li>
+        <li>An <strong>available</strong> day cannot be given in a request (DATE_IS_AVAILABLE) &mdash; only off days can (US-AVL-01.02/.03).</li>
+        <li>Dot row = shift-type preferences opened in the sheet on screen 4.</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-01</span> <span class="story-ref blue">US-REQ-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4: Available-day preference sheet
+     ============================================================ -->
+<div class="screen" id="screen-4" data-title="Day Preferences">
+  <div class="screen-label">&#8505;&#65039; Screen 4 of 7 &mdash; Available-Day Preference Sheet</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Each available day carries its own shift-type preferences (multi-select). This metadata feeds the Automatic Matching Engine &mdash; a member is only matched on a day for a shift type they said they could work.
+      <br><span class="story-ref blue">US-AVL-01.01</span> <span class="story-ref">MAT engine input</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Mon 28 December</span></div>
+      <div class="phone-content">
+        <div class="m-card">
+          <div class="m-row">
+            <span class="warn-chip ok">&#10003; Available</span>
+            <span class="chip">Mark as Off instead</span>
+          </div>
+        </div>
+        <div class="bottom-sheet">
+          <div class="sheet-grab"></div>
+          <div class="sheet-title">Which shift types could you work?</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="m-card" style="margin:0;border-left:4px solid var(--shift-early);">
+              <div class="m-row">
+                <div class="m-row-block">
+                  <div class="m-title" style="font-size:13.5px;">&#127749; Early duty</div>
+                  <div class="m-sub">04:00 &ndash; 12:00</div>
+                </div>
+                <div class="toggle on"></div>
+              </div>
+            </div>
+            <div class="m-card" style="margin:0;border-left:4px solid var(--shift-mid);">
+              <div class="m-row">
+                <div class="m-row-block">
+                  <div class="m-title" style="font-size:13.5px;">&#9728;&#65039; Mid duty</div>
+                  <div class="m-sub">12:00 &ndash; 20:00</div>
+                </div>
+                <div class="toggle on"></div>
+              </div>
+            </div>
+            <div class="m-card" style="margin:0;border-left:4px solid var(--shift-night);">
+              <div class="m-row">
+                <div class="m-row-block">
+                  <div class="m-title" style="font-size:13.5px;">&#127769; Night duty</div>
+                  <div class="m-sub">20:00 &ndash; 04:00</div>
+                </div>
+                <div class="toggle"></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" style="margin-top:14px;">Save preferences</button>
+          <div class="form-hint text-center" style="margin-top:8px;">No preference set for a type = not matched for that type on this day</div>
+        </div>
+        <div class="alert alert-info" style="margin-top:12px;font-size:12px;">
+          <span class="alert-icon">&#9889;</span>
+          <div>These preferences are why the calendar shows amber + cyan dots on 28 Dec.</div>
+        </div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Sheet is per-date; switching the day to Off removes its preferences from matching.</li>
+        <li>Editing propagates instantly &mdash; requests offering this day are updated or flagged (US-AVL-01.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-01</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 5: Not swapping this month
+     ============================================================ -->
+<div class="screen" id="screen-5" data-title="Not Swapping">
+  <div class="screen-label">&#8505;&#65039; Screen 5 of 7 &mdash; &ldquo;Not Swapping This Month&rdquo;</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      One flag silences everything: the member is absent from every board and match, and previously marked available days no longer make them eligible. It is reversible any time, and it is strictly per period &mdash; January starts clean.
+      <br><span class="story-ref blue">US-AVL-02.01&ndash;.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-back">&#8592;</span><span class="appbar-title">Availability</span></div>
+      <div class="phone-content">
+        <div class="quiet-card">
+          <div style="font-size:40px;">&#128683;</div>
+          <div class="m-title" style="margin-top:6px;">Not swapping this month</div>
+          <div class="m-sub" style="max-width:250px;margin:6px auto 0;">You&rsquo;re hidden from the board and all matching for December 2026.</div>
+          <div class="toggle on" style="margin:14px auto 0;"></div>
+        </div>
+        <div class="m-list">
+          <div class="m-list-row">
+            <div class="ml-icon">&#128204;</div>
+            <div class="ml-body">
+              <div class="ml-title">Board presence</div>
+              <div class="ml-sub">Your requests are hidden; you see others&rsquo; but stay unmatchable</div>
+            </div>
+            <span class="warn-chip blocked">hidden</span>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon teal">&#9889;</div>
+            <div class="ml-body">
+              <div class="ml-title">Marked days paused</div>
+              <div class="ml-sub">26, 27 off &middot; 28 available &mdash; no longer make you eligible</div>
+            </div>
+          </div>
+          <div class="m-list-row">
+            <div class="ml-icon orange">&#128197;</div>
+            <div class="ml-body">
+              <div class="ml-title">Ends with the period</div>
+              <div class="ml-sub">January 2027 opens with no declaration &mdash; declare to rejoin</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-block btn-lg" style="margin-top:12px;">Declare availability instead</button>
+        <div class="form-hint text-center" style="margin-top:8px;">Reversible any time (US-AVL-02.03)</div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Settable from the push action (screen 1) without opening the app.</li>
+        <li>Overrides day-level marks &mdash; availability alone never trumps the flag (US-AVL-02.02).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-02</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 6: Expiry warning
+     ============================================================ -->
+<div class="screen" id="screen-6" data-title="Expiry Warning">
+  <div class="screen-label">&#8505;&#65039; Screen 6 of 7 &mdash; Expiry Warning &amp; Lapse</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Before the period ends the member gets one expiry warning. At expiry the declaration is marked expired and never used for matching or rest calculation again. Unapproved agreements relying on it lapse with a system message; both-approved agreements stand; open requests expire and responders are notified.
+      <br><span class="story-ref blue">US-AVL-05.01&ndash;.05</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">AeroSwap</span><span class="appbar-action">&#128276;</span></div>
+      <div class="phone-content">
+        <div class="alert alert-warning">
+          <span class="alert-icon">&#9203;</span>
+          <div><strong>Your December declaration expires 31 Dec.</strong> Renew now to keep matching into January &mdash; silence makes you invisible, never wrong.</div>
+        </div>
+        <div class="push-toast" style="margin:0 auto;">
+          <div class="pt-head">&#9992; AeroSwap <span class="pt-time">08:00</span></div>
+          <div>Availability expiring: your December declaration lapses in 3 days.</div>
+          <div class="pt-actions">
+            <button class="pt-btn">Renew for January</button>
+          </div>
+        </div>
+        <div class="m-card" style="margin-top:14px;">
+          <div class="m-title" style="font-size:13.5px;margin-bottom:6px;">What lapses at 31 Dec 23:59</div>
+          <div class="m-list" style="border:none;">
+            <div class="m-list-row" style="padding:8px 4px;">
+              <span style="font-size:15px;">&#128172;</span>
+              <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">Proposed agreement with SkyHeron-07</div><div class="ml-sub">lapses with a system message in chat</div></div>
+              <span class="warn-chip estimated">lapses</span>
+            </div>
+            <div class="m-list-row" style="padding:8px 4px;">
+              <span style="font-size:15px;">&#129523;</span>
+              <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">Both-approved agreement</div><div class="ml-sub">stands &mdash; unaffected by expiry</div></div>
+              <span class="warn-chip ok">stands</span>
+            </div>
+            <div class="m-list-row" style="padding:8px 4px;">
+              <span style="font-size:15px;">&#128204;</span>
+              <div class="ml-body"><div class="ml-title" style="font-size:12.5px;">Open requests on expiring days</div><div class="ml-sub">expired &middot; responders notified</div></div>
+              <span class="warn-chip blocked">expires</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab active"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Warning fires once at the configured warning moment before period end (US-AVL-05.01).</li>
+        <li>Expiry job is clock-driven and idempotent (US-XC-03).</li>
+        <li>Uploaded rosters expire on the same period boundary (US-ROS-03.03).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-05</span> <span class="story-ref blue">US-AVL-06</span> <span class="story-ref">J6</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 7: New period reset
+     ============================================================ -->
+<div class="screen" id="screen-7" data-title="New Period Reset">
+  <div class="screen-label">&#8505;&#65039; Screen 7 of 7 &mdash; New Period Reset (January)</div>
+  <div class="info-note">
+    <span class="info-icon">i</span>
+    <div>
+      Silence is safe: a member with no declaration for the new period is absent from matching until they declare &mdash; they are never matched against their wishes, and receive no opportunity notifications.
+      <br><span class="story-ref blue">US-AVL-04.01&ndash;.03</span> <span class="story-ref blue">US-AVL-02.04</span>
+    </div>
+  </div>
+  <div class="screen-stage">
+    <div class="phone">
+      <div class="phone-statusbar"><span>9:41</span><span>&#9679;&#9679;&#9679;&nbsp;&#128267;</span></div>
+      <div class="phone-appbar"><span class="appbar-title">Availability</span><span class="appbar-action">&#8505;&#65039;</span></div>
+      <div class="phone-content">
+        <div class="m-card" style="border-left:3px solid var(--warning);">
+          <div class="m-row">
+            <div class="m-row-block">
+              <div class="m-title">January 2027 &middot; not declared</div>
+              <div class="m-sub">December&rsquo;s marks expired with the period</div>
+            </div>
+            <span class="warn-chip estimated">invisible</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="cal-head">
+            <span style="cursor:pointer;">&#9664;</span>
+            <span class="cal-month">January 2027</span>
+            <span style="color:var(--neutral-400);">BLR &middot; IST</span>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-dow">S</div><div class="cal-dow">M</div><div class="cal-dow">T</div><div class="cal-dow">W</div><div class="cal-dow">T</div><div class="cal-dow">F</div><div class="cal-dow">S</div>
+            <div class="cal-day dim"></div><div class="cal-day dim"></div><div class="cal-day dim"></div><div class="cal-day dim"></div><div class="cal-day today"><span>1</span></div><div class="cal-day"><span>2</span></div><div class="cal-day"><span>3</span></div>
+            <div class="cal-day"><span>4</span></div><div class="cal-day"><span>5</span></div><div class="cal-day"><span>6</span></div><div class="cal-day"><span>7</span></div><div class="cal-day"><span>8</span></div><div class="cal-day"><span>9</span></div><div class="cal-day"><span>10</span></div>
+            <div class="cal-day"><span>11</span></div><div class="cal-day"><span>12</span></div><div class="cal-day"><span>13</span></div><div class="cal-day"><span>14</span></div><div class="cal-day"><span>15</span></div><div class="cal-day"><span>16</span></div><div class="cal-day"><span>17</span></div>
+            <div class="cal-day"><span>18</span></div><div class="cal-day"><span>19</span></div><div class="cal-day"><span>20</span></div><div class="cal-day"><span>21</span></div><div class="cal-day"><span>22</span></div><div class="cal-day"><span>23</span></div><div class="cal-day"><span>24</span></div>
+            <div class="cal-day"><span>25</span></div><div class="cal-day"><span>26</span></div><div class="cal-day"><span>27</span></div><div class="cal-day"><span>28</span></div><div class="cal-day"><span>29</span></div><div class="cal-day"><span>30</span></div><div class="cal-day"><span>31</span></div>
+          </div>
+          <div class="cal-legend">
+            <span class="lg">No marks &mdash; a clean slate until you declare</span>
+          </div>
+        </div>
+        <div class="alert alert-info" style="font-size:12px;">
+          <span class="alert-icon">&#128274;</span>
+          <div><strong>Silence is safe.</strong> Until you declare, you never appear as a candidate and get no opportunity notifications &mdash; eligibility starts the moment you do.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg">Declare for January</button>
+      </div>
+      <div class="phone-tabbar">
+        <div class="phone-tab"><span class="t-icon">&#127968;</span>Home<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128204;</span>Board<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#10010;</span>Post<span class="t-dot"></span></div>
+        <div class="phone-tab"><span class="t-icon">&#128172;</span>Chats<span class="t-badge">2</span><span class="t-dot"></span></div>
+        <div class="phone-tab active"><span class="t-icon">&#9881;&#65039;</span>Profile<span class="t-dot"></span></div>
+      </div>
+    </div>
+    <div class="annotation-panel">
+      <h5>Screen Notes</h5>
+      <ul>
+        <li>Eligible-from-moment-of-declaring (US-AVL-04.02) &mdash; no waiting period.</li>
+        <li>Per-employer period: E2&rsquo;s January may start on the 26th (US-TEN-01.04).</li>
+      </ul>
+      <div class="divider"></div>
+      <h5>Covers</h5>
+      <span class="story-ref blue">US-AVL-04</span> <span class="story-ref">J6</span>
+    </div>
+  </div>
+</div>
+
+<!-- Flow Navigation -->
+<div class="flow-nav">
+  <div class="flow-title">
+    <strong>Module 2 &mdash; Availability Declaration</strong>
+    AeroSwap Wireframes &middot; Member Mobile App
+  </div>
+  <div class="flow-steps"></div>
+  <div class="d-flex gap-8 align-center">
+    <span class="flow-counter">1 / 7</span>
+    <button class="flow-btn flow-btn-prev" disabled>&#9664; Previous</button>
+    <button class="flow-btn flow-btn-next">Next &#9654;</button>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>
